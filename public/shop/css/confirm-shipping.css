@@ -1,0 +1,40 @@
+.box_address{
+    display: flex;
+    flex-direction: row;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    background-color: #fcfcfc;
+    padding: 15px;
+    margin: 15px;
+    font-family: Montserrat;
+}
+.name_address{
+    font-weight: 700;
+}
+.addressLine{
+    font-weight: 400;
+    margin-top: 10px;
+    color: #aaa
+}
+.address_value{
+    font-weight: 400;
+    color: #000;
+}
+.address_data_area{
+    display: flex;
+    flex-direction: column;
+    flex: 4;
+}
+.address_checked{
+    color: rgb(7, 189, 7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.address_checked span{
+    font-size: 11px;
+}
+
+.modal{
+    height: auto;
+}

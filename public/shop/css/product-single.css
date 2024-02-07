@@ -1,0 +1,190 @@
+.main-product-single .product-image{
+    width: 90%;
+    display: flex;
+    margin: auto;
+    justify-content: center;
+}
+.spacer{
+    height: 15px;
+}
+.inLine{
+    margin-top: 30px;
+}
+.main-product-single .bread-crumbs{
+    font-family: Montserrat;
+    color: rgb(88, 88, 88);
+}
+.main-product-single .product-image img{
+    width: 80%;
+    max-height: 500px;
+    margin-top: 0px;
+}
+.product-image-area{
+    flex: 1;
+}
+.product-image-area .product-images-area{
+    display: flex;
+    flex-direction: row;
+    margin-top: 15px;
+}
+.product-image-area .product-images-area img{
+    width: 50px;
+    height: 50px;
+    border: 1px solid #aaa;
+    padding: 5px;
+    margin-left: 3px;
+    transition: all .5s ease-in;
+}
+.img-selected{
+    border-color: #6a16b9 !important;
+}
+.product-image-area .product-images-area img:hover{
+    border-color: #6a16b9;
+}
+.main-product-single .product-desc{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+}
+.main-product-single .product-desc .message-product{
+    background-color: green;
+    width: 100%;
+    text-align: center;
+    padding: 8px;
+    color: #fff;
+    font-family: Montserrat;
+    font-size: 12px;
+}
+.main-product-single .product-desc .product-price{
+    font-family: Montserrat;
+    color: #9a42ed;
+    font-size: 45px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+.main-product-single .product-desc .variations{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    font-family: Montserrat;
+}
+.main-product-single .product-desc .variations .variations-item{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 15px;
+}
+.main-product-single .product-desc .variations .variations-item .product-variation{
+    height: 40px;
+    color: #7c7c7c;
+    background-color: #edeef0;
+    font-weight: 700;
+    font-size: 15px;
+    text-align: center;
+    outline: 0;
+    text-transform: uppercase;
+}
+.main-product-single .product-desc .add-to-cart-button{
+    width: 100%;
+    border: 0;
+    text-transform: uppercase;
+    height: 40px;
+    font-size: 15px;
+    font-weight: 700;
+    background-color: #9a42ed;
+    color: #fff;
+}
+.main-product-single .product-desc-2{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 25px;
+}
+.area-title{
+    font-size: 45px;
+    font-family: Montserrat;
+    color: rgb(41, 41, 41);
+}
+.main-product-single .product-desc-2 .desc-content{
+    font-family: Montserrat;
+    margin-top: 10px;
+    text-align: justify;
+}
+.main-product-single .product-desc-2 .sujests-title{
+    color: #fff;
+    margin: auto;
+}
+.main-product-single .product-desc-2 .sujests{
+    background-color: #6a16b9;
+    color: #fff;
+    margin-top: 15px;
+    padding: 15px;
+    text-align: justify;
+    font-family: Montserrat;
+    border-left: #f37431 7px solid;
+    box-shadow: 2px 0px 10px #6a16b9;
+}
+.product-name{
+    font-family: Montserrat;
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+.relateds-products{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 25px;
+}
+@media only screen and (min-width: 1080px){
+    .inLine{
+        display: flex;
+        flex-direction: row !important;
+    }
+    .product-image, .product-desc{
+        flex: 1;
+    }
+    .bread-crumbs{
+        display: none;
+    }
+    .loop-products-desktop{
+        display: block;
+    }
+    .loop-products-mobile{
+        display: none;
+    }
+
+    .modal{
+        height: 500px;
+        width: 70% !important;
+    }
+}
+
+/* Produtos relacionados */
+.loop-products-row{
+    flex-direction: row;
+}
+.modal{
+    height: 500px;
+}
+.modal-body{
+    width: 90%;
+}
+.prod-inline-modal{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+.prod-inline-modal img{
+    width: 120px;
+}
+.prod-img-modal{
+    flex: 1;
+}
+.prod-qt-modal{
+    flex: 1;
+}

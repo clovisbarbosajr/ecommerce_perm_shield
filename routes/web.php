@@ -1,0 +1,178 @@
+<?php
+use App\Http\Controllers\Admin\CategoriesController as AdminCategoriesController;
+use App\Http\Controllers\Admin\CustomersController;
+use App\Http\Controllers\Admin\IndexController;
+use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\ProductsController;
+use App\Http\Controllers\Admin\SalesController;
+use App\Http\Controllers\Shop\CartController;
+use App\Http\Controllers\Shop\CategoriesController;
+use App\Http\Controllers\Shop\CustomerController;
+use App\Http\Controllers\Shop\HomeController;
+use App\Http\Controllers\Shop\NotificationsController;
+use App\Http\Controllers\Shop\PaymentController;
+use App\Http\Controllers\Shop\ProductController;
+use App\Http\Controllers\Shop\ShippingController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('/administrativo')->name('admin.')->group(function () {
+    Route::controller(LoginController::class)->name('login.')->group(function(){
+        Route::get('/login', 'login')->name('view');
+        Route::post('/login', 'loginAction')->name('action');
+    });
+    // Rotas autenticadas
+    //
+    Route::middleware(['auth:admin'])->group(function () {
+        Route::controller(IndexController::class)->group(function () {
+            Route::get('/', 'index')->name('dashboard');
+        });
+
+        Route::prefix('produtos/')->controller(ProductsController::class)->name('products.')->group(function(){
+            Route::get('', 'index')->name('index');
+            Route::get('/novo', 'newProduct')->name('new');
+            Route::get('/editar/{id_product}', 'editProduct')->name('edit');
+
+            Route::post('/novo', 'newProductAction')->name('new.action');
+            Route::post('/editar/{id_product}', 'editProductAction')->name('edit.action');
+
+            Route::post('/slug', 'makeSlug');
+            Route::post('/upload-images/{product_slug}/{id_product}', 'uploadImages');
+            Route::get('/delete-image/{id_image}', 'deleteImage')->name('delete.image');
+
+            Route::prefix('variacao/')->group(function(){
+                Route::post('nova', 'newVariation');
+                Route::get('remover/{id_variation}', 'removeVariation');
+                Route::post('editar/{id_variation}', 'editVariation');
+            });
+
+            Route::prefix('opcao')->group(function () {
+                Route::post('/nova', 'newVariationOption');
+                Route::post('editar/{id_option}', 'editOption');
+                Route::post('remover/', 'removeOption');
+            });
+        });
+
+        Route::prefix('categorias/')->controller(AdminCategoriesController::class)->name('categories.')->group(function() {
+            Route::get('/', 'index')->name('index');
+            Route::get('/novo', 'newCategory')->name('new');
+            Route::get('/editar/{id_category}', 'editCategory')->name('edit');
+            Route::get('/deletar/{id_category}', 'deleteCategory')->name('delete');
+
+            Route::post('/novo', 'newCategoryAction')->name('new.action');
+            Route::post('/editar/{id_category}', 'editCategoryAction')->name('edit.action');
+
+            Route::post('/make-slug', 'makeSlug');
+        });
+
+        Route::prefix('vendas/')->controller(SalesController::class)->name('sales.')->group(function() {
+            Route::get('/', 'index')->name('index');
+            Route::get('/ver/{id_sale}', 'viewSale')->name('view');
+
+            Route::post('/atualizar/pagamento/{id_sale}', 'updatePayment')->name('update.payment');
+            Route::post('/atualizar/pedido/{id_sale}', 'updateSale')->name('update.sale');
+            Route::post('/atualizar/pagamento/{id_sale}', 'updatePayment')->name('update.payment');
+            Route::post('/atualizar/envio/{id_sale}', 'updatePayment')->name('update.shipping');
+
+            Route::prefix('atualizar/')->group(function () {
+                Route::post('pagamento', 'updatePaymentStatus');
+                Route::post('rastreio', 'updateShippingCode');
+                Route::post('venda', 'updateSaleStatus');
+            });
+
+        });
+
+        Route::prefix('clientes/')->controller(CustomersController::class)->name('customers.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/ver/{id_customer}', 'viewCustomer')->name('view');
+        });
+
+        Route::get('/logout', [LoginController::class, 'logOut'])->name('logout');
+    });
+});
+
+Route::get('/', [\App\Http\Controllers\Shop\HomeController::class, 'index'])->name('home');
+
+Route::prefix('/categoria/')->controller(CategoriesController::class)->name('category.')->group(function () {
+    Route::post('/get', 'getCategories');
+    Route::get('/{slug}', 'index');
+});
+
+Route::prefix('/produto/')->name('product.')->controller(ProductController::class)->group(function () {
+    Route::get('{slug}', 'index')->name('single');
+
+    Route::get('/dados-produto/{id_product}','getProductData');
+});
+Route::prefix('/carrinho/')->name('cart.')->controller(CartController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+
+    Route::post('/add', 'addToCart'); // Acess via ajax
+    Route::post('/updateQuantity', 'updateQuantity');
+    Route::post('/getInfo', 'getInfo');
+
+    Route::get('/clear', 'destroyCart');
+    Route::get('/subtotal', 'getSubtotal');
+    Route::get('/subtotalUn', 'getSubtotalUnformated');
+
+    Route::get('/finalizar-pedido', 'finishOrder')->name('finish-order');
+
+    Route::post('/entrar', 'login');
+    Route::post('/registrar', 'register');
+
+    Route::middleware(['auth:customer'])->group(function () {
+        Route::get('/confirmar-envio', 'confirmShipping')->name('confirm-shipping');
+        Route::post('/postNewAddress', 'postNewAddress');
+        Route::post('/fetchAddress', 'getAddressData');
+        Route::post('/fechar', 'closeCart');
+    });
+});
+
+Route::prefix('/area-cliente')->controller(CustomerController::class)->name('customer.')->group(function () {
+    Route::get('/acessar', 'vLogin')->name('login');
+    Route::post('/acessar', 'login');
+    Route::post('/register', 'register')->name('register');
+    Route::get('recuperar', 'recovery')->name('recovery');
+    Route::middleware(['auth:customer'])->group(function () {
+        Route::get('/sair', 'logOut')->name('logout');
+        Route::get('/{page?}', 'index')->name('home');
+        Route::get('/pedido/{id}', 'myOrder')->name('order');
+        Route::post('/atualizar/', 'customerUpdate')->name('update');
+        Route::post('/atualizarSenha/', 'passwordUpdate')->name('update.password');
+        Route::prefix('/endereco')->group(function (){
+            Route::get('/{id}', 'address')->name('address');
+            Route::post('/{id}', 'addressUpdate')->name('address.update');
+        });
+    });
+});
+
+Route::prefix('/pedido/pagamento')->name('payment.')->controller(PaymentController::class)->middleware(['auth:customer'])->group(function () {
+    Route::get('/{id_sale}', 'selectPaymentType')->name('methods');
+    Route::get('/{id_sale}/pix', 'pix')->name('pix');
+    Route::get('/{id_sale}/boleto', 'getBillet')->name('billet');
+    Route::post('/cartao', 'payWithCreditCard');
+
+    Route::post('/{id_sale}/comprovante', 'sendReceipt')->name('send.receipt');
+});
+
+Route::get('/obrigado', [PaymentController::class, 'greats'])->name('payment.greats');
+
+Route::prefix('/shipping/')->controller(ShippingController::class)->group(function(){
+    Route::post('/calculate', 'calculate');
+
+    Route::post('/get-address', 'getAddressByCep');
+});
+
+Route::prefix('/customer')->controller(CustomerController::class)->group(function (){
+    Route::post('verificar-email', 'verifyEmail');
+});
+
+Route::prefix('/notifications')->name('notifications.')->controller(NotificationsController::class)->group(function () {
+    Route::post('/juno/billet', 'junoBillet')->name('juno.billet');
+});
+
+Route::prefix('/address/')->controller(HomeController::class)->group(function() {
+    Route::get('/view', 'address');
+});
+
+Route::fallback(function () {
+    return view('shop.404');
+});

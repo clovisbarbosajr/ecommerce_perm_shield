@@ -1,0 +1,11 @@
+.shop-main{
+    display: flex;
+    width: 100%;
+    align-items: center;
+    flex-direction: column;
+}
+.section-title{
+    font-family: Montserrat;
+    color: rgb(34, 34, 34);
+    margin: 15px 0px;
+}

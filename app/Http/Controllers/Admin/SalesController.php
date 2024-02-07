@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Models\Sale;
+use App\Models\Address;
+use App\Models\Customer;
+use Illuminate\Http\Request;
+use App\Mail\Sale as MailSale;
+use App\Http\Controllers\Controller;
+use App\Models\Receipt;
+use Illuminate\Support\Facades\Mail;
+
+class SalesController extends Controller
+{
+    public function index(Request $request)
+    {
+        $sale = new Sale();
+
+        $data = [
+            'sales' => $sale->getAllSales()
+        ];
+
+        return view('admin.sales.index', $data);
+    }
+    public function viewSale(Request $request)
+    {
+        $address = new Address();
+        $sale = new Sale();
+        $customer = new Customer();
+        $receipt = new Receipt();
+
+        $saleData = $sale->getSaleData($request->id_sale);
+
+        $data = [
+            'addressData' => $address->getAddressData($saleData->customer_address_id),
+            'saleData' => $saleData,
+            'customerData' => $customer::find($saleData->customer_id),
+            'receipts' => $receipt->getAll($saleData->id)
+        ];
+
+        return view('admin.sales.sale', $data);
+    }
+
+    public function updatePaymentStatus (Request $request)
+    {
+        $customer = new Customer();
+        $sale = new Sale();
+        $sale->updatePaymentStatus($request);
+
+        $saleData = $sale->getSaleData($request[0]['idSale']);
+        $customerData = $customer::find($saleData->customer_id);
+
+        Mail::to($customerData->email)
+            ->send(new MailSale([
+                'idSale' => $request[0]['idSale'],
+                'view' => 'mail.order-refreshed',
+                'customer' => $customerData,
+                'subject' => "Dopamine.fit - O status do pagamento do seu pedido #".$request[0]['idSale'].' foi atualizado!'
+            ])
+        );
+    }
+    public function updateShippingCode (Request $request)
+    {
+        $customer = new Customer();
+        $sale = new Sale();
+        $sale->updateShippingCode($request);
+
+        $saleData = $sale->getSaleData($request[0]['idSale']);
+        $customerData = $customer::find($saleData->customer_id);
+
+        Mail::to($customerData->email)
+            ->send(new MailSale([
+                'idSale' => $request[0]['idSale'],
+                'view' => 'mail.order-refreshed',
+                'customer' => $customerData,
+                'subject' => "Dopamine.fit - Enviamos a sua encomenda #".$request[0]['idSale'].'!'
+            ])
+        );
+    }
+    public function updateSaleStatus (Request $request)
+    {
+        $customer = new Customer();
+        $sale = new Sale();
+        $sale->updateSaleStatus($request);
+
+        $saleData = $sale->getSaleData($request[0]['idSale']);
+        $customerData = $customer::find($saleData->customer_id);
+
+        Mail::to($customerData->email)
+            ->send(new MailSale([
+                'idSale' => $request[0]['idSale'],
+                'view' => 'mail.order-refreshed',
+                'customer' => $customerData,
+                'subject' => "Dopamine.fit - O status do seu pedido #".$request[0]['idSale'].' foi atualizado!'
+            ])
+        );
+    }
+}

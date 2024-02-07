@@ -1,0 +1,161 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use Exception;
+use App\Models\Upload;
+use App\Models\Product;
+use App\Models\Category;
+use App\Models\Variation;
+use App\Models\ProductImage;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Storage;
+
+class ProductsController extends Controller
+{
+    public function index(Request $request)
+    {
+        $product = new Product();
+
+        $data = [
+            'products' => $product->getProducts()
+        ];
+
+        return view('admin.products.index', $data);
+    }
+    public function newProduct(Request $request)
+    {
+        $category = new Category();
+
+        $data = [
+            'categories' => $category->getAllCategories()
+        ];
+
+        return view('admin.products.new2', $data);
+    }
+    public function newProductAction(Request $request)
+    {
+        $product = new Product();
+
+        $productData = $product->newProduct($request);
+
+        if ($productData) {
+            return redirect()->route('admin.products.edit', $productData->id);
+        } else {
+            return redirect()->back()->withErrors('não foi possível inserir o produto');
+        }
+
+    }
+    public function editProduct(Request $request)
+    {
+        $category = new Category();
+        $product = new Product();
+        $variation = new Variation();
+
+        $data = [
+            'categories' => $category->getAllCategories(),
+            'productData' => $product->getProductsById($request->id_product),
+            'variations' => $variation->getVariations($request->id_product)
+        ];
+
+        return view('admin.products.edit', $data);
+    }
+    public function editProductAction(Request $request, $id)
+    {
+        $product = new Product();
+        $product->updateProduct($request, $id);
+
+        return redirect()->back();
+    }
+
+    public function makeSlug(Request $request)
+    {
+        $product = new Product();
+
+        $resp = $product->handleMakeSlug($request->product_name);
+
+        return response()->json($resp);
+    }
+
+    public function uploadImages(Request $request)
+    {
+        try {
+            $upload = new Upload();
+
+            $upload->handleUpload($request->file('file'), 'products', $request->product_slug, $request->id_product);
+        } catch (Exception $e) {
+            return response()->json([
+                'error' => true,
+                'message' => $e->getMessage()
+            ]);
+        }
+    }
+
+    public function deleteImage(Request $request)
+    {
+        $productImage = new ProductImage();
+        $productImage->delImage($request->id_image);
+
+        return redirect()->back();
+    }
+
+    public function newVariation(Request $request)
+    {
+        $variation = new Variation();
+        $response = $variation->newVariation($request->productId, $request->title);
+
+        // dd($response);
+
+        return response()->json($response);
+    }
+
+    public function removeVariation(Request $request)
+    {
+        $variation = new Variation();
+
+        $variation->removeVariations($request->id_variation);
+
+        return response()->json([
+            'error' => false
+        ]);
+    }
+
+    public function editVariation(Request $request)
+    {
+        $variation = new Variation();
+        $variation->updateTitle($request->title, $request->id_variation);
+    }
+
+    public function editOption(Request $request)
+    {
+        $variation = new Variation();
+        $variation->updateOptionTitle($request->title, $request->id_option);
+    }
+
+    public function newVariationOption(Request $request)
+    {
+        try{
+            $variation = new Variation();
+            $optionId = $variation->createNewVariationOption($request);
+
+            return response()->json([
+                'errors' => false,
+                'optionId' => $optionId
+            ]);
+        } catch (Exception $e) {
+            return response()->json([
+                'errors' => true,
+                'message' => $e->getMessage()
+            ]);
+        }
+    }
+
+    public function removeOption(Request $request)
+    {
+        $variation = new Variation();
+        $variation->removeOption($request->optionId);
+
+        return true;
+    }
+}

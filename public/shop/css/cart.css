@@ -1,0 +1,235 @@
+.main-cart{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 98%;
+}
+.btn-back-to-shop{
+    background-color: #9a42ed;
+    color: #fff;
+    font-family: Montserrat;
+    padding: 5px 15px;
+    text-decoration: none;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+.finish-order{
+    color: #fff;
+    font-family: Montserrat;
+    padding: 5px;
+    text-decoration: none;
+    font-weight: 500;
+    text-transform: uppercase;
+    width: 100%;
+    border: 0;
+    background-color:  #f37431;
+    margin-top: 10px;
+}
+
+.cart-area{
+    display: flex;
+    width: 100%;
+    margin-top: 20px;
+    flex-direction: column;
+}
+
+/* Cart Item */
+
+.cart-item{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    border-bottom: .3px rgb(238, 238, 238) solid;
+    padding-bottom: 5px;
+}
+.product-img{
+    flex: 1;
+}
+.product-img img{
+    width: 90%;
+    height: 100%;
+}
+.product-middle{
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+}
+.product-title{
+    font-family: Montserrat;
+    font-size: 14px;
+    font-weight: 700;
+    color: rgb(41, 41, 41);
+}
+.brand{
+    color: #aaa;
+    font-family: Montserrat;
+    font-size: 13px;
+    margin-top: 5px;
+}
+.variations{
+    display: flex;
+    flex-direction: column;
+    margin: 10px 0;
+}
+.variations span{
+    font-family: Montserrat;
+    font-size: 12px;
+    color: #9a42ed;
+    font-weight: 700;
+}
+.product-item-subtotal{
+    font-family: Montserrat;
+    color: #9a42ed;
+    font-weight: 700;
+}
+.cart-qt{
+    display: flex;
+    flex-direction: row;
+    margin-top: 5px;
+}
+.cart-qt input{
+    width: 35px;
+    text-align: center;
+    background-color: rgb(235, 235, 235);
+    font-size: 15px;
+    font-weight: 800;
+    color: #9a42ed;
+    outline: 0;
+    border: 1px solid #ccc;
+}
+.cart-qt button{
+    width: 20px;
+    background-color: #f37431;
+    border: 0;
+    color: #fff;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.product-actions{
+    flex: 1;
+    color: #f37431;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+.shipping-area{
+    margin: 0;
+}
+.shipping-form{
+    width: 100%;
+    margin-top: 25px;
+}
+.shipping-form label{
+    font-family: Montserrat;
+    color: rgb(41, 41, 41);
+}
+.shipping-form input{
+    background-color: #edeef0;
+    border: 0;
+    outline: 0;
+    font-size: 15px;
+    padding: 10px;
+}
+
+.shipping-form button{
+    padding: 10px;
+    border: 0;
+    font-size: 15px;
+    background-color: #9a42ed;
+    color: #fff;
+}
+
+
+.finish-order-area{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+}
+.finish-order-button{
+    color: #fff;
+    font-family: Montserrat;
+    padding: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    text-transform: uppercase;
+    width: 100%;
+    border: 0;
+    background-color:  #f37431;
+    margin-top: 10px;
+    transition: all ease-in .5s;
+}
+.finish-order-button:hover{
+    background-color:  #db611f;
+}
+.text-success{
+    color: #2AB523;
+    font-size: 14px;
+    line-height: 1;
+    margin: 10px 0 8px 0;
+    font-family: Montserrat;
+}
+@media only screen and (min-width: 1080px){
+    .bottom-area{
+        display: flex;
+        width: 100%;
+        flex-direction: row;
+    }
+    .shipping-area, .totals-area{
+        flex: 1;
+        width: 100% !important;
+    }
+    .shipping-form{
+        display: flex;
+        flex-direction: column;
+    }
+    .shipping-form button{
+        margin-top: 10px;
+    }
+    .box-right{
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding-left: 25px;
+    }
+    .totals-area{
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+    .total{
+        margin-top: 20px;
+        font-size: 27px;
+        font-weight: 800;
+    }
+    .product-middle{
+        flex: 5;
+        flex-direction: row;
+        height: 80px;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .product-title{
+        flex: 2;
+    }
+    .brand{
+        /* flex: 1; */
+        color: #fff;
+    }
+    .variations{
+        flex: 3;
+    }
+    .product-item-subtotal{
+        flex: 1;
+    }
+    .cart-qt{
+        flex: 1;
+        padding: 5px;
+    }
+}

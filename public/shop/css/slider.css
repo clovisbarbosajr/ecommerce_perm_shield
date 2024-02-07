@@ -1,0 +1,50 @@
+*{
+    --main-color: #6a16b9;
+}
+
+.slider{
+    background-color: rgb(34, 34, 34);
+    display: flex;
+    flex: 1;
+    height: 250px;
+    transition: .5s all ease-in-out;
+    padding: 15px;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.slider-title{
+    color: #fff;
+    font-family: Montserrat;
+    margin-bottom: 10px;
+}
+.slider-content{
+    display: flex;
+    flex:1;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+.slider-description{
+    color: #fff;
+    font-family: Montserrat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: justify;
+    max-width: 690px;
+}
+.slider-link{
+    color: #fff;
+    font-family: Montserrat;
+    padding: 15px;
+    margin-top: 40px;
+    background-color: var(--main-color);
+    text-decoration: none;
+}
+
+@media only screen and (min-width: 1080px){
+    .slider{
+        height: 450px;
+    }
+}

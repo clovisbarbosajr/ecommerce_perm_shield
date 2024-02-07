@@ -1,0 +1,12 @@
+.preloader{
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#lottie{
+    width: 200px;
+}

@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Http\Controllers\Shop;
+
+use Exception;
+use App\Models\Product;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+
+class ProductController extends Controller
+{
+    public function index(Request $request, $slug)
+    {
+        $product = new Product();
+
+        $prod = $product->getProductBySlug($slug);
+
+        $data = [
+            'product' => $prod,
+            'mainProducts' => $product->getProductsRelateds($prod->id_category, 4) // Products relateds
+        ];
+
+        return view('shop.product-single', $data);
+    }
+
+    public function getProductData($id_product)
+    {
+        $product = new Product();
+
+        try{
+            return $product->getProductsById($id_product);
+        } catch (Exception $e){
+            return $e->getMessage();
+        }
+    }
+}
