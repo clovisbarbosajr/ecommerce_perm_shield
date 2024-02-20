@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="M_Adnan">
+    <title>Permshield - Luxury Flooring</title>
+
+    <!-- SLIDER REVOLUTION 4.x CSS SETTINGS -->
+    <link rel="stylesheet" type="text/css" href="{{ asset('template/rs-plugin/css/settings.css') }}" media="screen" />
+
+    <!-- Bootstrap Core CSS -->
+    <link href="{{ asset('template/css/bootstrap.min.css') }}" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="{{ asset('template/css/font-awesome.min.css') }}" rel="stylesheet" type="text/css">
+    <link href="{{ asset('template/css/ionicons.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('template/css/main.css') }}" rel="stylesheet">
+    <link href="{{ asset('template/css/style.css') }}" rel="stylesheet">
+    <link href="{{ asset('template/css/responsive.css') }}" rel="stylesheet">
+
+    <!-- JavaScripts -->
+    <script src="{{ asset('template/js/modernizr.js') }}"></script>
+
+    <!-- Online Fonts -->
+    <link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Playfair+Display:400,700,900' rel='stylesheet' type='text/css'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+<![endif]-->
+
+</head>
+
+<body>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="position-center-center">
+            <div class="ldr"></div>
+        </div>
+    </div>
+
+    <!-- Wrap -->
+    <div id="wrap">
+
+        @component('template.components.header')
+        @endcomponent
+
+        @yield('content')
+
+        <!--======= FOOTER =========-->
+        <footer>
+            <div class="container">
+
+                <!-- ABOUT Location -->
+                <div class="col-md-3">
+                    <div class="about-footer"> <img class="margin-bottom-30"
+                            src="{{ asset('template/images/logos/logo-light.png') }}"
+                            style="width: 180px;" alt="">
+                        <p><i class="icon-pointer"></i> 1800 N Powerline Rd #5,
+                            Pompano Beach, FL 33069</p>
+                        <p><i class="icon-call-end"></i> 954.586.4535</p>
+                        <p><i class="icon-envelope"></i> info@permshield.com</p>
+                    </div>
+                </div>
+
+                <!-- HELPFUL LINKS -->
+                <div class="col-md-3">
+                    <h6>HELPFUL LINKS</h6>
+                    <ul class="link">
+                        <li><a href="#."> Products</a></li>
+                        <li><a href="#."> Find a Store</a></li>
+                        <li><a href="#."> Features</a></li>
+                        <li><a href="#."> Privacy Policy</a></li>
+                        <li><a href="#."> Blog</a></li>
+                        <li><a href="#."> Press Kit </a></li>
+                    </ul>
+                </div>
+
+                <!-- SHOP -->
+                <div class="col-md-3">
+                    <h6>SHOP</h6>
+                    <ul class="link">
+                        <li><a href="#."> About Us</a></li>
+                        <li><a href="#."> Career</a></li>
+                        <li><a href="#."> Shipping Methods</a></li>
+                        <li><a href="#."> Contact</a></li>
+                        <li><a href="#."> Support</a></li>
+                        <li><a href="#."> Retailer</a></li>
+                    </ul>
+                </div>
+
+                <!-- MY ACCOUNT -->
+                <div class="col-md-3">
+                    <h6>MY ACCOUNT</h6>
+                    <ul class="link">
+                        <li><a href="#."> Login</a></li>
+                        <li><a href="#."> My Account</a></li>
+                        <li><a href="#."> My Cart</a></li>
+                        <li><a href="#."> Wishlist</a></li>
+                        <li><a href="#."> Checkout</a></li>
+                    </ul>
+                </div>
+
+                <!-- Rights -->
+
+                <div class="rights">
+                    <p>© 2024 permshield All right reserved. </p>
+                    <p>Lovingly developed by <a style="color: #fff;" class="link" href="http://bckcode.com.br"
+                            target="_blank">BCKCode</a></p>
+                    <div class="scroll"> <a href="#wrap" class="go-up"><i class="lnr lnr-arrow-up"></i></a> </div>
+                </div>
+            </div>
+        </footer>
+
+        <!--======= RIGHTS =========-->
+
+    </div>
+    <script src="{{ asset('template/js/jquery-1.11.3.min.js') }}"></script>
+    <script src="{{ asset('template/js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('template/js/own-menu.js') }}"></script>
+    <script src="{{ asset('template/js/jquery.lighter.js') }}"></script>
+    <script src="{{ asset('template/js/owl.carousel.min.js') }}"></script>
+
+    <!-- SLIDER REVOLUTION 4.x SCRIPTS  -->
+    <script type="text/javascript" src="{{ asset('template/rs-plugin/js/jquery.tp.t.min.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('template/rs-plugin/js/jquery.tp.min.js') }}"></script>
+    <script src="{{ asset('template/js/main.js') }}"></script>
+    <script src="{{ asset('template/js/main.js') }}"></script>
+</body>
+
+</html>

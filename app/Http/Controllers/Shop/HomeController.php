@@ -16,6 +16,6 @@ class HomeController extends Controller
             'products' => $product->getProducts()
         ];
 
-        return view('shop.home', $data);
+        return view('template.home', $data);
     }
 }
