@@ -64,9 +64,9 @@
 
                 <!-- ABOUT Location -->
                 <div class="col-md-3">
-                    <div class="about-footer"> <img class="margin-bottom-30"
+                    <div class="about-footer"> <a href="{{ route('home') }}"><img class="margin-bottom-30"
                             src="{{ asset('template/images/logos/logo-light.png') }}"
-                            style="width: 180px;" alt="">
+                            style="width: 180px;" alt=""></a>
                         <p><i class="icon-pointer"></i> 1800 N Powerline Rd #5,
                             Pompano Beach, FL 33069</p>
                         <p><i class="icon-call-end"></i> 954.586.4535</p>

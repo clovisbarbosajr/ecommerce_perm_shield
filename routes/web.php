@@ -94,7 +94,7 @@ Route::get('/', [\App\Http\Controllers\Shop\HomeController::class, 'index'])->na
 
 Route::prefix('/categoria/')->controller(CategoriesController::class)->name('category.')->group(function () {
     Route::post('/get', 'getCategories');
-    Route::get('/{slug}', 'index');
+    Route::get('/{slug}', 'index')->name('list');
 });
 
 Route::prefix('/produto/')->name('product.')->controller(ProductController::class)->group(function () {

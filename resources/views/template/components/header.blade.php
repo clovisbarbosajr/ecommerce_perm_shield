@@ -4,7 +4,7 @@
         <div class="container">
 
             <!-- Logo -->
-            <div class="logo"> <a href="index.html"><img class="img-responsive"
+            <div class="logo"> <a href="{{ route('home') }}"><img class="img-responsive"
                         src="{{ asset('template/images/logos/logo-light.png') }}" alt="" style="width:180px;"></a> </div>
             <nav class="navbar ownmenu">
                 <div class="navbar-header">
@@ -20,10 +20,12 @@
                         <li class="dropdown"> <a href="#." class="dropdown-toggle"
                                 data-toggle="dropdown">Products</a>
                             <ul class="dropdown-menu">
-                                <li> <a href="index.html">Luxury Vinyl Planks</a> </li>
-                                <li> <a href="index-1.html">Stairs</a> </li>
+                                @foreach ($globalCategories as $category)
+                                    <li> <a href="{{ route('category.list', $category->category_slug) }}">{{ $category->category_title }}</a> </li>
+                                @endforeach
+                                {{-- <li> <a href="index-1.html">Stairs</a> </li>
                                 <li> <a href="index-2.html">Trims</a></li>
-                                <li> <a href="index-header-1.html">Underlayment</a></li>
+                                <li> <a href="index-header-1.html">Underlayment</a></li> --}}
                             </ul>
                         </li>
 
