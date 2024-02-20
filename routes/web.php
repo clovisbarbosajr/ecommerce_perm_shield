@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\IndexController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\ProductsController;
 use App\Http\Controllers\Admin\SalesController;
+use App\Http\Controllers\PagesController;
 use App\Http\Controllers\Shop\CartController;
 use App\Http\Controllers\Shop\CategoriesController;
 use App\Http\Controllers\Shop\CustomerController;
@@ -91,6 +92,10 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
 });
 
 Route::get('/', [\App\Http\Controllers\Shop\HomeController::class, 'index'])->name('home');
+
+Route::prefix('/pages/')->controller(PagesController::class)->name('pages.')->group(function () {
+    Route::any('{page_slug?}', 'index')->name('all');
+});
 
 Route::prefix('/categoria/')->controller(CategoriesController::class)->name('category.')->group(function () {
     Route::post('/get', 'getCategories');

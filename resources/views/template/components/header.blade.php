@@ -39,7 +39,7 @@
                             </ul>
                         </li>
 
-                        <li> <a href="#">Visualizer </a> </li>
+                        <li> <a href="{{ route('pages.all', 'visualizer') }}">Visualizer </a> </li>
                         <li> <a href="#">Where to buy</a> </li>
                         <li> <a href="#">Contact US </a> </li>
                     </ul>
