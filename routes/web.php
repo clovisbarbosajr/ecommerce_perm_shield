@@ -15,7 +15,7 @@ use App\Http\Controllers\Shop\ProductController;
 use App\Http\Controllers\Shop\ShippingController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('/administrativo')->name('admin.')->group(function () {
+Route::prefix('/admin')->name('admin.')->group(function () {
     Route::controller(LoginController::class)->name('login.')->group(function(){
         Route::get('/login', 'login')->name('view');
         Route::post('/login', 'loginAction')->name('action');
