@@ -32,16 +32,16 @@
                         <li class="dropdown"> <a href="#." class="dropdown-toggle"
                                 data-toggle="dropdown">View Resources</a>
                             <ul class="dropdown-menu">
-                                <li> <a href="index.html">Warranty Registration</a> </li>
-                                <li> <a href="index-1.html">Installation & Maintenance</a> </li>
-                                <li> <a href="index-2.html">Flooring FAQs</a></li>
-                                <li> <a href="index-header-1.html">Digital Catalog</a></li>
+                                <li> <a href="{{ route('pages.all', 'warranty-registration') }}">Warranty Registration</a> </li>
+                                <li> <a href="{{ route('pages.all', 'installation-maintenance') }}">Installation & Maintenance</a> </li>
+                                <li> <a href="{{ route('pages.all', 'flooring-faqs') }}">Flooring FAQs</a></li>
+                                <li> <a href="{{ route('pages.all', 'digital-catalog') }}">Digital Catalog</a></li>
                             </ul>
                         </li>
 
                         <li> <a href="{{ route('pages.all', 'visualizer') }}">Visualizer </a> </li>
-                        <li> <a href="#">Where to buy</a> </li>
-                        <li> <a href="#">Contact US </a> </li>
+                        <li> <a href="{{ route('pages.all', 'where-to-buy') }}">Where to buy</a> </li>
+                        <li> <a href="{{ route('pages.all', 'contact-us') }}">Contact US </a> </li>
                     </ul>
                 </div>
 

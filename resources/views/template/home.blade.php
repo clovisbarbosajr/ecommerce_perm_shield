@@ -374,7 +374,7 @@
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <img src="{{ asset('template/images/view-in-my-room.jpg') }}" style="width: 100%;"
                                 alt="">
-                            <h5>View In My Room</h5>
+                            <h5><a target="_blank" href="{{ route('pages.all', 'visualizer') }}">View In My Room</a></h5>
                         </div>
                     </div>
                     <div class="col-sm-4">
