@@ -24,7 +24,7 @@ class CategoriesController extends Controller
             'products' => $product->getProducts($category_data->id)
         ];
 
-        return view('template.category', $data);
+        return view('template.categories.luxury-pinyl-planks', $data);
 
     }
 

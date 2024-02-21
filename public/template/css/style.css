@@ -8,21 +8,21 @@
 -------------------------------------------------------------------*/
 
 /*------------------------------------------------------------------
-body 
+body
  + WRAP
  + HEADER
  + NAVIGATION
  + BANNER
  + SERVICES
  + OUR FEATURED FOUNDERS
- + BLOG UPDATES 
+ + BLOG UPDATES
  + APPOINMENT
  + NEWS FROM BLOG
  + PARTNERS / CLIENTS
  + FOOTER
  + SOCIAL ICONS
  + MEGA MENU
- + 3 MENU LEVEL 
+ + 3 MENU LEVEL
 -------------------------------------------------------------------*/
 /*=======================================================
       IMPORT FILE
@@ -789,7 +789,7 @@ header.light-head .ownmenu .nav .dropdown-menu {
 header.light-head .ownmenu .nav ul.dropdown-menu li a {
 	color: #fff !important;
 	border-bottom: 1px solid rgba(255,255,255,0.1);
-} 
+}
 header.light-head .ownmenu .nav .dropdown-menu li a:after{
 	color:#fff;
 }
@@ -3365,11 +3365,11 @@ header .is-sticky .sticky .user-basket .dropdown-menu {
       SUB BANNER
 ========================================================*/
 .sub-bnr {
-	background: url(../images/sub-bnr-bg.jpg) no-repeat;
+	/* background: url(../images/sub-bnr-bg.jpg) no-repeat; */
 	background-size: cover !important;
-	min-height: 610px;
+	min-height: 510px;
 	text-align: center;
-	position: relative;
+	position: center;
 }
 .sub-bnr h4 {
 	font-size: 25px;
@@ -3842,8 +3842,8 @@ footer .subscribe input {
 	-webkit-transform: scale3d(1.1, 1.1, 1);
 	transform: scale3d(1.1, 1.1, 1);
 }
-/* -------------------------------- 
-	Main Components 
+/* --------------------------------
+	Main Components
 -------------------------------- */
 main {
 	position: relative;
@@ -4388,4 +4388,14 @@ main {
 .cart-ship-info.register .bootstrap-select.btn-group .dropdown-menu li a span.text {
 	display: inline-block;
 	font-size: 13px;
+}
+
+.custom-hero{
+    background-color: #1b1f49;
+    width: 100vw;
+    height: 15vh;
+}
+
+.custom-title{
+    color: #1b1f49 !important;
 }
