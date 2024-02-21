@@ -12,14 +12,18 @@ class CategoriesController extends Controller
     {
         $category = new Category();
         $data = [
-            'categories' => $category->getAllCategories()
+            'categories' => Category::where('category_id_parent', null)->get()
         ];
 
         return view('admin.categories.index', $data);
     }
     public function newCategory(Request $request)
     {
-        return view('admin.categories.new');
+        $data = [
+            'categories' => Category::where('category_id_parent', null)->get()
+        ];
+
+        return view('admin.categories.new', $data);
     }
     public function newCategoryAction(Request $request)
     {
@@ -34,7 +38,8 @@ class CategoriesController extends Controller
         $category = new Category();
 
         $data = [
-            'categoryData' => $category::find($request->id_category)
+            'categoryData' => $category::find($request->id_category),
+            'categories' => Category::where('category_id_parent', null)->get()
         ];
 
         return view('admin.categories.edit', $data);

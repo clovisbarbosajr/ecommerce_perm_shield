@@ -4,14 +4,24 @@ namespace App\Models;
 
 use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Category extends Model
 {
     protected $fillable = [
         'category_image',
         'category_title',
-        'category_slug'
+        'category_slug',
+        'category_id_parent'
     ];
+
+    protected $with = ['childs'];
+
+    public static function getFormatted()
+    {
+        self::where('category_id_parent', null)->get();
+    }
 
     public function getAllCategories()
     {
@@ -34,6 +44,7 @@ class Category extends Model
     {
         $category = $this::find($data->id_category);
         $category->category_title = $data->category_title;
+        $category->category_id_parent = $data->category_id_parent;
         $category->save();
 
         return true;
@@ -53,9 +64,25 @@ class Category extends Model
     public function createCategroy($data)
     {
         return $this::create([
+            'category_id_parent' => $data->category_id_parent,
             'category_image' => 'a',
             'category_title' => $data->category_title,
             'category_slug' => $data->category_slug
         ]);
+    }
+
+    /**
+     * Get all of the childs for the Category
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function childs(): HasMany
+    {
+        return $this->hasMany(Category::class, 'category_id_parent');
+    }
+
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(Category::class, 'category_id_parent');
     }
 }

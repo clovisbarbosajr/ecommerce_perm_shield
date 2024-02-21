@@ -33,6 +33,28 @@
             <div class="row mb-8">
                 <!--begin::Col-->
                 <div class="col-xl-3">
+                    <div class="fs-6 fw-bold mt-2 mb-3">Subcategoria</div>
+                </div>
+                <!--end::Col-->
+                <!--begin::Col-->
+                <div class="col-xl-9 fv-row fv-plugins-icon-container">
+                    <select class="form-control form-control-solid" name="category_id_parent" id="">
+                        <option value="">Nenhuma Categoria</option>
+                        @foreach ($categories as $category)
+                            <option value="{{$category->id}}">{{$category->category_title}}</option>
+                            @foreach ($category->childs as $child)
+                                <option disabled value="{{$child->id}}">---{{$child->category_title}}</option>
+                            @endforeach
+                        @endforeach
+                    </select>
+                <div class="fv-plugins-message-container invalid-feedback"></div></div>
+            </div>
+            <!--end::Row-->
+
+            <!--begin::Row-->
+            <div class="row mb-8">
+                <!--begin::Col-->
+                <div class="col-xl-3">
                     <div class="fs-6 fw-bold mt-2 mb-3">Slug</div>
                 </div>
                 <!--end::Col-->

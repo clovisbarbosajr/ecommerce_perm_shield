@@ -30,6 +30,6 @@ class AppServiceProvider extends ServiceProvider
 
         $categories = new Category();
 
-        View::share('globalCategories', $categories->getAllCategories());
+        View::share('globalCategories', Category::where('category_id_parent', null)->get());
     }
 }
