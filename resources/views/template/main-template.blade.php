@@ -137,6 +137,7 @@
     <script type="text/javascript" src="{{ asset('template/rs-plugin/js/jquery.tp.min.js') }}"></script>
     <script src="{{ asset('template/js/main.js') }}"></script>
     <script src="{{ asset('template/js/main.js') }}"></script>
+    @stack('javascript')
 </body>
 
 </html>

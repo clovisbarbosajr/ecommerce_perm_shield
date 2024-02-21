@@ -33,4 +33,13 @@ class ProductController extends Controller
             return $e->getMessage();
         }
     }
+
+    public function allProducts(Request $request)
+    {
+        $data = [
+            'products' => Product::all()
+        ];
+
+        return view('template.products.all-products', $data);
+    }
 }

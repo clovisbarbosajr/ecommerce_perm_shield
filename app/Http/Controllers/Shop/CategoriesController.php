@@ -11,10 +11,6 @@ class CategoriesController extends Controller
 {
     public function index(Request $request)
     {
-        // $request->validate([
-        //     'slug' => ['required']
-        // ]);
-
         $category = new Category();
         $product = new Product();
 

@@ -108,6 +108,7 @@ Route::prefix('/categoria/')->controller(CategoriesController::class)->name('cat
 });
 
 Route::prefix('/produto/')->name('product.')->controller(ProductController::class)->group(function () {
+    Route::get('/', 'allProducts')->name('all');
     Route::get('{slug}', 'index')->name('single');
 
     Route::get('/dados-produto/{id_product}','getProductData');

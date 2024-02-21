@@ -6,6 +6,8 @@ use App\Models\Variation;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Product extends Model
 {
@@ -129,5 +131,20 @@ class Product extends Model
         return DB::table('product_images')
             ->where('id_product', $id_product)
             ->get();
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProductImage::class, 'id_product', 'id');
+    }
+
+    /**
+     * Get the category that owns the Product
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class, 'id_category', 'id');
     }
 }

@@ -17,8 +17,8 @@
                 <!-- NAV -->
                 <div class="collapse navbar-collapse" id="nav-open-btn">
                     <ul class="nav">
-                        <li class="dropdown"> <a href="#." class="dropdown-toggle"
-                                data-toggle="dropdown">Products</a>
+                        <li class="dropdown"> <a href="{{ route('product.all') }}" class="dropdown-toggle"
+                                >Products</a>
                             <ul class="dropdown-menu">
                                 @foreach ($globalCategories as $category)
                                     <li> <a href="{{ route('category.list', $category->category_slug) }}">{{ $category->category_title }}</a> </li>

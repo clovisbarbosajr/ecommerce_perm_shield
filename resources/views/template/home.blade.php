@@ -52,7 +52,7 @@
                         <div class="tp-caption lfb tp-resizeme" data-x="left" data-hoffset="0" data-y="center"
                             data-voffset="240" data-speed="800" data-start="2200" data-easing="Power3.easeInOut"
                             data-elementdelay="0.1" data-endelementdelay="0.1" data-endspeed="300" data-scrolloffset="0"
-                            style="z-index: 8;"><a href="#." class="btn" style="background-color: #1b1f49;">All
+                            style="z-index: 8;"><a href="{{ route('product.all') }}" class="btn" style="background-color: #1b1f49;">All
                                 Products</a> </div>
                     </li>
 
@@ -100,7 +100,7 @@
                         <div class="tp-caption lfb tp-resizeme" data-x="left" data-hoffset="0" data-y="center"
                             data-voffset="240" data-speed="800" data-start="2200" data-easing="Power3.easeInOut"
                             data-elementdelay="0.1" data-endelementdelay="0.1" data-endspeed="300" data-scrolloffset="0"
-                            style="z-index: 8;"><a href="#." class="btn" style="background-color: #1b1f49;">See
+                            style="z-index: 8;"><a href="{{ route('pages.all', 'visualizer') }}" class="btn" style="background-color: #1b1f49;">See
                                 it in my Room</a> </div>
                     </li>
                 </ul>
