@@ -20,7 +20,7 @@ class ProductController extends Controller
             'mainProducts' => $product->getProductsRelateds($prod->id_category, 4) // Products relateds
         ];
 
-        return view('shop.product-single', $data);
+        return view('template.products.single', $data);
     }
 
     public function getProductData($id_product)
