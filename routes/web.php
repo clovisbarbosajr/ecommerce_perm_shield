@@ -1,4 +1,6 @@
 <?php
+
+use App\Http\Controllers\ActionsController;
 use App\Http\Controllers\Admin\CategoriesController as AdminCategoriesController;
 use App\Http\Controllers\Admin\CustomersController;
 use App\Http\Controllers\Admin\IndexController;
@@ -92,6 +94,9 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
 });
 
 Route::get('/', [\App\Http\Controllers\Shop\HomeController::class, 'index'])->name('home');
+Route::prefix('/actions/')->controller(ActionsController::class)->name('actions.')->group(function () {
+    Route::post('send-contact-form', 'sendContactForm')->name('sendContactForm');
+});
 
 Route::prefix('/pages/')->controller(PagesController::class)->name('pages.')->group(function () {
     Route::any('{page_slug?}', 'index')->name('all');
