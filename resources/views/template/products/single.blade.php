@@ -53,20 +53,15 @@
                                     </div>
                                 </li> --}}
 
-                                <!-- COLORS -->
-                                <li><span class="margin-right-20">Colors</span></li>
-                                <li class="col-xs-8">
-                                    <ul class="colors-shop">
-                                        <li><a href="#." style="background:#958170;"></a></li>
-                                        <li><a href="#." style="background:#c9a688;"></a></li>
-                                        <li><a href="#." style="background:#c9c288;"></a></li>
-                                        <li><a href="#." style="background:#a7c988;"></a></li>
-                                        <li><a href="#." style="background:#9ed66b;"></a></li>
-                                        <li><a href="#." style="background:#6bd6b1;"></a></li>
-                                        <li><a href="#." style="background:#82c2dc;"></a></li>
-                                        <li><a href="#." style="background:#8295dc;"></a></li>
-                                    </ul>
-                                </li>
+                                @foreach ($product->variations as $variation)
+
+                                    @if (view()->exists('template.components.variations.'.Str::slug($variation->variation_title)))
+                                        @component('template.components.variations.'.Str::slug($variation->variation_title), ['options' => $variation->options])
+
+                                        @endcomponent
+                                    @endif
+
+                                @endforeach
 
                                 <!-- ORDER SAMPLE -->
                                 <li class="col-xs-12"> <a href="#." class="btn">Order Sample</a> </li>

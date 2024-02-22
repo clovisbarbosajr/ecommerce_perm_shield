@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Variation;
+use App\Models\ProductVariation;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
@@ -138,13 +139,18 @@ class Product extends Model
         return $this->hasMany(ProductImage::class, 'id_product', 'id');
     }
 
-    /**
-     * Get the category that owns the Product
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-     */
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class, 'id_category', 'id');
+    }
+
+    /**
+     * Get all of the variations for the Product
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function variations(): HasMany
+    {
+        return $this->hasMany(ProductVariation::class, 'id_product', 'id');
     }
 }
