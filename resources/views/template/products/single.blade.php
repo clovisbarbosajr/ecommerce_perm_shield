@@ -42,26 +42,30 @@
                         <!-- Short By -->
                         <div class="some-info">
                             <ul class="row margin-top-30">
-                                {{-- <li class="col-xs-4">
+                                <li class="col-xs-4">
                                     <div class="quinty">
                                         <!-- QTY -->
-                                        <select class="selectpicker">
+                                        <select class="selectpicker" disabled>
                                             <option>1</option>
-                                            <option>2</option>
-                                            <option>3</option>
                                         </select>
                                     </div>
-                                </li> --}}
+                                </li>
 
-                                @foreach ($product->variations as $variation)
+                                {{-- @foreach ($product->variations as $variation)
 
-                                    @if (view()->exists('template.components.variations.'.Str::slug($variation->variation_title)))
-                                        @component('template.components.variations.'.Str::slug($variation->variation_title), ['options' => $variation->options])
+                                    <div class="row" style="margin-left: 15px;">
+                                        @if (view()->exists('template.components.variations.'.Str::slug($variation->variation_title)))
+                                            @component('template.components.variations.'.Str::slug($variation->variation_title), ['options' => $variation->options, 'variation' => $variation])
+
+                                            @endcomponent
+                                        @else
+                                        @component('template.components.variations.variation', ['options' => $variation->options, 'variation' => $variation])
 
                                         @endcomponent
-                                    @endif
+                                        @endif
+                                    </div>
 
-                                @endforeach
+                                @endforeach --}}
 
                                 <!-- ORDER SAMPLE -->
                                 <li class="col-xs-12"> <a href="#." class="btn">Order Sample</a> </li>
@@ -95,7 +99,7 @@
                 <ul class="nav nav-tabs animate fadeInUp" data-wow-delay="0.4s" role="tablist">
                     <li role="presentation" class="active"><a href="#descr" role="tab"
                             data-toggle="tab">DESCRIPTION</a></li>
-                    <li role="presentation"><a href="#review" role="tab" data-toggle="tab">REVIEW (03)</a></li>
+                    {{-- <li role="presentation"><a href="#review" role="tab" data-toggle="tab">REVIEW (03)</a></li> --}}
                     <li role="presentation"><a href="#tags" role="tab" data-toggle="tab">INFORMATION</a></li>
                 </ul>
 
