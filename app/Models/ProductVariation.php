@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class ProductVariation extends Model
 {
     use HasFactory;
-    private $table = 'product_variations';
+    protected $table = 'product_variations';
 
     /**
      * Get all of the options for the ProductVariation

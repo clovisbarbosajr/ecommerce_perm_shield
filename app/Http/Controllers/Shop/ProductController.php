@@ -6,6 +6,10 @@ use Exception;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\ProductAttr;
+use App\Models\ProductAttrOption;
+use App\Models\ProductVariation;
+use App\Models\ProductVariationOption;
 
 class ProductController extends Controller
 {
@@ -27,17 +31,45 @@ class ProductController extends Controller
     {
         $product = new Product();
 
-        try{
+        try {
             return $product->getProductsById($id_product);
-        } catch (Exception $e){
+        } catch (Exception $e) {
             return $e->getMessage();
         }
     }
 
     public function allProducts(Request $request)
     {
+        $filters = $request->query();
+
+        $products = [];
+
+        if (!empty($filters)) {
+
+            foreach ($filters as $key => $value) {
+                // id_variation = attr_option->id
+                // variation_option_title = $value
+
+                // pega o registro do attr pelo titulo
+                $attr = ProductAttr::where('title', 'LIKE', '%' . $key . '%')->first();
+
+                // pega o registro do attr_option pelo titulo do attr
+                $attr_option = ProductAttrOption::where('attr_id', $attr->id)->where('title', 'LIKE', '%' . $value . '%')->first();
+
+                // Pega todos product_variation_option pelo id do attr_option
+                $product_variation_option = ProductVariationOption::where('id_variation', $attr_option->id)->where('variation_option_title', 'LIKE', '%' . $value . '%')->first();
+                if ($product_variation_option) {
+                    $product_variation = ProductVariation::find($product_variation_option->id);
+
+                    $product = Product::find($product_variation->id_product);
+
+                    $products[] = $product;
+                }
+            }
+        }
+
         $data = [
-            'products' => Product::all()
+            'products' => (!empty($filters)) ? array_unique($products) : Product::all()
         ];
 
         return view('template.products.all-products', $data);

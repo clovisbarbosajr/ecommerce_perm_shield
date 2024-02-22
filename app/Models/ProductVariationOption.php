@@ -8,5 +8,5 @@ use Illuminate\Database\Eloquent\Model;
 class ProductVariationOption extends Model
 {
     use HasFactory;
-    private $table = 'product_variations_options';
+    protected $table = 'product_variations_options';
 }

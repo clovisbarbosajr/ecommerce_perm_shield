@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Category;
+use App\Models\ProductAttr;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
@@ -28,8 +29,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Schema::defaultStringLength(1000);
 
-        $categories = new Category();
-
         View::share('globalCategories', Category::where('category_id_parent', null)->get());
+        View::share('globalproductAttr', ProductAttr::all());
     }
 }
