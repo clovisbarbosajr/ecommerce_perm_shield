@@ -186,7 +186,7 @@
 
                         </div>
                         <div class="item-name">
-                            <a href="#.">White</a>
+                            <a href="{{ route('product.all') }}?color=White">White</a>
                         </div>
                     </div>
 
@@ -197,7 +197,7 @@
 
                         </div>
                         <div class="item-name">
-                            <a href="#.">Tan</a>
+                            <a href="{{ route('product.all') }}?color=Tan">Tan</a>
                         </div>
                     </div>
 
@@ -208,7 +208,7 @@
 
                         </div>
                         <div class="item-name">
-                            <a href="#.">Grey </a>
+                            <a href="{{ route('product.all') }}?color=Grey">Grey </a>
                         </div>
                     </div>
 
@@ -219,7 +219,7 @@
 
                         </div>
                         <div class="item-name">
-                            <a href="#.">Brown </a>
+                            <a href="{{ route('product.all') }}?color=Brown">Brown </a>
                         </div>
                     </div>
 
@@ -230,7 +230,7 @@
 
                         </div>
                         <div class="item-name">
-                            <a href="#.">Black </a>
+                            <a href="{{ route('product.all') }}?color=Black">Black </a>
                         </div>
                     </div>
                 </div>

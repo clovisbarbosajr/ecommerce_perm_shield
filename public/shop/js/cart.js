@@ -3,8 +3,8 @@ const cart = {
         document.querySelector('#add_to_cart_button').addEventListener('click', this.addToCart)
         // document.querySelector('#btn-close-modal').addEventListener('click', this.closeModal)
     },
-    addToCart: async function () {
-        let idProduct = document.querySelector('input[name="idp"]').value
+    addToCart: async function (id = null) {
+        let idProduct = (id !== null) ? id : document.querySelector('input[name="idp"]').value
         let productData = await (await cart.getProductData(idProduct)).json()
         let productVariations = []
         let qty = 1     //document.querySelector('input[name="qty"]').value
@@ -63,7 +63,9 @@ const cart = {
 
         for (let i in products) {
 
-            listItem += '<li><div class="media-left"><div class="cart-img"> <a href="#"> <img style="width: 100%;" class="media-object img-responsive" src="'+base_site_storage+''+products[i].images[0]['file']+'" alt="..."> </a> </div></div><div class="media-body"><h6 class="media-heading">'+products[i].product_title+'</h6><span class="price">&nbsp;</span> <span class="qty">QTY: 01</span></div></li>'
+            let file = (products[i].images.length > 0) ? base_site_storage+''+products[i].images[0]['file'] : '';
+
+            listItem += '<li><div class="media-left"><div class="cart-img"> <a href="#"> <img style="width: 100%;" class="media-object img-responsive" src="'+file+'" alt="..."> </a> </div></div><div class="media-body"><h6 class="media-heading">'+products[i].product_title+'</h6><span class="price">&nbsp;</span> <span class="qty">QTY: 01</span></div></li>'
         }
 
         listItem += '<a href="'+cart_url+'" class="btn" style="background-color: #1b1f49 !important; color: #fff!important;">VIEW SAMPLES</a>'

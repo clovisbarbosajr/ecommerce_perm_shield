@@ -211,7 +211,6 @@
 @push('javascript')
     <script src="{{ asset('shop/js/cart.js') }}"></script>
     <script>
-        let base_site_storage = '{{URL::to("/")}}/storage/'
         cart.init()
     </script>
 @endpush

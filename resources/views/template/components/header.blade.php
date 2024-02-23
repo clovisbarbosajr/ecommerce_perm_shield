@@ -76,9 +76,15 @@
                                 @foreach (Cart::content() as $cart)
                                     <li>
                                         <div class="media-left">
-                                            <div class="cart-img"> <a href="#"> <img
-                                                        class="media-object img-responsive" src="{{ asset('storage/'.$cart->productData->images[0]->file) }}"
-                                                        alt="..."> </a> </div>
+                                            <div class="cart-img">
+                                                <a href="#">
+                                                    @if (count($cart->productData->images) > 0)
+                                                        <img class="media-object img-responsive" src="{{ asset('storage/'.$cart->productData->images[0]->file) }}" alt="...">
+                                                    @else
+                                                        <img />
+                                                    @endif
+                                                </a>
+                                            </div>
                                         </div>
                                         <div class="media-body">
                                             <h6 class="media-heading">{{ $cart->name }}</h6>
@@ -90,7 +96,7 @@
                                 {{-- <li>
                                     <h5 class="text-center">SUBTOTAL: 258.00 USD</h5>
                                 </li> --}}
-                                
+
                                 <a style="background-color: #1b1f49 !important; color: #fff!important;" href="{{route('cart.index')}}" class="btn">VIEW
                                     SAMPLES</a>
                             </ul>

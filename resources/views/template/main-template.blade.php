@@ -139,6 +139,7 @@
     <script src="{{ asset('shop/js/lottie.js') }}"></script>
     <script>
         const cart_url = '{{URL::to("/carrinho")}}'
+        let base_site_storage = '{{URL::to("/")}}/storage/'
     </script>
     @stack('javascript')
 </body>

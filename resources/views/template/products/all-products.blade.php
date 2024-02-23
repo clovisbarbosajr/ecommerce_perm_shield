@@ -83,6 +83,7 @@
                             @component('template.components.products.product_loop', ['product' => $product])
                             @endcomponent
                         @endforeach
+                        @csrf
                     </div>
                 </div>
             </div>
@@ -92,9 +93,10 @@
 @endsection
 
 @push('javascript')
+    <script src="{{ asset('shop/js/cart.js') }}"></script>
     <script>
         function addProduct(id) {
-            alert('product add: ' + id)
+            cart.addToCart(id)
         }
 
         function handleFilter(filter_name, value) {
