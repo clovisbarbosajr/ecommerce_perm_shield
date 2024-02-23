@@ -10,6 +10,7 @@ use App\Models\ProductAttr;
 use App\Models\ProductAttrOption;
 use App\Models\ProductVariation;
 use App\Models\ProductVariationOption;
+use Gloudemans\Shoppingcart\Facades\Cart;
 
 class ProductController extends Controller
 {
@@ -23,7 +24,7 @@ class ProductController extends Controller
             'product' => $prod,
             'mainProducts' => $product->getProductsRelateds($prod->id_category, 4) // Products relateds
         ];
-
+// dd(Cart::content()['027c91341fd5cf4d2579b49c4b6a90da']);
         return view('template.products.single', $data);
     }
 

@@ -137,6 +137,9 @@
     <script type="text/javascript" src="{{ asset('template/rs-plugin/js/jquery.tp.min.js') }}"></script>
     <script src="{{ asset('template/js/main.js') }}"></script>
     <script src="{{ asset('shop/js/lottie.js') }}"></script>
+    <script>
+        const cart_url = '{{URL::to("/carrinho")}}'
+    </script>
     @stack('javascript')
 </body>
 

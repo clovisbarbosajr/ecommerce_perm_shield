@@ -64,9 +64,11 @@ const cart = {
         for (let i in products) {
 
             listItem += '<li><div class="media-left"><div class="cart-img"> <a href="#"> <img style="width: 100%;" class="media-object img-responsive" src="'+base_site_storage+''+products[i].images[0]['file']+'" alt="..."> </a> </div></div><div class="media-body"><h6 class="media-heading">'+products[i].product_title+'</h6><span class="price">&nbsp;</span> <span class="qty">QTY: 01</span></div></li>'
-
-            cartList.innerHTML = listItem
         }
+
+        listItem += '<a href="'+cart_url+'" class="btn" style="background-color: #1b1f49 !important; color: #fff!important;">VIEW SAMPLES</a>'
+
+        cartList.innerHTML = listItem
 
         let cartSection = document.querySelector('#cart-section')
         cartSection.classList.add('open')

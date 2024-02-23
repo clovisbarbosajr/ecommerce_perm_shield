@@ -5,7 +5,8 @@
 
             <!-- Logo -->
             <div class="logo"> <a href="{{ route('home') }}"><img class="img-responsive"
-                        src="{{ asset('template/images/logos/logo-light.png') }}" alt="" style="width:180px;"></a> </div>
+                        src="{{ asset('template/images/logos/logo-light.png') }}" alt="" style="width:180px;"></a>
+            </div>
             <nav class="navbar ownmenu">
                 <div class="navbar-header">
                     <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
@@ -17,11 +18,12 @@
                 <!-- NAV -->
                 <div class="collapse navbar-collapse" id="nav-open-btn">
                     <ul class="nav">
-                        <li class="dropdown"> <a href="{{ route('product.all') }}" class="dropdown-toggle"
-                                >Products</a>
+                        <li class="dropdown"> <a href="{{ route('product.all') }}" class="dropdown-toggle">Products</a>
                             <ul class="dropdown-menu">
                                 @foreach ($globalCategories as $category)
-                                    <li> <a href="{{ route('category.list', $category->category_slug) }}">{{ $category->category_title }}</a> </li>
+                                    <li> <a
+                                            href="{{ route('category.list', $category->category_slug) }}">{{ $category->category_title }}</a>
+                                    </li>
                                 @endforeach
                                 {{-- <li> <a href="index-1.html">Stairs</a> </li>
                                 <li> <a href="index-2.html">Trims</a></li>
@@ -29,11 +31,13 @@
                             </ul>
                         </li>
 
-                        <li class="dropdown"> <a href="#." class="dropdown-toggle"
-                                data-toggle="dropdown">View Resources</a>
+                        <li class="dropdown"> <a href="#." class="dropdown-toggle" data-toggle="dropdown">View
+                                Resources</a>
                             <ul class="dropdown-menu">
-                                <li> <a href="{{ route('pages.all', 'warranty-registration') }}">Warranty Registration</a> </li>
-                                <li> <a href="{{ route('pages.all', 'installation-maintenance') }}">Installation & Maintenance</a> </li>
+                                <li> <a href="{{ route('pages.all', 'warranty-registration') }}">Warranty
+                                        Registration</a> </li>
+                                <li> <a href="{{ route('pages.all', 'installation-maintenance') }}">Installation &
+                                        Maintenance</a> </li>
                                 <li> <a href="{{ route('pages.all', 'flooring-faqs') }}">Flooring FAQs</a></li>
                                 <li> <a href="{{ route('pages.all', 'digital-catalog') }}">Digital Catalog</a></li>
                             </ul>
@@ -50,8 +54,8 @@
                     <ul class="navbar-right">
 
                         <!-- USER INFO -->
-                        <li class="dropdown user-acc"> <a href="#" class="dropdown-toggle"
-                                data-toggle="dropdown" role="button"><i class="icon-user"></i> </a>
+                        <li class="dropdown user-acc"> <a href="#" class="dropdown-toggle" data-toggle="dropdown"
+                                role="button"><i class="icon-user"></i> </a>
                             <ul class="dropdown-menu">
                                 <li>
                                     <h6>HELLO! Jhon Smith</h6>
@@ -61,53 +65,45 @@
                                 <li><a href="#">LOG OUT</a></li>
                             </ul>
                         </li>
-
                         <!-- USER BASKET -->
                         <li class="dropdown user-basket" id="cart-section"> <a href="#" class="dropdown-toggle"
-                                data-toggle="dropdown" role="button" aria-haspopup="true"
-                                aria-expanded="true"><i class="icon-basket-loaded"></i> </a>
+                                data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true"><i
+                                    class="icon-basket-loaded"></i> </a>
+
+                            @if (Cart::content()->count() > 0)
+
                             <ul class="dropdown-menu" id="cart-section-list">
-                                <li>
-                                    <div class="media-left">
-                                        <div class="cart-img"> <a href="#"> <img
-                                                    class="media-object img-responsive"
-                                                    src="images/cart-img-1.jpg" alt="..."> </a> </div>
-                                    </div>
-                                    <div class="media-body">
-                                        <h6 class="media-heading">WOOD CHAIR</h6>
-                                        <span class="price">129.00 USD</span> <span class="qty">QTY: 01</span>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="media-left">
-                                        <div class="cart-img"> <a href="#"> <img
-                                                    class="media-object img-responsive"
-                                                    src="images/cart-img-2.jpg" alt="..."> </a> </div>
-                                    </div>
-                                    <div class="media-body">
-                                        <h6 class="media-heading">WOOD STOOL</h6>
-                                        <span class="price">129.00 USD</span> <span class="qty">QTY: 01</span>
-                                    </div>
-                                </li>
-                                <li>
+                                @foreach (Cart::content() as $cart)
+                                    <li>
+                                        <div class="media-left">
+                                            <div class="cart-img"> <a href="#"> <img
+                                                        class="media-object img-responsive" src="{{ asset('storage/'.$cart->productData->images[0]->file) }}"
+                                                        alt="..."> </a> </div>
+                                        </div>
+                                        <div class="media-body">
+                                            <h6 class="media-heading">{{ $cart->name }}</h6>
+                                            <span class="price"></span> <span class="qty">QTY: 01</span>
+                                        </div>
+                                    </li>
+                                @endforeach
+
+                                {{-- <li>
                                     <h5 class="text-center">SUBTOTAL: 258.00 USD</h5>
-                                </li>
-                                <li class="margin-0">
-                                    <div class="row">
-                                        <div class="col-xs-6"> <a href="shopping-cart.html" class="btn">VIEW
-                                                CART</a></div>
-                                        <div class="col-xs-6 "> <a href="checkout.html" class="btn">CHECK
-                                                OUT</a></div>
-                                    </div>
-                                </li>
+                                </li> --}}
+                                
+                                <a style="background-color: #1b1f49 !important; color: #fff!important;" href="{{route('cart.index')}}" class="btn">VIEW
+                                    SAMPLES</a>
                             </ul>
+
+                            @endif
+
+
                         </li>
 
                         <!-- SEARCH BAR -->
                         <li class="dropdown"> <a href="javascript:void(0);" class="search-open"><i
                                     class=" icon-magnifier"></i></a>
-                            <div class="search-inside animated bounceInUp"> <i
-                                    class="icon-close search-close"></i>
+                            <div class="search-inside animated bounceInUp"> <i class="icon-close search-close"></i>
                                 <div class="search-overlay"></div>
                                 <div class="position-center-center">
                                     <div class="search">
