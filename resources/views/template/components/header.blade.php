@@ -21,8 +21,7 @@
                         <li class="dropdown"> <a href="{{ route('product.all') }}" class="dropdown-toggle">Products</a>
                             <ul class="dropdown-menu">
                                 @foreach ($globalCategories as $category)
-                                    <li> <a
-                                            href="{{ route('category.list', $category->category_slug) }}">{{ $category->category_title }}</a>
+                                    <li> <a href="{{ route('product.all') }}?category={{$category->category_slug}}">{{ $category->category_title }}</a>
                                     </li>
                                 @endforeach
                                 {{-- <li> <a href="index-1.html">Stairs</a> </li>
