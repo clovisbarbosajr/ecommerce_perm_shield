@@ -1,5 +1,5 @@
 var animation = bodymovin.loadAnimation({
-    container: document.getElementById('lottie'), // Required
+    container: document.getElementById('loader'), // Required
     path: '/shop/lotties/preloader.json', // Required
     renderer: 'svg', // Required
     loop: true, // Optional

@@ -66,9 +66,10 @@
                                     </div>
 
                                 @endforeach --}}
-
+                                <input type="hidden" name="idp" value="{{ $product->id }}">
+                                @csrf
                                 <!-- ORDER SAMPLE -->
-                                <li class="col-xs-12"> <a href="#." class="btn">Order Sample</a> </li>
+                                <li class="col-xs-12"> <button id="add_to_cart_button" class="btn">Order Sample</button> </li>
 
                                 <!-- LIKE -->
                                 <li class="col-xs-12">
@@ -206,3 +207,11 @@
         </div>
     </section>
 @endsection
+
+@push('javascript')
+    <script src="{{ asset('shop/js/cart.js') }}"></script>
+    <script>
+        let base_site_storage = '{{URL::to("/")}}/storage/'
+        cart.init()
+    </script>
+@endpush

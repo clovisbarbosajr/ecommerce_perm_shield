@@ -115,7 +115,7 @@
                 <!-- Rights -->
 
                 <div class="rights">
-                    <p>© 2024 permshield All right reserved. </p>
+                    <p>© {{date('Y')}} Permshield All right reserved. </p>
                     <p>Lovingly developed by <a style="color: #fff;" class="link" href="http://bckcode.com.br"
                             target="_blank">BCKCode</a></p>
                     <div class="scroll"> <a href="#wrap" class="go-up"><i class="lnr lnr-arrow-up"></i></a> </div>
@@ -136,7 +136,7 @@
     <script type="text/javascript" src="{{ asset('template/rs-plugin/js/jquery.tp.t.min.js') }}"></script>
     <script type="text/javascript" src="{{ asset('template/rs-plugin/js/jquery.tp.min.js') }}"></script>
     <script src="{{ asset('template/js/main.js') }}"></script>
-    <script src="{{ asset('template/js/main.js') }}"></script>
+    <script src="{{ asset('shop/js/lottie.js') }}"></script>
     @stack('javascript')
 </body>
 

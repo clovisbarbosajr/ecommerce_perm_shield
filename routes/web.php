@@ -128,6 +128,7 @@ Route::prefix('/carrinho/')->name('cart.')->controller(CartController::class)->g
 
     Route::post('/entrar', 'login');
     Route::post('/registrar', 'register');
+    Route::any('/getAll', 'getCart');
 
     Route::middleware(['auth:customer'])->group(function () {
         Route::get('/confirmar-envio', 'confirmShipping')->name('confirm-shipping');

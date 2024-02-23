@@ -63,10 +63,10 @@
                         </li>
 
                         <!-- USER BASKET -->
-                        <li class="dropdown user-basket"> <a href="#" class="dropdown-toggle"
+                        <li class="dropdown user-basket" id="cart-section"> <a href="#" class="dropdown-toggle"
                                 data-toggle="dropdown" role="button" aria-haspopup="true"
                                 aria-expanded="true"><i class="icon-basket-loaded"></i> </a>
-                            <ul class="dropdown-menu">
+                            <ul class="dropdown-menu" id="cart-section-list">
                                 <li>
                                     <div class="media-left">
                                         <div class="cart-img"> <a href="#"> <img

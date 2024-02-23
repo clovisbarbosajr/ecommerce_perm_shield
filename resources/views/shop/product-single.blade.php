@@ -141,7 +141,7 @@
 @endpush
 @push('js')
     <script src="{{ asset('shop/js/product-photos.js') }}"></script>
-    <script src="{{ asset('shop/js/cart.js') }}"></script>
+
     <script>
         product_photos.init()
     </script>

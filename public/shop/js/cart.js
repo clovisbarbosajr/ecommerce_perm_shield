@@ -1,19 +1,19 @@
 const cart = {
     init: function () {
         document.querySelector('#add_to_cart_button').addEventListener('click', this.addToCart)
-        document.querySelector('#btn-close-modal').addEventListener('click', this.closeModal)
+        // document.querySelector('#btn-close-modal').addEventListener('click', this.closeModal)
     },
     addToCart: async function () {
         let idProduct = document.querySelector('input[name="idp"]').value
         let productData = await (await cart.getProductData(idProduct)).json()
-        let productVariations = document.getElementsByName('variations[]')
+        let productVariations = []
         let qty = 1     //document.querySelector('input[name="qty"]').value
         let variations = []
 
         for(let i=0;i<productVariations.length;i++) {
             variations[i] = productVariations[i].value
         }
-        preloader.show()
+        // preloader.show()
         let req = await fetch('/carrinho/add', {
             method:'POST',
             headers:{
@@ -31,19 +31,45 @@ const cart = {
         })
 
         if (await req.ok === false) {
-            preloader.hide()
+            // preloader.hide()
             cart.handleErrors()
 
             return false
         }
 
-        let newSubtotal = await cart.getCartSubtotal()
+        cart.mountCartSection()
+
+        // let newSubtotal = await cart.getCartSubtotal()
 
         // newSubtotal = await newSubtotal.json()
         // document.querySelector('#cart-subtotal').innerHTML = 'R$'+newSubtotal;
-        cart.alertNewShippingValue()
-        preloader.hide()
+        // cart.alertNewShippingValue()
+        // preloader.hide()
 
+    },
+    mountCartSection: async function () {
+        const req = await fetch('/carrinho/getAll')
+        const response = await req.json()
+
+        let products = []
+
+        for (let i in response) {
+            let productData = await (await cart.getProductData(response[i].id)).json()
+            products[i] = productData
+        }
+
+        let cartList = document.querySelector('#cart-section-list')
+        let listItem = ''
+
+        for (let i in products) {
+
+            listItem += '<li><div class="media-left"><div class="cart-img"> <a href="#"> <img style="width: 100%;" class="media-object img-responsive" src="'+base_site_storage+''+products[i].images[0]['file']+'" alt="..."> </a> </div></div><div class="media-body"><h6 class="media-heading">'+products[i].product_title+'</h6><span class="price">&nbsp;</span> <span class="qty">QTY: 01</span></div></li>'
+
+            cartList.innerHTML = listItem
+        }
+
+        let cartSection = document.querySelector('#cart-section')
+        cartSection.classList.add('open')
     },
     getProductData: async function (id_product) {
         return await fetch('/produto/dados-produto/'+id_product)
