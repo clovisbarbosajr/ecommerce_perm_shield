@@ -25,12 +25,12 @@
 
                         <!-- LAYER NR. 2 -->
                         <!-- <div class="tp-caption sfl font-extra-bold tp-resizeme" data-x="left" data-hoffset="0"
-                            data-y="center" data-voffset="-120" data-speed="800" data-start="800"
-                            data-easing="Power3.easeInOut" data-splitin="none" data-splitout="none"
-                            data-elementdelay="0.07" data-endelementdelay="0.1" data-endspeed="300"
-                            style="z-index: 6; font-size:80px; color:#fff; text-transform:uppercase; white-space: nowrap;">
-                            <small class="font-regular"></small>
-                        </div> -->
+                                data-y="center" data-voffset="-120" data-speed="800" data-start="800"
+                                data-easing="Power3.easeInOut" data-splitin="none" data-splitout="none"
+                                data-elementdelay="0.07" data-endelementdelay="0.1" data-endspeed="300"
+                                style="z-index: 6; font-size:80px; color:#fff; text-transform:uppercase; white-space: nowrap;">
+                                <small class="font-regular"></small>
+                            </div> -->
 
                         <!-- LAYER NR. 2 -->
                         <div class="tp-caption sfr font-extra-bold tp-resizeme" data-x="left" data-hoffset="0"
@@ -42,17 +42,18 @@
 
                         <!-- LAYER NR. 2 -->
                         <!-- <div class="tp-caption sfr font-extra-bold tp-resizeme" data-x="left" data-hoffset="0"
-                            data-y="center" data-voffset="110" data-speed="800" data-start="1300"
-                            data-easing="Power3.easeInOut" data-splitin="chars" data-splitout="none"
-                            data-elementdelay="0.07" data-endelementdelay="0.1" data-endspeed="300"
-                            style="z-index: 6; font-size:120px; color:#fff; text-transform:uppercase; white-space: nowrap;">
-                            Permshield </div> -->
+                                data-y="center" data-voffset="110" data-speed="800" data-start="1300"
+                                data-easing="Power3.easeInOut" data-splitin="chars" data-splitout="none"
+                                data-elementdelay="0.07" data-endelementdelay="0.1" data-endspeed="300"
+                                style="z-index: 6; font-size:120px; color:#fff; text-transform:uppercase; white-space: nowrap;">
+                                Permshield </div> -->
 
                         <!-- LAYER NR. 4 -->
                         <div class="tp-caption lfb tp-resizeme" data-x="left" data-hoffset="0" data-y="center"
                             data-voffset="240" data-speed="800" data-start="2200" data-easing="Power3.easeInOut"
                             data-elementdelay="0.1" data-endelementdelay="0.1" data-endspeed="300" data-scrolloffset="0"
-                            style="z-index: 8;"><a href="{{ route('product.all') }}" class="btn" style="background-color: #1b1f49;">All
+                            style="z-index: 8;"><a href="{{ route('product.all') }}" class="btn"
+                                style="background-color: #1b1f49;">All
                                 Products</a> </div>
                     </li>
 
@@ -90,17 +91,18 @@
 
                         <!-- LAYER NR. 2 -->
                         <!-- <div class="tp-caption sfr font-extra-bold tp-resizeme" data-x="left" data-hoffset="0"
-                            data-y="center" data-voffset="110" data-speed="800" data-start="1300"
-                            data-easing="Power3.easeInOut" data-splitin="chars" data-splitout="none"
-                            data-elementdelay="0.07" data-endelementdelay="0.1" data-endspeed="300"
-                            style="z-index: 6; font-size:120px; color:#fff; text-transform:uppercase; white-space: nowrap;">
-                            cycle </div> -->
+                                data-y="center" data-voffset="110" data-speed="800" data-start="1300"
+                                data-easing="Power3.easeInOut" data-splitin="chars" data-splitout="none"
+                                data-elementdelay="0.07" data-endelementdelay="0.1" data-endspeed="300"
+                                style="z-index: 6; font-size:120px; color:#fff; text-transform:uppercase; white-space: nowrap;">
+                                cycle </div> -->
 
                         <!-- LAYER NR. 4 -->
                         <div class="tp-caption lfb tp-resizeme" data-x="left" data-hoffset="0" data-y="center"
                             data-voffset="240" data-speed="800" data-start="2200" data-easing="Power3.easeInOut"
                             data-elementdelay="0.1" data-endelementdelay="0.1" data-endspeed="300" data-scrolloffset="0"
-                            style="z-index: 8;"><a href="{{ route('pages.all', 'visualizer') }}" class="btn" style="background-color: #1b1f49;">See
+                            style="z-index: 8;"><a href="{{ route('pages.all', 'visualizer') }}" class="btn"
+                                style="background-color: #1b1f49;">See
                                 it in my Room</a> </div>
                     </li>
                 </ul>
@@ -122,8 +124,8 @@
                 <div class="container">
                     <div class="col-sm-6 center-block">
                         <!-- <h4>New Arrival</h4>
-                  <p>Phasellus lacinia fermentutm bibendum. Interdum et malante ipuctus non. Nulla lacinia,
-                    eros vel fermentum consectetur, ris dolor in ex. </p> -->
+                      <p>Phasellus lacinia fermentutm bibendum. Interdum et malante ipuctus non. Nulla lacinia,
+                        eros vel fermentum consectetur, ris dolor in ex. </p> -->
                     </div>
                 </div>
             </div>
@@ -249,99 +251,10 @@
                 <!-- Popular Item Slide -->
                 <div class="papular-block block-slide">
 
-                    <!-- Item -->
-                    <div class="item">
-                        <!-- Item img -->
-                        <div class="item-img"> <img class="img-2"
-                                src="{{ asset('template/images/products/mocha-floor.png') }}" alt="">
-                            <img class="img-1" src="{{ asset('template/images/products/mocha.png') }}" alt="">
-                            <!-- Overlay -->
-                            <div class="overlay">
-                                <div class="position-center-center">
-                                    <div class="inn"><a href="#" data-lighter><i class="icon-magnifier"></i></a>
-                                        <a href="#."><i class="icon-basket"></i></a> <a href="#."><i
-                                                class="icon-heart"></i></a></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Item Name -->
-                        <div class="item-name"> <a href="#.">Mocha</a>
-                            <!-- <p>Lorem ipsum dolor sit amet</p> -->
-                        </div>
-                        <!-- Price -->
-                        <!-- <span class="price"><small>$</small>299</span>  -->
-                    </div>
-
-                    <!-- Item -->
-                    <div class="item">
-                        <!-- Item img -->
-                        <div class="item-img"> <img class="img-2" src="./images/products/natural-oak-floor.png"
-                                alt=""> <img class="img-1" src="./images/products/natural-oak.png"
-                                alt="">
-                            <!-- Overlay -->
-                            <div class="overlay">
-                                <div class="position-center-center">
-                                    <div class="inn"><a href="images/product-2.jpg" data-lighter><i
-                                                class="icon-magnifier"></i></a> <a href="#."><i
-                                                class="icon-basket"></i></a> <a href="#."><i
-                                                class="icon-heart"></i></a></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Item Name -->
-                        <div class="item-name"> <a href="#.">Natural Oak</a>
-                            <!-- <p>Lorem ipsum dolor sit amet</p> -->
-                        </div>
-                        <!-- Price -->
-                        <!-- <span class="price"><small>$</small>299</span>  -->
-                    </div>
-
-                    <!-- Item -->
-                    <div class="item">
-                        <!-- Item img -->
-                        <div class="item-img"> <img class="img-2" src="./images/products/sand-dunes-floor.png"
-                                alt=""> <img class="img-1" src="./images/products/sand-dunes.png"
-                                alt="">
-                            <!-- Overlay -->
-                            <div class="overlay">
-                                <div class="position-center-center">
-                                    <div class="inn"><a href="images/product-3.jpg" data-lighter><i
-                                                class="icon-magnifier"></i></a> <a href="#."><i
-                                                class="icon-basket"></i></a> <a href="#."><i
-                                                class="icon-heart"></i></a></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Item Name -->
-                        <div class="item-name"> <a href="#.">Sand Sunes</a>
-                            <!-- <p>Lorem ipsum dolor sit amet</p> -->
-                        </div>
-                        <!-- Price -->
-                        <!-- <span class="price"><small>$</small>299</span>  -->
-                    </div>
-
-                    <!-- Item -->
-                    <div class="item">
-                        <!-- Item img -->
-                        <div class="item-img"> <img class="img-1" src="images/product-4.jpg" alt=""> <img
-                                class="img-2" src="images/product-2.jpg" alt="">
-                            <!-- Overlay -->
-                            <div class="overlay">
-                                <div class="position-center-center">
-                                    <div class="inn"><a href="images/product-4.jpg" data-lighter><i
-                                                class="icon-magnifier"></i></a> <a href="#."><i
-                                                class="icon-basket"></i></a> <a href="#."><i
-                                                class="icon-heart"></i></a></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Item Name -->
-                        <div class="item-name"> <a href="#.">Example</a>
-                            <!-- <p>Lorem ipsum dolor sit amet</p> -->
-                        </div>
-                        <!-- Price -->
-                        <!-- <span class="price"><small>$</small>299</span>  -->
-                    </div>
+                    @foreach ($products as $product)
+                        @component('template.components.products.product_loop', ['product' => $product, 'size'])
+                        @endcomponent
+                    @endforeach
                 </div>
             </div>
         </section>
@@ -381,7 +294,7 @@
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <img src="{{ asset('template/images/order-my-samples.jpg') }}" style="width: 100%;"
                                 alt="">
-                            <h5>Order My Samples</h5>
+                            <h5><a href="{{ route('product.all') }}">Order My Samples</a></h5>
                         </div>
                     </div>
                     <div class="col-sm-4">
@@ -420,17 +333,17 @@
 
         <!-- News Letter -->
         <!-- <section class="news-letter style-2 padding-top-150 padding-bottom-150">
-            <div class="container">
-                <div class="heading light-head text-center margin-bottom-30">
-                    <h4>NEWSLETTER</h4>
-                    <span>Phasellus lacinia fermentum bibendum. Interdum et malesuada fames ac ante ipsumien lacus,
-                        eu posuere odi </span>
+                <div class="container">
+                    <div class="heading light-head text-center margin-bottom-30">
+                        <h4>NEWSLETTER</h4>
+                        <span>Phasellus lacinia fermentum bibendum. Interdum et malesuada fames ac ante ipsumien lacus,
+                            eu posuere odi </span>
+                    </div>
+                    <form>
+                        <input type="email" placeholder="Enter your email address" required>
+                        <button type="submit">SEND ME</button>
+                    </form>
                 </div>
-                <form>
-                    <input type="email" placeholder="Enter your email address" required>
-                    <button type="submit">SEND ME</button>
-                </form>
-            </div>
-        </section> -->
+            </section> -->
     </div>
 @endsection

@@ -80,8 +80,10 @@
                     <!-- Popular Item Slide -->
                     <div class="papular-block row">
                         @foreach ($products as $product)
-                            @component('template.components.products.product_loop', ['product' => $product])
-                            @endcomponent
+                            <div class="col-md-4">
+                                @component('template.components.products.product_loop', ['product' => $product])
+                                @endcomponent
+                            </div>
                         @endforeach
                         @csrf
                     </div>
