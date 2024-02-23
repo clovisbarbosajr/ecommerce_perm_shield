@@ -144,13 +144,17 @@ class Product extends Model
         return $this->belongsTo(Category::class, 'id_category', 'id');
     }
 
-    /**
-     * Get all of the variations for the Product
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
-     */
     public function variations(): HasMany
     {
         return $this->hasMany(ProductVariation::class, 'id_product', 'id');
+    }
+
+    public function specifications(): HasMany
+    {
+        return $this->hasMany(ProductSpec::class, 'id_product', 'id');
+    }
+    public function resources(): HasMany
+    {
+        return $this->hasMany(ProductResource::class, 'id_product', 'id');
     }
 }

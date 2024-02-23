@@ -37,7 +37,7 @@
                         </ul>
 
                         <!-- Item Detail -->
-                        <p>{{ $product->short_description }}</p>
+                        <p>{{ $product->long_description }}</p>
 
                         <!-- Short By -->
                         <div class="some-info">
@@ -97,18 +97,32 @@
             <div class="item-decribe">
                 <!-- Nav tabs -->
                 <ul class="nav nav-tabs animate fadeInUp" data-wow-delay="0.4s" role="tablist">
-                    <li role="presentation" class="active"><a href="#descr" role="tab"
-                            data-toggle="tab">DESCRIPTION</a></li>
-                    {{-- <li role="presentation"><a href="#review" role="tab" data-toggle="tab">REVIEW (03)</a></li> --}}
-                    <li role="presentation"><a href="#tags" role="tab" data-toggle="tab">INFORMATION</a></li>
+                    <li role="presentation" class="active">
+                        <a href="#descr" role="tab"
+                            data-toggle="tab">SPECIFICATIONS
+                        </a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#review" role="tab" data-toggle="tab">
+                            REVIEW (03)
+
+                        </a></li>
+                    <li role="presentation">
+                        <a href="#tags" role="tab" data-toggle="tab">
+                            RESOURCES
+                        </a>
+                    </li>
                 </ul>
 
                 <!-- Tab panes -->
                 <div class="tab-content animate fadeInUp" data-wow-delay="0.4s">
                     <!-- DESCRIPTION -->
                     <div role="tabpanel" class="tab-pane fade in active" id="descr">
-                        <p>{{ $product->long_description }}<br>
-                        </p>
+
+                        @component('template.components.products.product_specs', ['specs' => $product->specifications])
+
+                        @endcomponent
+
                     </div>
 
                     <!-- REVIEW -->
@@ -182,7 +196,11 @@
                     </div>
 
                     <!-- TAGS -->
-                    <div role="tabpanel" class="tab-pane fade" id="tags"> </div>
+                    <div role="tabpanel" class="tab-pane fade" id="tags">
+                        @component('template.components.products.product_resources', ['resources' => $product->resources])
+
+                        @endcomponent
+                    </div>
                 </div>
             </div>
         </div>
