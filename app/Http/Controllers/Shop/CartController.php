@@ -25,13 +25,13 @@ class CartController extends Controller
             'cartItems' => $cart->getCart()
         ];
 
-        return view('shop.cart', $data);
+        return view('template.cart', $data);
     }
 
     public function getCart()
     {
         $cart = new CartM();
-        
+
         return response()->json($cart->getCart());
     }
 

@@ -5,7 +5,6 @@ const cart = {
     },
     addToCart: async function (id = null) {
         let idProduct = id
-        alert(idProduct)
         let productData = await (await cart.getProductData(idProduct)).json()
         let productVariations = []
         let qty = 1     //document.querySelector('input[name="qty"]').value
