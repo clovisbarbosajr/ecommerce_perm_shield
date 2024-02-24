@@ -65,8 +65,8 @@
                 <!-- ABOUT Location -->
                 <div class="col-md-3">
                     <div class="about-footer"> <a href="{{ route('home') }}"><img class="margin-bottom-30"
-                            src="{{ asset('template/images/logos/logo-light.png') }}"
-                            style="width: 180px;" alt=""></a>
+                                src="{{ asset('template/images/logos/logo-light.png') }}" style="width: 180px;"
+                                alt=""></a>
                         <p><i class="icon-pointer"></i> 1800 N Powerline Rd #5,
                             Pompano Beach, FL 33069</p>
                         <p><i class="icon-call-end"></i> 954.586.4535</p>
@@ -115,7 +115,7 @@
                 <!-- Rights -->
 
                 <div class="rights">
-                    <p>© {{date('Y')}} Permshield All right reserved. </p>
+                    <p>© {{ date('Y') }} Permshield All right reserved. </p>
                     <p>Lovingly developed by <a style="color: #fff;" class="link" href="http://bckcode.com.br"
                             target="_blank">BCKCode</a></p>
                     <div class="scroll"> <a href="#wrap" class="go-up"><i class="lnr lnr-arrow-up"></i></a> </div>
@@ -126,6 +126,10 @@
         <!--======= RIGHTS =========-->
 
     </div>
+    <script>
+        const cart_url = '{{ URL::to('/carrinho') }}'
+        let base_site_storage = '{{ URL::to('/') }}/storage/'
+    </script>
     <script src="{{ asset('template/js/jquery-1.11.3.min.js') }}"></script>
     <script src="{{ asset('template/js/bootstrap.min.js') }}"></script>
     <script src="{{ asset('template/js/own-menu.js') }}"></script>
@@ -136,11 +140,7 @@
     <script type="text/javascript" src="{{ asset('template/rs-plugin/js/jquery.tp.t.min.js') }}"></script>
     <script type="text/javascript" src="{{ asset('template/rs-plugin/js/jquery.tp.min.js') }}"></script>
     <script src="{{ asset('template/js/main.js') }}"></script>
-    <script src="{{ asset('shop/js/lottie.js') }}"></script>
-    <script>
-        const cart_url = '{{URL::to("/carrinho")}}'
-        let base_site_storage = '{{URL::to("/")}}/storage/'
-    </script>
+    {{-- <script src="{{ asset('shop/js/lottie.js') }}"></script> --}}
     @stack('javascript')
 </body>
 

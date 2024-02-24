@@ -69,7 +69,7 @@
                                 <input type="hidden" name="idp" value="{{ $product->id }}">
                                 @csrf
                                 <!-- ORDER SAMPLE -->
-                                <li class="col-xs-12"> <button id="add_to_cart_button" class="btn">Order Sample</button> </li>
+                                <li class="col-xs-12"> <button onclick="cart.addToCart({{$product->id}})" class="btn">Order Sample</button> </li>
 
                                 <!-- LIKE -->
                                 <li class="col-xs-12">

@@ -21,7 +21,8 @@
                         <li class="dropdown"> <a href="{{ route('product.all') }}" class="dropdown-toggle">Products</a>
                             <ul class="dropdown-menu">
                                 @foreach ($globalCategories as $category)
-                                    <li> <a href="{{ route('product.all') }}?category={{$category->category_slug}}">{{ $category->category_title }}</a>
+                                    <li> <a
+                                            href="{{ route('product.all') }}?category={{ $category->category_slug }}">{{ $category->category_title }}</a>
                                     </li>
                                 @endforeach
                                 {{-- <li> <a href="index-1.html">Stairs</a> </li>
@@ -68,17 +69,17 @@
                         <li class="dropdown user-basket" id="cart-section"> <a href="#" class="dropdown-toggle"
                                 data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true"><i
                                     class="icon-basket-loaded"></i> </a>
-
-                            @if (Cart::content()->count() > 0)
-
                             <ul class="dropdown-menu" id="cart-section-list">
+
                                 @foreach (Cart::content() as $cart)
                                     <li>
                                         <div class="media-left">
                                             <div class="cart-img">
                                                 <a href="#">
                                                     @if (count($cart->productData->images) > 0)
-                                                        <img class="media-object img-responsive" src="{{ asset('storage/'.$cart->productData->images[0]->file) }}" alt="...">
+                                                        <img class="media-object img-responsive"
+                                                            src="{{ asset('storage/' . $cart->productData->images[0]->file) }}"
+                                                            alt="...">
                                                     @else
                                                         <img />
                                                     @endif
@@ -92,17 +93,14 @@
                                     </li>
                                 @endforeach
 
-                                {{-- <li>
-                                    <h5 class="text-center">SUBTOTAL: 258.00 USD</h5>
-                                </li> --}}
-
-                                <a style="background-color: #1b1f49 !important; color: #fff!important;" href="{{route('cart.index')}}" class="btn">VIEW
-                                    SAMPLES</a>
+                                @if (Cart::content()->count() > 0)
+                                    <a style="background-color: #1b1f49 !important; color: #fff!important;"
+                                        href="{{ route('cart.index') }}" class="btn">VIEW
+                                        SAMPLES</a>
+                                @else
+                                    <div class="alert alert-warning">Empty Order</div>
+                                @endif
                             </ul>
-
-                            @endif
-
-
                         </li>
 
                         <!-- SEARCH BAR -->
