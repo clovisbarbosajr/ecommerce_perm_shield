@@ -4,7 +4,8 @@ const cart = {
         // document.querySelector('#btn-close-modal').addEventListener('click', this.closeModal)
     },
     addToCart: async function (id = null) {
-        let idProduct = (id !== null) ? id : document.querySelector('input[name="idp"]').value
+        let idProduct = id
+        alert(idProduct)
         let productData = await (await cart.getProductData(idProduct)).json()
         let productVariations = []
         let qty = 1     //document.querySelector('input[name="qty"]').value
@@ -59,6 +60,7 @@ const cart = {
         }
 
         let cartList = document.querySelector('#cart-section-list')
+
         let listItem = ''
 
         for (let i in products) {
