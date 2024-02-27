@@ -5214,3 +5214,10 @@ main {
     background-color: #337ab7;
     color: #fff;
 }
+
+.btn-reverse{
+    background-color: #337ab7!important;
+}
+.btn-reverse:hover{
+    background-color: #1b1f49!important;
+}

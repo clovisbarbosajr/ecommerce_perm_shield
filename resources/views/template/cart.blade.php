@@ -113,7 +113,7 @@
             </div>
         </section>
 
-        <a href="{{ route('cart.finish-order') }}" class="btn btn-block" style="">Finish Order</a>
+        <a href="{{ route('cart.finish-order') }}" class="btn btn-block btn-reverse" style="">Finish Order</a>
 
     </div>
 @endsection

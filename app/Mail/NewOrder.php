@@ -40,8 +40,8 @@ class NewOrder extends Mailable
                 'customer' => $this->customer,
                 'sale' => $this->sale
             ])
-            ->from('compras@dopaminefit.com.br', 'Dopamine.fit')
-            ->subject('Dopamine.Fit - Olá, '.PrimeiroNome($this->customer->customer_name).'! Recebemos seu pedido #'.$this->sale->id.'!!')
-            ->tag('Dopamine');
+            ->from('noreply@permshield.com', 'PermShield')
+            ->subject('PermShield - Hello, '.PrimeiroNome($this->customer->customer_name).'! We received your order sample  #'.$this->sale->id.'!!')
+            ->tag('PermShield');
     }
 }

@@ -108,7 +108,7 @@ class CartController extends Controller
                 'cart' => $cart->getCart()
             ];
 
-            return view('shop.finish-order', $data);
+            return view('template.finish-order', $data);
 
         } else {
             return redirect()->route('cart.confirm-shipping');
@@ -128,7 +128,7 @@ class CartController extends Controller
 
         // dd($cart->getCart());
 
-        return view('shop.confirm-shipping', $data);
+        return view('template.confirm-shipping', $data);
     }
 
     public function vLogin()
@@ -150,7 +150,7 @@ class CartController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'E-mail ou senha incorretos.',
+            'email' => 'Incorrect e-mail or password.',
         ]);
     }
 
@@ -160,7 +160,7 @@ class CartController extends Controller
 
         $request->validate([
             'email' => ['required', 'email'],
-            'name' => ['required'],
+            'customer_name' => ['required'],
             'password' => ['required']
         ]);
 
@@ -228,10 +228,9 @@ class CartController extends Controller
 
     public function closeCart(Request $request)
     {
-        // dd($request);
         $request->validate([
             'shippingValue' => ['required'],
-            'shippingMethod' => ['required'],
+            // 'shippingMethod' => ['required'],
             'addressId' => ['required'],
             'total' => ['required'],
         ]);
@@ -248,13 +247,17 @@ class CartController extends Controller
 
             $cart->destroyCart();
 
-            // Enviar Email
-            Mail::to($customerData->email)
-            ->send(new NewOrder([
+            $newOrderMail = new NewOrder([
                 'addressData' => $address::find($saleData->customer_address_id),
                 'saleData' => $saleData,
                 'customerData' => $customerData
-            ]));
+            ]);
+
+            // return $newOrderMail;
+
+            // Enviar Email
+            Mail::to($customerData->email)
+            ->send($newOrderMail);
 
             return response()->json($saleId);
         } catch (Exception $e) {

@@ -19,6 +19,8 @@ class Customer extends Authenticatable
     ];
     protected $guard = 'customer';
 
+
+
     public function verifyEmail($email)
     {
         $response = $this::where('email', $email)
@@ -41,7 +43,7 @@ class Customer extends Authenticatable
         return $this::create([
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'customer_name' => $request->name,
+            'customer_name' => $request->customer_name,
         ]);
     }
 

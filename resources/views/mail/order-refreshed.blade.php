@@ -1,8 +1,8 @@
 @extends('mail.template')
 
 @section('content')
-    <p>Olá, {{ $customer->customer_name }}!</p>
-    <p>O seu pedido #{{ $id }} foi atualizado!</p>
-    <p>Acesse sua conta para ver os detalhes do seu pedido.</p>
-    <a style="" href="{{ route('customer.order', $id) }}" target="_blank">Ver Pedido</a>
+    <p>Hello, {{ $customer->customer_name }}!</p>
+    <p>Your Order #{{ $id }} has beem updated!</p>
+    <p>Access your account to see the order detaild.</p>
+    <a style="" href="{{ route('customer.order', $id) }}" target="_blank">See Order</a>
 @endsection

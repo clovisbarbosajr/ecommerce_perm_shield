@@ -25,7 +25,7 @@ const finish_order = {
                 document.querySelector('#newFields').append(noAccount)
             }
 
-            document.querySelector('.finish-button').removeAttribute('disabled')
+            document.querySelector('#finish-button').removeAttribute('disabled')
         } else {
             document.querySelector('#userEmail').classList.add('required')
             document.querySelector('label[for="email"]').classList.add('label-required')

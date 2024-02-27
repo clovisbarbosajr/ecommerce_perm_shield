@@ -2,7 +2,7 @@ const confirm_address = {
     init:function () {
 
         document.querySelector('#select_address').addEventListener('change', this.handleChangeSelectAddress)
-        document.querySelector('#btn-close-modal').addEventListener('click', this.closeModal)
+        // document.querySelector('#btn-close-modal').addEventListener('click', this.closeModal)
         document.querySelector('#create_address').addEventListener('click', this.addAddress)
         document.querySelector('#next-step-pay').addEventListener('click', this.handleSubmit)
     },
@@ -260,13 +260,13 @@ const confirm_address = {
 
     },
     handleSubmit: async function (e) {
-        preloader.show()
+        // preloader.show()
         e.preventDefault()
 
-        let shippingValue = window.localStorage.getItem('shippingValue')
-        let shippingMethod = window.localStorage.getItem('shippingMethod')
+        let shippingValue = 0
+        let shippingMethod = null
         let addressId = document.querySelector('select[name="select_address"]').value
-        let total = window.localStorage.getItem('total')
+        let total = 0
 // Finaliza com uma requisição ajax onde:
         let req = await fetch ('/carrinho/fechar', {
             method: 'POST',
@@ -286,8 +286,7 @@ const confirm_address = {
         let saleId = await req.json()
 
 
-        setTimeout(()=>window.location.href = '/pedido/pagamento/'+saleId, 1500)
-        // preloader.hide()
+        setTimeout(()=>window.location.href = '/area-cliente/pedido/'+saleId, 1500)
     },
     setCartTotal: async function () {
         let req = await fetch('/carrinho/subtotalUn')
