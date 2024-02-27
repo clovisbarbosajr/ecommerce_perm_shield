@@ -1,10 +1,10 @@
-<h1 class="section-title">Visão Geral</h1>
-<p class="hello">Olá </p>
-<p class="section-desc">Aqui é possível ver um resumo das suas atividades e atualizar suas informações. Escolha um dos links abaixo para visualizar ou editar suas informações.</p>
+<h1 class="section-title">Your Orders</h1>
+<p class="hello">Hello, {{ Auth::user()->customer_name }}!</p>
+<p class="section-desc">Here you can see a summary of your sample orders!</p>
 <div class="box-dark">
     <div class="box-header">
-        <h3>Pedidos Recentes</h3>
-        <a href="">Ver Todos</a>
+        {{-- <h3>Pedidos Recentes</h3>
+        <a href="">Ver Todos</a> --}}
     </div>
     <div class="box-body">
         <table>
@@ -16,7 +16,7 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse ($lastOrders as $lastOrder)
+                @forelse ($allOrders as $lastOrder)
                     <tr>
                         <td>{{ $lastOrder->id }}</td>
                         <td>{{ formatMoney($lastOrder->value_total, true) }}</td>

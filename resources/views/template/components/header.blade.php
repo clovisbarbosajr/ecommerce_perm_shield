@@ -64,7 +64,7 @@
                                         <h6>HELLO, {{ Auth::user()->customer_name }}!</h6>
                                     </li>
                                     <li><a href="{{ route('cart.index') }}">MY CART</a></li>
-                                    <li><a href="{{ route('customer.home') }}">ACCOUNT INFO</a></li>
+                                    <li><a href="{{ route('customer.home') }}">MY ORDERS</a></li>
                                     <li><a href="{{ route('customer.logout') }}">LOG OUT</a></li>
                                 </ul>
                             @else

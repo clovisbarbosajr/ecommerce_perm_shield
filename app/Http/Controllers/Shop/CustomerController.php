@@ -125,7 +125,7 @@ class CustomerController extends Controller
             'userData' => Auth::user()
         ];
 
-        return view('shop.customer-area.main', $data);
+        return view('template.customer-area.main', $data);
     }
 
     public function customerUpdate(Request $request)
@@ -158,7 +158,7 @@ class CustomerController extends Controller
             'addressData' => $address->getAddressData($saleData->customer_address_id)
         ];
 
-        return view('shop.customer-area.pages.order', $data);
+        return view('template.customer-area.pages.order', $data);
     }
 
     public function address(Request $request)
