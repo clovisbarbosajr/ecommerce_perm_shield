@@ -54,16 +54,25 @@
                     <ul class="navbar-right">
 
                         <!-- USER INFO -->
-                        <li class="dropdown user-acc"> <a href="#" class="dropdown-toggle" data-toggle="dropdown"
-                                role="button"><i class="icon-user"></i> </a>
-                            <ul class="dropdown-menu">
-                                <li>
-                                    <h6>HELLO! Jhon Smith</h6>
-                                </li>
-                                <li><a href="#">MY CART</a></li>
-                                <li><a href="#">ACCOUNT INFO</a></li>
-                                <li><a href="#">LOG OUT</a></li>
-                            </ul>
+                        <li class="dropdown user-acc">
+                            @if (Auth::check())
+
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown"
+                            role="button"><i class="icon-user"></i> </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <h6>HELLO, {{ Auth::user()->customer_name }}!</h6>
+                                    </li>
+                                    <li><a href="{{ route('cart.index') }}">MY CART</a></li>
+                                    <li><a href="{{ route('customer.home') }}">ACCOUNT INFO</a></li>
+                                    <li><a href="{{ route('customer.logout') }}">LOG OUT</a></li>
+                                </ul>
+                            @else
+                            <a href="{{ route('customer.login') }}" class="dropdown-toggle"
+                            role="button">
+                                <i class="icon-user"></i>
+                            </a>
+                            @endif
                         </li>
                         <!-- USER BASKET -->
                         <li class="dropdown user-basket" id="cart-section"> <a href="#" class="dropdown-toggle"

@@ -38,7 +38,7 @@ class CustomerController extends Controller
 
 
 
-            return view('shop.login');
+            return view('template.login');
 
         } else {
             return redirect()->route('customer.home');
@@ -59,7 +59,7 @@ class CustomerController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'E-mail ou senha incorretos.',
+            'email' => 'Incorrect email or password.',
         ]);
     }
 
@@ -78,8 +78,8 @@ class CustomerController extends Controller
         $customer = new Customer();
 
         $request->validate([
-            'email' => ['required', 'email'],
-            'name' => ['required'],
+            'email' => ['required', 'email', 'unique:customers'],
+            'customer_name' => ['required'],
             'password' => ['required']
         ]);
 
@@ -87,7 +87,7 @@ class CustomerController extends Controller
             $customer->register($request);
 
             $credentials = $request->validate([
-                'email' => ['required', 'email'],
+                'email' => ['required', 'email','unique:customers'],
                 'password' => ['required']
             ]);
 
@@ -98,7 +98,7 @@ class CustomerController extends Controller
             }
 
             return back()->withErrors([
-                'email' => 'E-mail ou senha incorretos.',
+                'email' => 'Incorrect email or password.',
             ]);
 
         } catch (Exception $e) {

@@ -179,7 +179,7 @@ class CartController extends Controller
             }
 
             return back()->withErrors([
-                'email' => 'E-mail ou senha incorretos.',
+                'email' => 'Incorrect email or password.',
             ]);
 
         } catch (Exception $e) {

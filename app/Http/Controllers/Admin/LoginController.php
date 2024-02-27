@@ -36,7 +36,7 @@ class LoginController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'E-mail ou senha incorretos.',
+            'email' => 'Incorrect email or password.',
         ]);
     }
 

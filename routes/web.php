@@ -140,7 +140,7 @@ Route::prefix('/carrinho/')->name('cart.')->controller(CartController::class)->g
 
 Route::prefix('/area-cliente')->controller(CustomerController::class)->name('customer.')->group(function () {
     Route::get('/acessar', 'vLogin')->name('login');
-    Route::post('/acessar', 'login');
+    Route::post('/acessar', 'login')->name('login.action');
     Route::post('/register', 'register')->name('register');
     Route::get('recuperar', 'recovery')->name('recovery');
     Route::middleware(['auth:customer'])->group(function () {
