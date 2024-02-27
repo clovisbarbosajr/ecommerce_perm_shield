@@ -64,29 +64,30 @@ const confirm_address = {
         if (option == '0') {
             document.querySelector('#box_address').classList.add('hidden')
             document.querySelector('#new_address_area').classList.add('hidden')
-            toastr.warning('Precisa selecionar um endereço')
+            toastr.warning('You need to select an address.')
         } else if (option > 0){
             // TODO 1 - Requisitar o endereço pelo id
             let addressData = await confirm_address.fetchNewAddressData(option)
 
             if (addressData) {
-                window.localStorage.setItem('newxZipCode', addressData.zipcode)
-                confirm_address.handleAddressBox(addressData)
-                let oldCep = window.localStorage.getItem('zipcode')
                 document.querySelector('#next-step-pay').removeAttribute('disabled')
-                if (oldCep != addressData.zipcode) {
-                    document.querySelector('#next-step-pay').setAttribute('disabled', 'disabled')
-                    // TODO 2 - Recalcular o frete com base no cep salvo!
-                    let shipping = await confirm_address.shippingCalculate(addressData.zipcode)
+                // window.localStorage.setItem('newxZipCode', addressData.zipcode)
+                confirm_address.handleAddressBox(addressData)
+                // let oldCep = window.localStorage.getItem('zipcode')
 
-                    if (shipping) {
-                        // TODO 3 - Aviso de alteração no valor do frete
-                        confirm_address.alertNewShippingValue(shipping)
-                    }
-                }
+                // if (oldCep != addressData.zipcode) {
+                //     document.querySelector('#next-step-pay').setAttribute('disabled', 'disabled')
+                //     // TODO 2 - Recalcular o frete com base no cep salvo!
+                //     let shipping = await confirm_address.shippingCalculate(addressData.zipcode)
+
+                //     if (shipping) {
+                //         // TODO 3 - Aviso de alteração no valor do frete
+                //         confirm_address.alertNewShippingValue(shipping)
+                //     }
+                // }
 
             } else {
-                toastr.warning('Aconteceu algum erro e não foi possível selecionar o seu endereço. Tente selecionar outro')
+                toastr.warning('An error occurred and we were unable to select your address. Try selecting another')
             }
 
         } else if (option === 'NEW_ADDRESS') {
@@ -112,7 +113,7 @@ const confirm_address = {
             return response
 
         } else {
-            toastr.warning('Você precisa selecionar um endereço')
+            toastr.danger('You need to select an address')
             document.querySelector('#next-step-pay').setAttribute('disabled', 'disabled')
             return false
         }
@@ -130,6 +131,7 @@ const confirm_address = {
         document.querySelector('#new_address_area').classList.add('hidden')
     },
     shippingCalculate: async function (zipcode) {
+        return true;
         if (zipcode) {
             let req = await fetch('/shipping/calculate', {
                 method: 'POST',
@@ -150,6 +152,7 @@ const confirm_address = {
         }
     },
     alertNewShippingValue: function (json) {
+        return true
         confirm_address.cleanShippingArea()
 
         if (json[0].error.code != '-888') {

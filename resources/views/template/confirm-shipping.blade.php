@@ -6,7 +6,7 @@
         data-stellar-background-ratio="0.5">
         <div class="position-center-center">
             <div class="container">
-                <h4>Comfirm Shipping</h4>
+                <h4 class="title-area">Comfirm Shipping</h4>
 
                 <ol class="breadcrumb">
                     <li><a href="{{ URL::to('/') }}">Home</a></li>
@@ -24,40 +24,38 @@
 
                 <div class="cont">
                     <div class="main">
-                        <h4 class="">Confirmar Envio</h4>
-
                         <section class="form-area">
                             <h4 class="">Para onde devemos enviar seu pedido?</h4>
 
                             <form class="form-login" id="form-fields" action="">
                                 <div class="form-item">
-                                    <label for="select_address">Escolha um endereço ou crie um novo</label>
+                                    <label for="select_address">Select an address or create a new!</label>
                                     <select name="select_address" id="select_address">
-                                        <option value="0">SELECIONE UM ENDEREÇO</option>
+                                        <option value="0">SELECT ADDRESS</option>
                                         @foreach ($addresses as $address)
                                             <option value="{{ $address->id }}">{{ $address->address_name }}</option>
                                         @endforeach
-                                        <option value="NEW_ADDRESS">NOVO ENDEREÇO</option>
+                                        <option value="NEW_ADDRESS">NEW ADDRESS</option>
                                     </select>
                                 </div>
 
                                 <div class="box_address hidden" id="box_address">
                                     <div class="address_data_area">
                                         <h3 class="name_address" id="addressName">Alison Bucker</h3>
-                                        <p class="addressLine"><span class="address_title">Rua:</span> <span
+                                        <p class="addressLine"><span class="address_title">Street:</span> <span
                                                 class="address_value" id="street">Santa Luzia</span></p>
-                                        <p class="addressLine"><span class="address_title">Número:</span> <span
+                                        <p class="addressLine"><span class="address_title">Number:</span> <span
                                                 class="address_value" id="number">195</span></p>
-                                        <p class="addressLine"><span class="address_title">Complemento:</span> <span
+                                        <p class="addressLine"><span class="address_title">Complement:</span> <span
                                                 class="address_value" id="complement">Sobrado Azul</span></p>
-                                        <p class="addressLine"><span class="address_title">Bairro:</span> <span
+                                        <p class="addressLine"><span class="address_title">Neighborhood:</span> <span
                                                 class="address_value" id="neig">São Francisco</span></p>
-                                        <p class="addressLine"><span class="address_title">CEP:</span> <span
+                                        <p class="addressLine"><span class="address_title">Zipcode:</span> <span
                                                 class="address_value" id="zipcode">29175-224</span></p>
                                     </div>
                                     <div class="address_checked">
                                         <i class="far fa-check-circle"></i>
-                                        <span>Endereço Selecionado</span>
+                                        <span>Selected Address</span>
                                     </div>
                                 </div>
 
@@ -69,53 +67,52 @@
                                         </div>
                                     @endif --}}
                                     <div class="form-item">
-                                        <label for="address_name">Nome do endereço <span class="danger">*</span></label>
+                                        <label for="address_name">Address identifier <span class="danger">*</span></label>
                                         <input type="text" name="address_name" id="addressName" required>
                                     </div>
                                     <div class="form-item">
-                                        <label for="zipcode">CEP <span class="danger">*</span></label>
+                                        <label for="zipcode">Zipcode <span class="danger">*</span></label>
                                         <input type="text" name="zipcode" id="zipcode" required>
                                     </div>
                                     <div class="fRow">
                                         <div class="form-item f3">
-                                            <label for="street">Rua <span class="danger">*</span></label>
+                                            <label for="street">Street <span class="danger">*</span></label>
                                             <input type="text" name="street" id="street" required>
                                         </div>
                                         <div class="form-item f1">
-                                            <label for="number">Número <span class="danger">*</span></label>
+                                            <label for="number">Number <span class="danger">*</span></label>
                                             <input type="text" name="number" id="number" required>
                                         </div>
                                     </div>
                                     <div class="form-item">
-                                        <label for="line-2">Complemento <small>(OPCIONAL)</small></label>
+                                        <label for="line-2">Complement <small>(OPTIONAL)</small></label>
                                         <input type="text" name="complement" id="line-2">
                                     </div>
                                     <div class="form-item">
-                                        <label for="neighbohood">Bairro <span class="danger">*</span></label>
+                                        <label for="neighbohood">Neighborhood <span class="danger">*</span></label>
                                         <input type="text" name="neighbohood" id="neigh" required>
                                     </div>
                                     <div class="fRow">
                                         <div class="form-item">
-                                            <label for="city">Cidade <span class="danger">*</span></label>
+                                            <label for="city">City <span class="danger">*</span></label>
                                             <input type="text" name="city" id="city" required>
                                         </div>
                                         <div class="form-item">
-                                            <label for="state">Estado <span class="danger">*</span></label>
+                                            <label for="state">State <span class="danger">*</span></label>
                                             <input type="text" name="state" id="state" required>
                                         </div>
                                     </div>
                                     <div class="form-item">
-                                        <label for="primaryPhone">Celular <span class="danger">*</span></label>
+                                        <label for="primaryPhone">Phone <span class="danger">*</span></label>
                                         <input type="text" name="primaryPhone" id="primaryPhone" required>
                                     </div>
                                     <div class="form-item">
-                                        <label for="secondaryPhone">Celular <small>(OPCIONAL)</small></label>
+                                        <label for="secondaryPhone">Phone <small>(OPTIONAL)</small></label>
                                         <input type="text" name="secondaryPhone" id="secondaryPhone">
                                     </div>
-                                    <button class="finish-button" id="create_address">Inserir novo Endereço</button>
+                                    <button class="btn btn-block" id="create_address">Insert a new Address</button>
                                 </div>
-                                <button disabled class="finish-button" id="next-step-pay">Prosseguir para o
-                                    pagamento</button>
+                                <button disabled class="btn" style="margin-top: 20px;" id="next-step-pay">Request Sample</button>
                             </form>
                         </section>
                     </div>

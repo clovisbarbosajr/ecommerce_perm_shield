@@ -26,10 +26,10 @@
 
                 <div class="cont">
                     <div class="main">
-                        <h4 class="title-area">Dados do cliente</h4>
+                        <h4 class="title-area">Client Data</h4>
 
                         <section class="form-area">
-                            <h3 class="title-section">Para prosseguir informe o seu email!</h3>
+                            <h3 class="title-section">To proceed, enter your email!</h3>
 
                             @if ($errors->any())
                                 <div class="alert alert-danger">
@@ -49,12 +49,12 @@
 
                                 </div>
                                 {{-- <a href="{{ route('confirm-shipping') }}">Prosseguir</a> --}}
-                                <button disabled id="finish-button" class="btn">Prosseguir</button>
+                                <button disabled id="finish-button" class="btn">Proceed</button>
                             </form>
                             <div class="question-area">
-                                <h3 class="question-title">Porque informar o email?</h3>
-                                <p class="answer">Para verifirar se você já possui cadastro em nossa loja!</p>
-                                <p class="answer">E acelear o preenchimento das suas informações!</p>
+                                <h3 class="question-title">Why provide email?</h3>
+                                <p class="answer">To check if you are already registered in our store!</p>
+                                <p class="answer">And speed up filling out your information!</p>
                             </div>
                         </section>
                     </div>
@@ -75,11 +75,11 @@
 
         <div id="no-account">
             <div class="form-item">
-                <label for="name">Nome Completo<span class="danger">*</span></label>
+                <label for="name">Full Name<span class="danger">*</span></label>
                 <input type="text" name="customer_name" id="">
             </div>
             <div class="form-item">
-                <label for="email">Senha <span class="danger">*</span></label>
+                <label for="email">Password <span class="danger">*</span></label>
                 <input type="password" name="password" id="userPassN">
             </div>
             <input type="hidden" value="0">
