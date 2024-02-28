@@ -51,14 +51,14 @@ class SalesController extends Controller
         $saleData = $sale->getSaleData($request[0]['idSale']);
         $customerData = $customer::find($saleData->customer_id);
 
-        Mail::to($customerData->email)
-            ->send(new MailSale([
-                'idSale' => $request[0]['idSale'],
-                'view' => 'mail.order-refreshed',
-                'customer' => $customerData,
-                'subject' => "Dopamine.fit - O status do pagamento do seu pedido #".$request[0]['idSale'].' foi atualizado!'
-            ])
-        );
+        // Mail::to($customerData->email)
+        //     ->send(new MailSale([
+        //         'idSale' => $request[0]['idSale'],
+        //         'view' => 'mail.order-refreshed',
+        //         'customer' => $customerData,
+        //         'subject' => "Permshield - O status do pagamento do seu pedido #".$request[0]['idSale'].' foi atualizado!'
+        //     ])
+        // );
     }
     public function updateShippingCode (Request $request)
     {
@@ -74,7 +74,7 @@ class SalesController extends Controller
                 'idSale' => $request[0]['idSale'],
                 'view' => 'mail.order-refreshed',
                 'customer' => $customerData,
-                'subject' => "Dopamine.fit - Enviamos a sua encomenda #".$request[0]['idSale'].'!'
+                'subject' => "Permshield - We send your sample #".$request[0]['idSale'].'!'
             ])
         );
     }
@@ -92,7 +92,7 @@ class SalesController extends Controller
                 'idSale' => $request[0]['idSale'],
                 'view' => 'mail.order-refreshed',
                 'customer' => $customerData,
-                'subject' => "Dopamine.fit - O status do seu pedido #".$request[0]['idSale'].' foi atualizado!'
+                'subject' => "Permshield - The status of your sample order #".$request[0]['idSale'].' it has been updated!'
             ])
         );
     }

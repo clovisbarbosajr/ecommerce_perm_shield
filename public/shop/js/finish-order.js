@@ -15,7 +15,7 @@ const finish_order = {
         if (document.querySelector('#userEmail').value.length > 0) {
 
             if (await finish_order.verifyEmail()) {
-                toastr.success('Sua conta foi encontrada!')
+                toastr.success('Your account was found!')
                 document.querySelector('#form-fields').setAttribute('action', '/carrinho/entrar')
                 document.querySelector('#form-fields').setAttribute('method', 'POST')
                 document.querySelector('#newFields').append(hasAccount)
