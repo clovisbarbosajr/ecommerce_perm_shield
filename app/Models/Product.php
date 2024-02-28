@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use App\Models\Variation;
-use App\Models\ProductVariation;
 use Illuminate\Support\Str;
+use App\Models\ProductVariation;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Auth;
 
 class Product extends Model
 {
@@ -156,5 +158,14 @@ class Product extends Model
     public function resources(): HasMany
     {
         return $this->hasMany(ProductResource::class, 'id_product', 'id');
+    }
+
+    public function myRating(): HasOne
+    {
+        return $this->hasOne(ProductRating::class, 'id_product', 'id')->where('id_customer', Auth::user()->id);
+    }
+    public function ratings(): HasMany
+    {
+        return $this->hasMany(ProductRating::class, 'id_product', 'id');
     }
 }

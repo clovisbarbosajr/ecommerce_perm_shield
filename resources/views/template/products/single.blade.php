@@ -1,7 +1,7 @@
 @extends('template.main-template')
 
 @section('content')
-<div class="custom-hero"></div>
+    <div class="custom-hero"></div>
     <!-- Popular Products -->
     <section class="padding-top-100 padding-bottom-100">
         <div class="container">
@@ -17,8 +17,8 @@
                         <div class="images-slider">
                             <ul class="slides">
                                 @foreach ($product->images as $image)
-                                    <li data-thumb="{{ asset('storage/'.$image->file) }}"> <img class="img-responsive"
-                                    src="{{ asset('storage/'.$image->file) }}" alt=""> </li>
+                                    <li data-thumb="{{ asset('storage/' . $image->file) }}"> <img class="img-responsive"
+                                            src="{{ asset('storage/' . $image->file) }}" alt=""> </li>
                                 @endforeach
                             </ul>
                         </div>
@@ -54,8 +54,8 @@
                                 {{-- @foreach ($product->variations as $variation)
 
                                     <div class="row" style="margin-left: 15px;">
-                                        @if (view()->exists('template.components.variations.'.Str::slug($variation->variation_title)))
-                                            @component('template.components.variations.'.Str::slug($variation->variation_title), ['options' => $variation->options, 'variation' => $variation])
+                                        @if (view()->exists('template.components.variations.' . Str::slug($variation->variation_title)))
+                                            @component('template.components.variations.' . Str::slug($variation->variation_title), ['options' => $variation->options, 'variation' => $variation])
 
                                             @endcomponent
                                         @else
@@ -69,11 +69,13 @@
                                 <input type="hidden" name="idp" value="{{ $product->id }}">
                                 @csrf
                                 <!-- ORDER SAMPLE -->
-                                <li class="col-xs-12"> <button onclick="cart.addToCart({{$product->id}})" class="btn">Order Sample</button> </li>
+                                <li class="col-xs-12"> <button onclick="cart.addToCart({{ $product->id }})"
+                                        class="btn">Order Sample</button> </li>
 
                                 <!-- LIKE -->
                                 <li class="col-xs-12">
-                                    <a href="{{ route('pages.all', 'visualizer') }}" class="view-in-your-home">View in Your Room</a>
+                                    <a href="{{ route('pages.all', 'visualizer') }}" class="view-in-your-home">View in Your
+                                        Room</a>
                                 </li>
                             </ul>
 
@@ -99,15 +101,15 @@
                 <!-- Nav tabs -->
                 <ul class="nav nav-tabs animate fadeInUp" data-wow-delay="0.4s" role="tablist">
                     <li role="presentation" class="active">
-                        <a href="#descr" role="tab"
-                            data-toggle="tab">SPECIFICATIONS
+                        <a href="#descr" role="tab" data-toggle="tab">SPECIFICATIONS
                         </a>
                     </li>
                     <li role="presentation">
                         <a href="#review" role="tab" data-toggle="tab">
-                            REVIEW (03)
+                            REVIEWS ({{ count($product->ratings) }})
 
-                        </a></li>
+                        </a>
+                    </li>
                     <li role="presentation">
                         <a href="#tags" role="tab" data-toggle="tab">
                             RESOURCES
@@ -121,85 +123,37 @@
                     <div role="tabpanel" class="tab-pane fade in active" id="descr">
 
                         @component('template.components.products.product_specs', ['specs' => $product->specifications])
-
                         @endcomponent
 
                     </div>
 
                     <!-- REVIEW -->
                     <div role="tabpanel" class="tab-pane fade" id="review">
-                        <h6>3 REVIEWS FOR SHIP YOUR IDEA</h6>
+                        <h6>{{ count($product->ratings) }} REVIEW{{ count($product->ratings) === 1 ? '' : 'S' }} FOR
+                            {{ $product->product_title }}</h6>
 
-                        <!-- REVIEW PEOPLE 1 -->
-                        <div class="media">
-                            <div class="media-left">
-                                <!--  Image -->
-                                <div class="avatar"> <a href="#"> <img class="media-object" src="images/avatar-1.jpg"
-                                            alt=""> </a> </div>
+                        @foreach ($product->ratings as $rating)
+                            <!-- REVIEW PEOPLE 1 -->
+                            <div class="media">
+                                <div class="media-left">
+                                    <!--  Image -->
+                                    <div class="avatar"> <a href="#"> <img class="media-object"
+                                                src="images/avatar-1.jpg" alt=""> </a> </div>
+                                </div>
+                                <!--  Details -->
+                                <div class="media-body">
+                                    <p><b>{{ $rating->title }}</b></p>
+                                    <p class="font-playfair">“{{ $rating->description }}”</p>
+                                    <h6>{{ $rating->customer->customer_name }} <span class="pull-right">{{\Carbon\Carbon::parse($rating->created_at)->diffForHumans() }}</span> </h6>
+                                </div>
                             </div>
-                            <!--  Details -->
-                            <div class="media-body">
-                                <p class="font-playfair">“Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
-                                    eiusmod tempor incididunt ut
-                                    labore et dolore magna aliqua.”</p>
-                                <h6>TYRION LANNISTER <span class="pull-right">MAY 10, 2016</span> </h6>
-                            </div>
-                        </div>
+                        @endforeach
 
-                        <!-- REVIEW PEOPLE 1 -->
-
-                        <div class="media">
-                            <div class="media-left">
-                                <!--  Image -->
-                                <div class="avatar"> <a href="#"> <img class="media-object"
-                                            src="images/avatar-2.jpg" alt=""> </a> </div>
-                            </div>
-                            <!--  Details -->
-                            <div class="media-body">
-                                <p class="font-playfair">“Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
-                                    eiusmod tempor incididunt ut
-                                    labore et dolore magna aliqua.”</p>
-                                <h6>TYRION LANNISTER <span class="pull-right">MAY 10, 2016</span> </h6>
-                            </div>
-                        </div>
-
-                        <!-- ADD REVIEW -->
-                        <h6 class="margin-t-40">ADD REVIEW</h6>
-                        <form>
-                            <ul class="row">
-                                <li class="col-sm-6">
-                                    <label> *NAME
-                                        <input type="text" value="" placeholder="">
-                                    </label>
-                                </li>
-                                <li class="col-sm-6">
-                                    <label> *EMAIL
-                                        <input type="email" value="" placeholder="">
-                                    </label>
-                                </li>
-                                <li class="col-sm-12">
-                                    <label> *YOUR REVIEW
-                                        <textarea></textarea>
-                                    </label>
-                                </li>
-                                <li class="col-sm-6">
-                                    <!-- Rating Stars -->
-                                    <div class="stars"> <span>YOUR RATING</span> <i class="fa fa-star"></i><i
-                                            class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                            class="fa fa-star"></i></div>
-                                </li>
-                                <li class="col-sm-6">
-                                    <button type="submit" class="btn btn-dark btn-small pull-right no-margin">POST
-                                        REVIEW</button>
-                                </li>
-                            </ul>
-                        </form>
                     </div>
 
                     <!-- TAGS -->
                     <div role="tabpanel" class="tab-pane fade" id="tags">
                         @component('template.components.products.product_resources', ['resources' => $product->resources])
-
                         @endcomponent
                     </div>
                 </div>

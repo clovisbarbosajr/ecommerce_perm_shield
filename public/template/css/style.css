@@ -5221,3 +5221,35 @@ main {
 .btn-reverse:hover{
     background-color: #1b1f49!important;
 }
+
+
+/* Meu Modal */
+
+.custom-modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: #1b1f4981;
+    z-index: 100000000;
+    opacity: 1;
+    overflow: hidden;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: ease-in 1s;
+}
+
+.modal-dialog-box{
+    background-color: #fff;
+    width: 50%;
+    min-height: 40%;
+    border-radius: 20px;
+}
+
+@media only screen and (max-width: 542px){
+    .modal-dialog-box{
+        width: 95%;
+    }
+}

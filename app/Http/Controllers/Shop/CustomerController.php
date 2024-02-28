@@ -8,6 +8,7 @@ use App\Models\Address;
 use App\Models\Customer;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\ProductRating;
 use App\Models\SaleProduct;
 use Illuminate\Support\Facades\Auth;
 
@@ -181,6 +182,30 @@ class CustomerController extends Controller
             return redirect()->back()->withSuccess('Endereço Atualizado');
         } else {
             return redirect()->back()->withErrors('Não foi possível atualizar o endereço');
+        }
+    }
+
+    public function createOrUpdateProductRate(Request $request)
+    {
+        if ($request->id_rating === null) {
+            // Criar avaliação
+
+            $data = $request->only(['id_product', 'stars', 'title', 'description']);
+            $data['id_customer'] = Auth::user()->id;
+
+            $rating = ProductRating::create($data);
+
+            return redirect()->back()->withSuccess('Your review has been sended!');
+
+        } else {
+            // editar avaliação
+            $rating = ProductRating::find($request->id_rating);
+            $rating->stars = $request->stars;
+            $rating->title = $request->title;
+            $rating->description = $request->description;
+            $rating->save();
+
+            return redirect()->back()->withSuccess('Your review has been edited!');
         }
     }
 }

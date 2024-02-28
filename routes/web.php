@@ -147,6 +147,7 @@ Route::prefix('/area-cliente')->controller(CustomerController::class)->name('cus
         Route::get('/sair', 'logOut')->name('logout');
         Route::get('/{page?}', 'index')->name('home');
         Route::get('/pedido/{id}', 'myOrder')->name('order');
+        Route::post('produto/avaliar/{id_product}/{id_rating?}', 'createOrUpdateProductRate')->name('product_rating');
         Route::post('/atualizar/', 'customerUpdate')->name('update');
         Route::post('/atualizarSenha/', 'passwordUpdate')->name('update.password');
         Route::prefix('/endereco')->group(function (){
