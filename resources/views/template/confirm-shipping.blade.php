@@ -25,7 +25,7 @@
                 <div class="cont">
                     <div class="main">
                         <section class="form-area">
-                            <h4 class="">Para onde devemos enviar seu pedido?</h4>
+                            <h4 class="">WHERE SHOULD WE SEND YOUR ORDER?</h4>
 
                             <form class="form-login" id="form-fields" action="">
                                 <div class="form-item">
