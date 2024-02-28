@@ -59,9 +59,9 @@
 
             <p>
                 <strong>{{ $address->address_name }}</strong><br>
-                Street: <strong>{{ $address->street }}</strong>,<br>
-                Number: <strong>{{ $address->number }}</strong>,<br>
-                Neighborhood: <strong>{{ $address->neighbourhood }}</strong><br>
+                Address Line 1: <strong>{{ $address->street }}</strong>,<br>
+                City: <strong>{{ $address->city }}</strong>,<br>
+                State: <strong>{{ $address->state }}</strong><br>
                 Zipcode: <strong>{{ $address->zipcode }}</strong><br>
             </p>
         </div>

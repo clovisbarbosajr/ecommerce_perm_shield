@@ -2,7 +2,7 @@
 
 @section('content')
     <section class="sub-bnr"
-        style="background: url({{ asset('template/images/banners/cart-hero.png') }}); background-position: fixed !important;"
+        style="background: url({{ asset('template/images/banners/cart-hero.png') }}); background-position: center !important;"
         data-stellar-background-ratio="0.5">
         <div class="position-center-center">
             <div class="container">
