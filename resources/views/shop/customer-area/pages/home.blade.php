@@ -11,7 +11,7 @@
             <thead>
                 <tr>
                     <th>Pedido# </th>
-                    <th>Total do pedido</th>
+                    <th>Total Value</th>
                     <th>Detalhes</th>
                 </tr>
             </thead>

@@ -2,14 +2,12 @@
 
 @section('content')
     <section class="sub-bnr"
-        style="background: url({{ asset('template/images/banners/cart-hero-background.png') }}); background-position: fixed !important;"
+        style="background: url({{ asset('template/images/banners/cart-hero.png') }}); background-position: fixed !important;"
         data-stellar-background-ratio="0.5">
         <div class="position-center-center">
             <div class="container">
                 <h4>Order Samples</h4>
-                <p style="color: #fff;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec faucibus maximus
-                    vehicula.
-                    Sed feugiat, tellus vel tristique posuere, diam</p>
+                <p style="color: #fff;">If you're still not sure which Permshield floor is right for your space, order your samples now.</p>
                 <ol class="breadcrumb">
                     <li><a href="{{ URL::to('/') }}">Home</a></li>
                     <li><a href="{{ route('product.all') }}">SHOP</a></li>

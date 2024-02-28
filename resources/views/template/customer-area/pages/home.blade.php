@@ -11,13 +11,13 @@
             <thead>
                 <tr>
                     <th class="text-center">Order # </th>
-                    <th class="text-center">Total do pedido</th>
+                    <th class="text-center">Total Value</th>
                     <th class="text-center">Detalhes</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse ($allOrders as $lastOrder)
-                    <tr>
+                    <tr style="border: .3px #cccccc65 solid;">
                         <td>{{ $lastOrder->id }}</td>
                         <td>U$ {{ formatMoney($lastOrder->value_total, true) }}</td>
                         <td>
