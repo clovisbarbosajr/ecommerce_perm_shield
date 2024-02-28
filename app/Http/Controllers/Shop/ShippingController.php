@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Shop;
 
+use Exception;
+use App\Models\Shipping;
 use Illuminate\Http\Request;
 use FlyingLuscas\Correios\Client;
 use App\Http\Controllers\Controller;
-use App\Models\Shipping;
+use App\Services\ZipCodeBaseService;
 
 class ShippingController extends Controller
 {
@@ -22,8 +24,18 @@ class ShippingController extends Controller
 
     public function getAddressByCep(Request $request)
     {
-        $shipping = new Shipping();
+        try {
+            $zipcodeData = ZipCodeBaseService::searchByZipCode($request->zipcode);
 
-        return response()->json($shipping->getAddressByCep($request->zipcode));
+            return response()->json([
+                'error' => false,
+                'data' => $zipcodeData['results'][$request->zipcode]
+            ]);
+        } catch (Exception $e) {
+            return response()->json([
+                'error' => true,
+                'message' => $e->getMessage()
+            ]);
+        }
     }
 }

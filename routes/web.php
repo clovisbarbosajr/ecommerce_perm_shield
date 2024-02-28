@@ -16,6 +16,7 @@ use App\Http\Controllers\Shop\NotificationsController;
 use App\Http\Controllers\Shop\PaymentController;
 use App\Http\Controllers\Shop\ProductController;
 use App\Http\Controllers\Shop\ShippingController;
+use App\Services\ZipCodeBaseService;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('/administrativo')->name('admin.')->group(function () {
@@ -129,6 +130,8 @@ Route::prefix('/carrinho/')->name('cart.')->controller(CartController::class)->g
     Route::post('/entrar', 'login');
     Route::post('/registrar', 'register');
     Route::any('/getAll', 'getCart');
+
+    Route::get('get-zipcode-data/{zipcode}', 'getDataByZipcode');
 
     Route::middleware(['auth:customer'])->group(function () {
         Route::get('/confirmar-envio', 'confirmShipping')->name('confirm-shipping');

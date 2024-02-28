@@ -12,6 +12,7 @@ use App\Models\Customer;
 use App\Models\Variation;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Services\ZipCodeBaseService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 
@@ -195,8 +196,8 @@ class CartController extends Controller
             'address_name' => ['required'],
             'zipcode' => ['required'],
             'street' => ['required'],
-            'number' => ['required'],
-            'neighbohood' => ['required'],
+            // 'number' => ['required'],
+            // 'neighbohood' => ['required'],
             'city' => ['required'],
             'state' => ['required'],
             'primaryPhone' => ['required'],
@@ -260,6 +261,20 @@ class CartController extends Controller
             ->send($newOrderMail);
 
             return response()->json($saleId);
+        } catch (Exception $e) {
+            return response()->json([
+                'error' => true,
+                'message' => $e->getMessage()
+            ]);
+        }
+    }
+
+    public function getDataByZipcode(Request $request)
+    {
+        try {
+            $zipcodeData = ZipCodeBaseService::searchByZipCode($request->zipcode);
+
+            return response()->json($zipcodeData);
         } catch (Exception $e) {
             return response()->json([
                 'error' => true,

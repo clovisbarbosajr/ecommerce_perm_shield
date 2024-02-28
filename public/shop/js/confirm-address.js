@@ -15,12 +15,12 @@ const confirm_address = {
         let addressName = document.querySelector('input[name="address_name"]').value
         let zipcode = document.querySelector('input[name="zipcode"]').value
         let street = document.querySelector('input[name="street"]').value
-        let number = document.querySelector('input[name="number"]').value
-        let neig = document.querySelector('input[name="neighbohood"]').value
+        let number = 0
+        let neig = null
         let city = document.querySelector('input[name="city"]').value
         let state = document.querySelector('input[name="state"]').value
         let phone = document.querySelector('input[name="primaryPhone"]').value
-        if (addressName && zipcode && street && number && neig && city && state && phone) {
+        if (addressName && zipcode && street && city && state && phone) {
             let req = await fetch('/carrinho/postNewAddress',{
                 method: 'POST',
                 headers: {
@@ -32,9 +32,9 @@ const confirm_address = {
                     address_name: document.querySelector('input[name="address_name"]').value,
                     zipcode: document.querySelector('input[name="zipcode"]').value,
                     street: document.querySelector('input[name="street"]').value,
-                    number: document.querySelector('input[name="number"]').value,
-                    complement: document.querySelector('input[name="complement"]').value,
-                    neighbohood: document.querySelector('input[name="neighbohood"]').value,
+                    number: 0,
+                    complement: null,
+                    neighbohood: null,
                     city: document.querySelector('input[name="city"]').value,
                     state: document.querySelector('input[name="state"]').value,
                     primaryPhone: document.querySelector('input[name="primaryPhone"]').value,
@@ -46,7 +46,7 @@ const confirm_address = {
             confirm_address.handleNewAddress(response)
             confirm_address.handleAddressArea(response.id)
         } else {
-            toastr.warning('Você precisa preencher todos os campos com asterisco!')
+            toastr.warning('You need to fill in all fields with an asterisk!')
         }
     },
     handleNewAddress: function (address) {
@@ -123,9 +123,11 @@ const confirm_address = {
 
         addressBox.querySelector('#addressName').innerHTML = address.address_name
         addressBox.querySelector('#street').innerHTML = address.street
-        addressBox.querySelector('#number').innerHTML = address.number
-        addressBox.querySelector('#neig').innerHTML = address.neighbourhood
+        // addressBox.querySelector('#number').innerHTML = address.number
+        // addressBox.querySelector('#neig').innerHTML = address.neighbourhood
         addressBox.querySelector('#zipcode').innerHTML = address.zipcode
+        addressBox.querySelector('#city-fill').innerHTML = address.city
+        addressBox.querySelector('#state-fill').innerHTML = address.state
 
         addressBox.classList.remove('hidden')
         document.querySelector('#new_address_area').classList.add('hidden')
@@ -194,9 +196,9 @@ const confirm_address = {
         document.querySelector('input[name="address_name"]').value = ''
         document.querySelector('input[name="zipcode"]').value = ''
         document.querySelector('input[name="street"]').value = ''
-        document.querySelector('input[name="number"]').value = ''
-        document.querySelector('input[name="complement"]').value = ''
-        document.querySelector('input[name="neighbohood"]').value = ''
+        // document.querySelector('input[name="number"]').value = ''
+        // document.querySelector('input[name="complement"]').value = ''
+        // document.querySelector('input[name="neighbohood"]').value = ''
         document.querySelector('input[name="city"]').value = ''
         document.querySelector('input[name="state"]').value = ''
         document.querySelector('input[name="primaryPhone"]').value = ''
@@ -245,19 +247,19 @@ const confirm_address = {
             })
             let response = await req.json()
 
-            if (response.street) {
-                document.querySelector('input[name="street"]').value = response.street
-                document.querySelector('input[name="neighbohood"]').value = response.district
-                document.querySelector('input[name="city"]').value = response.city
-                document.querySelector('input[name="state"]').value = response.uf
+            if (!response.error) {
+                // document.querySelector('input[name="street"]').value = response.street
+                // document.querySelector('input[name="neighbohood"]').value = response.district
+                document.querySelector('input[name="city"]').value = response.data[0].city
+                document.querySelector('input[name="state"]').value = response.data[0].state
 
-                document.querySelector('input[name="number"]').focus()
+                document.querySelector('input[name="street"]').focus()
             } else {
-                toastr.warning('Erro ao consultar CEP')
+                toastr.warning('Error querying zipcode. Fill in the address manually')
             }
 
         } else {
-            toastr.warning('Você precisa preencher o cep')
+            toastr.warning('You need to fill in the zip code')
         }
 
 

@@ -121,12 +121,12 @@
                         </div>
                         <div class="box-body">
                             <strong>{{ $addressData->address_name }}</strong>
-                            <p>Rua: <strong>{{ $addressData->street }}</strong></p>
-                            <p>Número: <strong>{{ $addressData->number }}</strong></p>
-                            <p>Bairro: <strong>{{ $addressData->neighbourhood }}</strong></p>
-                            <p>Cidade: <strong>{{ $addressData->city }}</strong></p>
-                            <p>Estado: <strong>{{ $addressData->state }}</strong></p>
-                            <p>CEP: <strong>{{ $addressData->zipcode }}</strong></p>
+                            <p>Address Line 1: <strong>{{ $addressData->street }}</strong></p>
+                            {{-- <p>Número: <strong>{{ $addressData->number }}</strong></p> --}}
+                            {{-- <p>Bairro: <strong>{{ $addressData->neighbourhood }}</strong></p> --}}
+                            <p>City: <strong>{{ $addressData->city }}</strong></p>
+                            <p>State: <strong>{{ $addressData->state }}</strong></p>
+                            <p>Zipcode: <strong>{{ $addressData->zipcode }}</strong></p>
                         </div>
                     </div>
 
