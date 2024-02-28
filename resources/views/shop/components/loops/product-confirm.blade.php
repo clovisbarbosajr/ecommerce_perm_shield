@@ -5,10 +5,10 @@
         @else
             <img src="{{ asset('shop/images/products/no-image.png') }}" width="70px" alt="">
         @endif
-        <span class="prod-qt">{{ ($cItem->qty)?$cItem->qty:$cItem->product_qt }}</span>
+        <span class="prod-qt">1</span>
     </div>
     <div class="side-area">
-        <div class="product-item-name">{{ $cItem->productData->product_title }}</div>
+        <h5 class="">{{ $cItem->productData->product_title }}</h5>
         <div class="variations">
             @if ($cItem->product_variations)
                 @if (count(json_decode($cItem->product_variations)) > 0)

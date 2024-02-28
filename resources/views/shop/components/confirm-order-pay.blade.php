@@ -1,4 +1,4 @@
-<h1 class="title-area">Conferir pedido</h1>
+{{-- <h1 class="title-area">Conferir pedido</h1> --}}
 <div class="secondary-content">
     <div class="product-items-loop">
         @foreach ($cart as $cItem)

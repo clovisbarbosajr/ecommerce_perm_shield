@@ -1,4 +1,4 @@
-<h1 class="title-area">Conferir pedido</h1>
+{{-- <h1 class="title-area">Conferir pedido</h1> --}}
 <div class="secondary-content">
     <div class="product-items-loop">
         @foreach ($cart as $cItem)
@@ -6,19 +6,7 @@
         @endforeach
     </div>
 
-    <div class="secondary-bottom">
-        <div class="totals-area">
-            <div>
-                <span class="value-title">Subtotal: </span><span class="value" id="subtotal"> R$175,80</span>
-            </div>
-            <div>
-                <span class="value-title">Frete: </span><span class="value" id="shipping"> R$175,80</span>
-            </div>
-            <div class="total-area">
-                <span class="value-title">Total:</span> <span class="total" id="total">R$1.500,98</span>
-            </div>
-        </div>
-    </div>
+    
 
 </div>
 
