@@ -80,7 +80,7 @@
                             </ul>
 
                             <!-- INFOMATION -->
-                            <div class="inner-info">
+                            {{-- <div class="inner-info">
                                 <h6>DELIVERY INFORMATION</h6>
                                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum finibus ligula a
                                     scelerisque gravida. Nullam laoreet tortor ac maximus alique met, consectetur adipiscing
@@ -90,7 +90,7 @@
                                     scelerisque gravida. Nullam laoreet tortor ac maximus alique met, consectetur adipiscing
                                     elit. </p>
 
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
                 </div>
