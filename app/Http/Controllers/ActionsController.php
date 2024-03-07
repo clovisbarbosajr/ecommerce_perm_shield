@@ -35,7 +35,7 @@ class ActionsController extends Controller
             'state' => 'required',
             'zipcode' => 'required',
             'store_name' => 'required',
-            'product_name' => 'required',
+            'product_id' => 'required',
             'invoice_field' => 'required',
             'quantity' => 'numeric',
         ]);
@@ -53,7 +53,7 @@ class ActionsController extends Controller
             'state',
             'zipcode',
             'store_name',
-            'product_name',
+            'product_id',
             'date',
             'quantity',
         ]);

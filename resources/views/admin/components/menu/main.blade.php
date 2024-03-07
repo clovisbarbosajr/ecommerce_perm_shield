@@ -109,6 +109,22 @@
                         <span class="menu-title">Listar Clientes</span>
                     </a>
                 </div>
+
+                <div class="menu-item">
+                    <div class="menu-content pt-8 pb-2">
+                        <span class="menu-section text-muted text-uppercase fs-8 ls-1">Warranty</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <a class="menu-link {{ (Route::is('admin.warranty.*'))?'active':'' }}" href="{{ route('admin.warranty.index') }}">
+                        <span class="menu-icon">
+                            <i class="bi bi-people fs-3"></i>
+                        </span>
+                        <span class="menu-title">Warranty Requests</span>
+                    </a>
+                </div>
+
                 <div class="menu-item">
                     <div class="menu-content">
                         <div class="separator mx-1 my-4"></div>

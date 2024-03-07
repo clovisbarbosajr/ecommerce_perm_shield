@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class WarrantyCoverage extends Model
 {
@@ -20,7 +22,7 @@ class WarrantyCoverage extends Model
         'state',
         'zipcode',
         'store_name',
-        'product_name',
+        'product_id',
         'date',
         'invoice_file',
         'certificate_file',
@@ -28,4 +30,14 @@ class WarrantyCoverage extends Model
         'status',
         'observations',
     ];
+
+    /**
+     * Get the product associated with the WarrantyCoverage
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function products(): HasMany
+    {
+        return $this->hasMany(Product::class, 'id', 'product_id');
+    }
 }

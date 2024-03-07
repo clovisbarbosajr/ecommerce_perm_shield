@@ -25,7 +25,7 @@ return new class extends Migration
             $table->string('state')->nullable();
             $table->string('zipcode')->nullable();
             $table->string('store_name');
-            $table->string('product_name');
+            $table->string('product_id');
             $table->date('date')->nullable();
             $table->string('invoice_file');
             $table->string('certificate_file')->nullable();

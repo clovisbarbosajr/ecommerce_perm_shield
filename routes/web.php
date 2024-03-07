@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\IndexController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\ProductsController;
 use App\Http\Controllers\Admin\SalesController;
+use App\Http\Controllers\Admin\WarrantyController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\Shop\CartController;
 use App\Http\Controllers\Shop\CategoriesController;
@@ -29,6 +30,12 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
     Route::middleware(['auth:admin'])->group(function () {
         Route::controller(IndexController::class)->group(function () {
             Route::get('/', 'index')->name('dashboard');
+        });
+
+        Route::prefix('warranty/')->controller(WarrantyController::class)->name('warranty.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('{warranty_id}', 'view')->name('view');
+            Route::get('issue-certificate/{request_id}', 'issueCertificate')->name('issue-certificate');
         });
 
         Route::prefix('produtos/')->controller(ProductsController::class)->name('products.')->group(function(){

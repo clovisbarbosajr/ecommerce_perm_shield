@@ -110,9 +110,20 @@
                                     </li>
                                     <li class="col-sm-6">
                                         <label>Product *
-                                            <input type="text" class="form-control" name="product_name" id="product_name"
-                                                placeholder="">
+
+                                            {{-- <input type="text" class="form-control" name="product_name" id="product_name"
+                                                placeholder=""> --}}
                                         </label>
+                                        <select class="form-control" name="product_id" id="product_id">
+                                            <option  value="">Select a Product</option>
+
+                                            @foreach ($products as $product)
+
+                                                <option value="{{$product->id}}">{{ $product->product_title }}</option>
+
+                                            @endforeach
+
+                                        </select>
                                     </li>
                                     <li class="col-sm-12">
                                         <label>Upload Your Invoice *
