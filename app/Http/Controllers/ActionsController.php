@@ -64,6 +64,10 @@ class ActionsController extends Controller
 
         $warranty = WarrantyCoverage::create($data);
 
-        return redirect()->back()->withSuccess('Success! Your data has been sent for analysis!');
+        if ($warranty) {
+            return redirect()->back()->withSuccess('Success! Your data has been sent for analysis!');
+        }
+
+        return redirect()->back()->withErrors('Oops... There was an error sending your data for analysis. Try again later.');
     }
 }
