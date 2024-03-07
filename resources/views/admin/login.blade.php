@@ -13,7 +13,7 @@ License: For each use you must have a valid license purchased only from above li
 <html lang="en">
 	<!--begin::Head-->
 	<head><base href="../../../">
-		<title>Login Administrativo | Dopamine.Fit</title>
+		<title>Login Administrativo | Permshield</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<!--begin::Fonts-->
@@ -31,12 +31,12 @@ License: For each use you must have a valid license purchased only from above li
 		<!--begin::Root-->
 		<div class="d-flex flex-column flex-root">
 			<!--begin::Authentication - Sign-in -->
-			<div class="d-flex flex-column flex-column-fluid bgi-position-y-bottom position-x-top bgi-no-repeat bgi-size-cover bgi-attachment-fixed" style="background-image: url({{ asset('admin/media/illustrations/unitedpalms-1/main-bg.jpg') }}">
+			<div class="d-flex flex-column flex-column-fluid bgi-position-y-bottom position-x-top bgi-no-repeat bgi-size-cover bgi-attachment-fixed" style="background-image: url({{ asset('template/images/banners/pismo-banner.png') }}">
 				<!--begin::Content-->
 				<div class="d-flex flex-center flex-column flex-column-fluid p-10 pb-lg-20">
 					<!--begin::Logo-->
 					<a href="../../demo13/dist/index.html" class="mb-12">
-						<img alt="Logo" src="{{ asset('shop/images/header/logo-branca.png') }}" class="" width="250px"/>
+						<img alt="Logo" src="{{ asset('template/images/logos/logo-light.png') }}" class="" width="250px"/>
 					</a>
 					<!--end::Logo-->
 					<!--begin::Wrapper-->
@@ -47,7 +47,7 @@ License: For each use you must have a valid license purchased only from above li
 							<!--begin::Heading-->
 							<div class="text-center mb-10">
 								<!--begin::Title-->
-								<h1 class="text-dark mb-3">Acessar Painel</h1>
+								<h1 class="text-dark mb-3">Enjoy Panel</h1>
 								<!--end::Title-->
 								<!--begin::Link-->
 								{{-- <div class="text-gray-400 fw-bold fs-4">New Here?
@@ -94,7 +94,7 @@ License: For each use you must have a valid license purchased only from above li
 								<!--begin::Submit button-->
 								<button type="submit" id="kt_sign_in_submit" class="btn btn-lg btn-primary w-100 mb-5">
 									<span class="indicator-label">Continue</span>
-									<span class="indicator-progress">Aguarde...
+									<span class="indicator-progress">Waiting...
 									<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
 								</button>
 								<!--end::Submit button-->

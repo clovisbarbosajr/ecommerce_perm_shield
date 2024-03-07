@@ -4,7 +4,7 @@
     <div class="aside-logo flex-column-auto" id="kt_aside_logo">
         <!--begin::Logo-->
         <a href="{{ route('admin.dashboard') }}">
-            <img alt="Logo" src="{{ asset('admin/media/logos/logo-demo13.svg') }}" class="h-15px logo" />
+            <img alt="Logo" src="{{ asset('template/images/logos/logo-light.png') }}" class="h-30px logo" />
         </a>
         <!--end::Logo-->
         <!--begin::Aside toggler-->
@@ -26,7 +26,7 @@
         <div class="hover-scroll-overlay-y my-2 py-5 py-lg-8" id="kt_aside_menu_wrapper" data-kt-scroll="true" data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-height="auto" data-kt-scroll-dependencies="#kt_aside_logo, #kt_aside_footer" data-kt-scroll-wrappers="#kt_aside_menu" data-kt-scroll-offset="0">
             <!--begin::Menu-->
             <div class="menu menu-column menu-title-gray-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true">
-                <div class="menu-item here">
+                {{-- <div class="menu-item here">
                     <a href="{{ route('admin.dashboard') }}" class="menu-link {{ (Route::is('admin.dashboard'))?'active':'' }}">
                         <span class="menu-icon">
                             <i class="bi bi-grid fs-3"></i>
@@ -55,15 +55,15 @@
                         </span>
                         <span class="menu-title">Listar Produtos</span>
                     </a>
-                </div>
+                </div> --}}
 
-                <div class="menu-item">
+                {{-- <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
                         <span class="menu-section text-muted text-uppercase fs-8 ls-1">Categorias</span>
                     </div>
-                </div>
+                </div> --}}
 
-                <div class="menu-item">
+                {{-- <div class="menu-item">
                     <a class="menu-link {{ (Route::is('admin.categories.new') ||Route::is('admin.categories.edit'))?'active':'' }}" href="{{ route('admin.categories.new') }}">
                         <span class="menu-icon">
                             <i class="bi bi-tags fs-3"></i>
@@ -78,11 +78,11 @@
                         </span>
                         <span class="menu-title">Listar Categorias</span>
                     </a>
-                </div>
+                </div> --}}
 
                 <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
-                        <span class="menu-section text-muted text-uppercase fs-8 ls-1">Vendas</span>
+                        <span class="menu-section text-muted text-uppercase fs-8 ls-1">Requests</span>
                     </div>
                 </div>
 
@@ -91,13 +91,13 @@
                         <span class="menu-icon">
                             <i class="bi bi-card-checklist fs-3"></i>
                         </span>
-                        <span class="menu-title">Listar Vendas</span>
+                        <span class="menu-title">Sample Requests</span>
                     </a>
                 </div>
 
                 <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
-                        <span class="menu-section text-muted text-uppercase fs-8 ls-1">Meus Clientes</span>
+                        <span class="menu-section text-muted text-uppercase fs-8 ls-1">Clients</span>
                     </div>
                 </div>
 
@@ -106,7 +106,7 @@
                         <span class="menu-icon">
                             <i class="bi bi-people fs-3"></i>
                         </span>
-                        <span class="menu-title">Listar Clientes</span>
+                        <span class="menu-title">My Clients</span>
                     </a>
                 </div>
 

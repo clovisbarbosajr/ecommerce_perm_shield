@@ -10,6 +10,7 @@ class IndexController extends Controller
 {
     public function index(Request $request)
     {
+        return redirect()->route('admin.sales.index');
         return view('admin.dashboard');
     }
 }
