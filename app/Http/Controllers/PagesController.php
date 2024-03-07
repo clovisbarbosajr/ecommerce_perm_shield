@@ -12,7 +12,7 @@ class PagesController extends Controller
         switch ($request->page_slug) {
             case 'warranty-registration':
                 $data = [
-                    'products' => Product::all()
+                    'products' => Product::where('id_category', 7)->orWhere('id_category', 8)->orWhere('id_category', 9)->get()
                 ];
                 break;
             default:

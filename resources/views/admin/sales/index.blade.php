@@ -14,9 +14,9 @@
                 <tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
                     <th class="">ID</th>
                     <th class="">Cliente</th>
-                    <th class="">Valor Compra</th>
+                    {{-- <th class="">Valor Compra</th>
                     <th class="">Valor Frete</th>
-                    <th class="">Status do pagamento</th>
+                    <th class="">Status do pagamento</th> --}}
                     <th class=" min-w-70px">Opções</th>
                 </tr>
                 <!--end::Table row-->
@@ -28,7 +28,7 @@
                     <tr>
                         <td>#{{ $sale->id }}</td>
                         <td>{{ $sale->customerData->customer_name }}</td>
-                        <td>{{ formatMoney($sale->value_purchase, true) }}</td>
+                        {{-- <td>{{ formatMoney($sale->value_purchase, true) }}</td>
                         <td>{{ formatMoney($sale->value_shipping, true) }}</td>
                         <td>
                             @switch($sale->payment_status)
@@ -48,7 +48,7 @@
                                     Não encontrado
                                     @break
                             @endswitch
-                        </td>
+                        </td> --}}
                         <td>
                             <a href="{{ route('admin.sales.view', $sale->id) }}">Visualizar</a>
                         </td>
