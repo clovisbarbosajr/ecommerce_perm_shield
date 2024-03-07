@@ -53,7 +53,7 @@ class WarrantyController extends Controller
             $pdf->Text(146, 162.5, $warranty->address_line_1 . ', ');
             $pdf->Text(146, 167.5, $warranty->city . ', ' . $warranty->state . ', ');
             $pdf->Text(146, 172.5, $warranty->zipcode);
-            $pdf->Output('F', $fullPath);
+            $pdf->Output('F', $fullPath, true);
             $pdf->Close();
 
             $warranty->certificate_file = $pathToSave;
