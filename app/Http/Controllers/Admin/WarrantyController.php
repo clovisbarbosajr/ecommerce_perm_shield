@@ -34,7 +34,7 @@ class WarrantyController extends Controller
         $warranty = WarrantyCoverage::find($request->request_id);
 
         if ($warranty && $warranty->certificate_file == null) {
-            $directory = Storage::makeDirectory('public/WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name), 0777);
+            $directory = Storage::makeDirectory('public/WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name), '775');
 
             $uuid = Str::uuid();
 
