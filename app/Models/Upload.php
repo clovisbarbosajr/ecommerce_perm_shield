@@ -20,6 +20,8 @@ class Upload extends Model
                 $productImage->saveImage($id_product, $fullDir);
             } elseif ($to == 'receipts') {
                 return $fullDir;
+            } else {
+                return $fullDir;
             }
 
         } else {
@@ -35,6 +37,9 @@ class Upload extends Model
                 break;
             case('receipts'):
                 $patch = 'receipts/'.$slug;
+                break;
+            default:
+                $patch = $to.'/'.$slug;
                 break;
         }
 

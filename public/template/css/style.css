@@ -4401,6 +4401,17 @@ footer .subscribe input {
     padding: 11px 16px;
     border-radius: 4px;
 }
+.error-msg {
+    background: #fff;
+    border: 1px solid #491b1b;
+    color: #491b1b;
+    margin-bottom: 30px;
+    width: 100%;
+    display: inline-block;
+    text-align: center;
+    padding: 11px 16px;
+    border-radius: 4px;
+}
 
 .success-msg i {
     padding: 10px;

@@ -97,6 +97,7 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
 Route::get('/', [\App\Http\Controllers\Shop\HomeController::class, 'index'])->name('home');
 Route::prefix('/actions/')->controller(ActionsController::class)->name('actions.')->group(function () {
     Route::post('send-contact-form', 'sendContactForm')->name('sendContactForm');
+    Route::post('send-warranty-form', 'sendWarrantyForm')->name('sendWarrantyForm');
 });
 
 Route::prefix('/pages/')->controller(PagesController::class)->name('pages.')->group(function () {
