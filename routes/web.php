@@ -36,6 +36,7 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::get('{warranty_id}', 'view')->name('view');
             Route::get('issue-certificate/{request_id}', 'issueCertificate')->name('issue-certificate');
+            Route::get('change-status/{request_id}/{new_status}', 'changeStatus')->name('change-status');
         });
 
         Route::prefix('produtos/')->controller(ProductsController::class)->name('products.')->group(function(){

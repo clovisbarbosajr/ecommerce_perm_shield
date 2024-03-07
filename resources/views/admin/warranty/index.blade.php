@@ -35,13 +35,13 @@
                                     <span class="badge badge-warning">{{ $warranty->status }}</span>
                                     @break
                                 @case('in-proccess')
-                                    <span class="badge badge-warning">{{ $warranty->status }}</span>
+                                    <span class="badge badge-purple">{{ $warranty->status }}</span>
                                     @break
                                 @case('finished')
-                                    <span class="badge badge-warning">{{ $warranty->status }}</span>
+                                    <span class="badge badge-success">{{ $warranty->status }}</span>
                                     @break
                                 @case('rejected')
-                                    <span class="badge badge-warning">{{ $warranty->status }}</span>
+                                    <span class="badge badge-danger">{{ $warranty->status }}</span>
                                     @break
                                 @default
 
@@ -52,7 +52,7 @@
                         <td class="text-center">
                             @if ($warranty->certificate_file != null)
 
-                                <a href="">
+                                <a href="{{ asset('storage/'.$warranty->certificate_file) }}" target="_blank">
                                     <i class="fa-solid fa-file-pdf"></i>
                                 </a>
                             @else
