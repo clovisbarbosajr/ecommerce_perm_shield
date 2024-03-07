@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Admin;
 
+use Illuminate\Support\Facades\Mail;
+use App\Mail\MailWarranty;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\WarrantyCoverage;
@@ -59,6 +61,9 @@ class WarrantyController extends Controller
             $warranty->certificate_file = $pathToSave;
             $warranty->status = 'finished';
             $warranty->save();
+
+            Mail::to($warranty->email)
+                ->send(new MailWarranty($warranty));
 
             return redirect(asset('storage/'.$pathToSave));
         } else {
