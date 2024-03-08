@@ -43,7 +43,7 @@
 
 @push('javascript')
     <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCFCEJNSdCh2F4o7jG7rp47rzhnIYrKd-U&callback=initMap" async
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCX96rRmMEdX-nksNASByYHD3mnki7S-cc&callback=initMap" async
         defer></script>
     <script>
         function initMap() {
