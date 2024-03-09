@@ -1,41 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('template.main-template')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+@section('content')
+    <section class="custom-hero"></section>
+    <div id="content">
 
-    <link href="
-https://cdn.jsdelivr.net/npm/3d-flip-book@1.9.9/css/black-book-view.min.css
-" rel="stylesheet">
-</head>
+        <!--======= CONATACT  =========-->
+        <section class="padding-top-100 padding-bottom-50">
+            <div class="container">
+                <div class="contact-form">
+                    <h5>Instalation & Maintenance</h5>
+                    <div class="row">
+                        <div class="col-md-12">
 
-<body>
+                            <!--======= Success Msg =========-->
+                            @if (session('success'))
+                                <div id="" class="success-msg">
+                                    <i class="fa fa-paper-plane-o"></i>
+                                    {{ session()->get('success') }}
+                                </div>
+                            @endif
 
-    <div id="container"></div>
+                            @if ($errors->any())
+                                <div id="" class="error-msg">
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+                                    <ul>
+                                        @foreach ($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
-        integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-    <script src="
-                https://cdn.jsdelivr.net/npm/3d-flip-book@1.9.9/dist/flip-book.min.js
-                "></script>
-    <script>
-        jQuery(document).ready(function() {
-            jQuery("#container").flipBook({
-                pages: [{
-                        src: "https://img.freepik.com/fotos-gratis/bela-foto-aerea-de-uma-praia-com-colinas-ao-fundo-ao-por-do-sol_181624-24143.jpg?w=1380&t=st=1708452761~exp=1708453361~hmac=5059cf36de785c9fb676bbf6df388d4e4c92f9050dbdf4d66fc39c909d0a03fe",
-                        thumb: "https://img.freepik.com/fotos-gratis/bela-foto-aerea-de-uma-praia-com-colinas-ao-fundo-ao-por-do-sol_181624-24143.jpg?w=1380&t=st=1708452761~exp=1708453361~hmac=5059cf36de785c9fb676bbf6df388d4e4c92f9050dbdf4d66fc39c909d0a03fe"
-                    },
-                    {
-                        src: "book1/2.jpg",
-                        thumb: "book1/thumb2.jpg"
-                    },
-                ]
-            });
-        })
-    </script>
-</body>
+        <section>
+            <div class="container">
+                <div style="position:relative;padding-top:max(60%,324px);width:100%;height:0;">
+                    <iframe style="position:absolute;border:none;width:100%;height:100%;left:0;top:0;"
+                        src="https://online.fliphtml5.com/zgvvi/mzzs/" seamless="seamless" scrolling="no" frameborder="0"
+                        allowtransparency="true" allowfullscreen="true">
+                    </iframe>
+                </div>
+            </div>
+        </section>
 
-</html>
+
+    </div>
+@endsection
+
+@push('javascript')
+@endpush
+
+@push('css')
+@endpush
