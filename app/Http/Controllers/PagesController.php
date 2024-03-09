@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Store;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -14,6 +15,12 @@ class PagesController extends Controller
                 $data = [
                     'products' => Product::where('id_category', 7)->orWhere('id_category', 8)->orWhere('id_category', 9)->get()
                 ];
+                break;
+            case 'where-to-buy':
+                $data = [
+                    'stores' => json_encode(Store::all())
+                ];
+                
                 break;
             default:
                 $data = [];
