@@ -38,11 +38,8 @@
 
         <section>
             <div class="container">
-                <div style="position:relative;padding-top:max(60%,324px);width:100%;height:0;">
-                    <iframe style="position:absolute;border:none;width:100%;height:100%;left:0;top:0;"
-                        src="https://online.fliphtml5.com/zgvvi/mzzs/" seamless="seamless" scrolling="no" frameborder="0"
-                        allowtransparency="true" allowfullscreen="true">
-                    </iframe>
+                <div class="flip-book-container solid-container" src="{{ asset('resources/digital-catalog.pdf') }}">
+
                 </div>
             </div>
         </section>
@@ -52,6 +49,18 @@
 @endsection
 
 @push('javascript')
+    {{-- <script src="{{ asset('pdf-flip/js/jquery.min.js') }}"></script> --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://3dflipbook.net/js/html2canvas.min.js"></script>
+    <script src="https://3dflipbook.net/js/three.min.js"></script>
+    <script src="https://3dflipbook.net/js/pdf.min.js"></script>
+
+    <script src="https://3dflipbook.net/js/3dflipbook.min.js"></script>
+
+     <!-- To create 3D FlipBook from PDF -->
+     <script type="text/javascript">
+        $('.solid-container').FlipBook({pdf: "{{ asset('resources/digital-catalog.pdf') }}"});
+      </script>
 @endpush
 
 @push('css')
