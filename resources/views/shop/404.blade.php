@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Dopamine Fit | Página não encontrada</title>
+    <title>Permshield | Page not found</title>
     <style>
         *{
             margin: 0;
@@ -43,12 +43,12 @@
 <body>
     <div class="header">
         <a href="{{ route('home') }}">
-            <img class="logo" src="{{ asset('shop/images/header/logo-branca.png') }}" alt="">
+            <img class="logo" src="{{ asset('template/images/logos/logo-light.png') }}" alt="">
         </a>
     </div>
     <div class="cont">
         <h1>Ops...</h1>
-        
+
         <h3>Página não encontrada.</h3>
         <a href="{{route('home') }}">Voltar para loja</a>
     </div>

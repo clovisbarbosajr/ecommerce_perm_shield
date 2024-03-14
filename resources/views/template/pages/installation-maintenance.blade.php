@@ -8,7 +8,7 @@
         <section class="padding-top-100 padding-bottom-50">
             <div class="container">
                 <div class="contact-form">
-                    <h5>Instalation & Maintenance</h5>
+                    <h5 class="text-center" style="font-size: 2.3em;">Installation & Maintenance</h5>
                     <div class="row">
                         <div class="col-md-12">
 

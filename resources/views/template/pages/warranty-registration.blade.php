@@ -8,7 +8,7 @@
         <section class="contact padding-top-100 padding-bottom-100">
             <div class="container">
                 <div class="contact-form">
-                    <h5>Warranty Registration</h5>
+                    <h5 class="text-center" style="font-size: 2.3em;">Warranty Registration</h5>
                     <div class="row">
                         <div class="col-md-12">
 
