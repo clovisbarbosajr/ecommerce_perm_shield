@@ -33,7 +33,9 @@
                         </div>
                     </div>
 
-                    <div id="map" style="width: 100%; height: 500px;"></div>
+                    {{-- <div id="map" style="width: 100%; height: 500px;"></div> --}}
+
+                    <div id="storepoint-container" data-map-id="165f2431eb8c6d"></div>
 
                 </div>
             </div>
@@ -42,7 +44,18 @@
 @endsection
 
 @push('javascript')
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
+    <script>
+        (function() {
+            var a = document.createElement("script");
+            a.type = "text/javascript";
+            a.async = !0;
+            a.src = "https://cdn.storepoint.co/api/v1/js/165f2431eb8c6d.js";
+            var b = document.getElementsByTagName("script")[0];
+            b.parentNode.insertBefore(a, b);
+        }());
+    </script>
+
+    {{-- <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCX96rRmMEdX-nksNASByYHD3mnki7S-cc&callback=initMap" async
         defer></script>
     <script>
@@ -57,27 +70,29 @@
                 zoom: 4,
             })
 
-            const stores = <?= $stores; ?>
+            const stores = <?= $stores ?>
 
             stores.map(item => {
                 let marker = new google.maps.Marker({
-                    position:{
-                        lat:parseInt(item.coord_x),
-                        lng:parseInt(item.coord_y)
+                    position: {
+                        lat: parseInt(item.coord_x),
+                        lng: parseInt(item.coord_y)
                     },
                     map: map,
                     title: item.title,
                     icon: {
-                        url: (item.type === 'inside') ? "<?= asset('template/images/markers/marker-inside-network.png')?>" : "<?= asset('template/images/markers/marker-outside-network.png')?>",
-                        scaledSize:new google.maps.Size(40, 60)
+                        url: (item.type === 'inside') ?
+                            "<?= asset('template/images/markers/marker-inside-network.png') ?>" :
+                            "<?= asset('template/images/markers/marker-outside-network.png') ?>",
+                        scaledSize: new google.maps.Size(40, 60)
                     },
                     animation: google.maps.Animation.DROP
                 })
             })
 
-// console.log(stores)
+            // console.log(stores)
         }
-    </script>
+    </script> --}}
 @endpush
 
 @push('css')
