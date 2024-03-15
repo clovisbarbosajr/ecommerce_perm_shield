@@ -38,7 +38,7 @@
                     <div class="col-lg-8">
                         <div class="row">
                             <div class="col-lg-12">
-                                <a class="btn text-center" href="{{ route('pages.all', 'warranty-registration') }}">Permshield Comprehensive Warranty</a>
+                                <a class="btn text-center" href="https://drive.google.com/file/d/1qkNImk0lRxE3FfiQoDlhTn5GFnr1gMaB/view?usp=drive_link">Permshield Comprehensive Warranty</a>
                             </div>
                         </div>
                     </div>
