@@ -17,9 +17,7 @@
                             <div class="row text-center" style="margin-top: 25px;">
                                 <a href="{{ route('pages.all', 'warranty-registration') }}" class="btn text-center">Register Now!</a>
                             </div>
-
                         </div>
-
                     </div>
                 </div>
             </div>
@@ -38,9 +36,10 @@
 
                     <!-- TEAM -->
                     <div class="col-lg-8">
-
                         <div class="row">
-                            <a class="btn" href="{{ route('pages.all', 'warranty-registration') }}">Permshield Comprehensive Warranty</a>
+                            <div class="col-lg-12">
+                                <a class="btn text-center" href="{{ route('pages.all', 'warranty-registration') }}">Permshield Comprehensive Warranty</a>
+                            </div>
                         </div>
                     </div>
                 </div>
