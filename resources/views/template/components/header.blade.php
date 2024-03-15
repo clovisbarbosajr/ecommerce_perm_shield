@@ -25,9 +25,6 @@
                                             href="{{ route('product.all') }}?category={{ $category->category_slug }}">{{ $category->category_title }}</a>
                                     </li>
                                 @endforeach
-                                {{-- <li> <a href="index-1.html">Stairs</a> </li>
-                                <li> <a href="index-2.html">Trims</a></li>
-                                <li> <a href="index-header-1.html">Underlayment</a></li> --}}
                             </ul>
                         </li>
 

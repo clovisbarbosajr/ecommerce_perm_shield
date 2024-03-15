@@ -35,6 +35,28 @@
         integrity="sha512-3pIirOrwegjM6erE5gPSwkUzO+3cTjpnV9lexlNZqvupR64iZBnOOTiiLPb9M36zpMScbmUNIcHUqKD47M719g=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
+    <style>
+        @media only screen and (max-width: 320px) {
+            /* Ajustes header */
+            
+            /* Ajustes Slider */
+            .tp-splitted {
+                font-size: 25px;
+            }
+
+            .tp-caption{
+                font-size: 10px!important;
+                margin-left: 10px!important;
+            }
+
+            .tp-caption .btn {
+                font-size: 40px;
+                padding: 40px;
+                margin-left: 10px!important;
+            }
+        }
+    </style>
+
     @stack('css')
 
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -145,7 +167,9 @@
     <script type="text/javascript" src="{{ asset('template/rs-plugin/js/jquery.tp.t.min.js') }}"></script>
     <script type="text/javascript" src="{{ asset('template/rs-plugin/js/jquery.tp.min.js') }}"></script>
     <script src="{{ asset('template/js/main.js') }}"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js" integrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"
+        integrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     {{-- <script src="{{ asset('shop/js/lottie.js') }}"></script> --}}
     @stack('javascript')
 </body>
