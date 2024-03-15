@@ -35,7 +35,7 @@
 
                     {{-- <div id="map" style="width: 100%; height: 500px;"></div> --}}
 
-                    <div id="storepoint-container" data-map-id="165f2431eb8c6d"></div>
+                    <div id="storepoint-container" data-map-id="165f2e986c917b"></div>
 
                 </div>
             </div>
@@ -49,7 +49,7 @@
             var a = document.createElement("script");
             a.type = "text/javascript";
             a.async = !0;
-            a.src = "https://cdn.storepoint.co/api/v1/js/165f2431eb8c6d.js";
+            a.src = "https://cdn.storepoint.co/api/v1/js/165f2e986c917b.js";
             var b = document.getElementsByTagName("script")[0];
             b.parentNode.insertBefore(a, b);
         }());
