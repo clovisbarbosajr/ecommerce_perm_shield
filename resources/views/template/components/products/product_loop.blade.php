@@ -21,9 +21,13 @@
                             <i class="icon-magnifier"></i>
                         </a>
                     @endif
-                    <a href="#" onclick="addProduct({{ $product->id }})">
-                        <i class="icon-basket"></i>
-                    </a>
+
+                    @if ($product->allow_order)
+                        <a href="#" onclick="addProduct({{ $product->id }})">
+                            <i class="icon-basket"></i>
+                        </a>
+                    @endif
+
                 </div>
             </div>
         </div>
