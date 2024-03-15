@@ -38,7 +38,7 @@
     <style>
         @media only screen and (max-width: 320px) {
             /* Ajustes header */
-            
+
             /* Ajustes Slider */
             .tp-splitted {
                 font-size: 25px;
@@ -53,6 +53,12 @@
                 font-size: 40px;
                 padding: 40px;
                 margin-left: 10px!important;
+            }
+
+            /* Custom hero */
+
+            .custom-hero{
+                display: none;
             }
         }
     </style>
