@@ -69,8 +69,11 @@
                                 <input type="hidden" name="idp" value="{{ $product->id }}">
                                 @csrf
                                 <!-- ORDER SAMPLE -->
-                                <li class="col-xs-12"> <button onclick="cart.addToCart({{ $product->id }})"
-                                        class="btn">Order Sample</button> </li>
+                                <li class="col-xs-12">
+                                    <button {{ ($product->allow_order === 0) ? 'disabled':'' }} onclick="cart.addToCart({{ $product->id }})" class="btn">Order
+                                        Sample
+                                    </button>
+                                </li>
 
                                 <!-- LIKE -->
                                 <li class="col-xs-12">
@@ -144,7 +147,9 @@
                                 <div class="media-body">
                                     <p><b>{{ $rating->title }}</b></p>
                                     <p class="font-playfair">“{{ $rating->description }}”</p>
-                                    <h6>{{ $rating->customer->customer_name }} <span class="pull-right">{{\Carbon\Carbon::parse($rating->created_at)->diffForHumans() }}</span> </h6>
+                                    <h6>{{ $rating->customer->customer_name }} <span
+                                            class="pull-right">{{ \Carbon\Carbon::parse($rating->created_at)->diffForHumans() }}</span>
+                                    </h6>
                                 </div>
                             </div>
                         @endforeach
