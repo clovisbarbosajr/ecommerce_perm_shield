@@ -38,9 +38,8 @@
 
         <section>
             <div class="container">
-                <div class="flip-book-container solid-container" src="{{ asset('resources/digital-catalog.pdf') }}">
-
-                </div>
+                <iframe onload="onLoadIframe()" src="https://heyzine.com/flip-book/c09bab9862.html#page/1" frameborder="0"
+                    style="width: 100%; height: 70vh;"></iframe>
             </div>
         </section>
 
@@ -50,18 +49,29 @@
 
 @push('javascript')
     {{-- <script src="{{ asset('pdf-flip/js/jquery.min.js') }}"></script> --}}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://3dflipbook.net/js/html2canvas.min.js"></script>
     <script src="https://3dflipbook.net/js/three.min.js"></script>
     <script src="https://3dflipbook.net/js/pdf.min.js"></script>
 
     <script src="https://3dflipbook.net/js/3dflipbook.min.js"></script>
 
-     <!-- To create 3D FlipBook from PDF -->
-     <script type="text/javascript">
-        $('.solid-container').FlipBook({pdf: "{{ asset('resources/digital-catalog.pdf') }}"});
-      </script>
+    <!-- To create 3D FlipBook from PDF -->
+    <script type="text/javascript">
+        function onLoadIframe() {
+            let iframe = document.querySelector('iframe')
+
+            
+        }
+    </script>
 @endpush
 
 @push('css')
+    <style>
+        .logo-backs2 {
+            display: none;
+        }
+    </style>
 @endpush
