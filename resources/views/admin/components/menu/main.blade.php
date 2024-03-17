@@ -26,7 +26,7 @@
         <div class="hover-scroll-overlay-y my-2 py-5 py-lg-8" id="kt_aside_menu_wrapper" data-kt-scroll="true" data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-height="auto" data-kt-scroll-dependencies="#kt_aside_logo, #kt_aside_footer" data-kt-scroll-wrappers="#kt_aside_menu" data-kt-scroll-offset="0">
             <!--begin::Menu-->
             <div class="menu menu-column menu-title-gray-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true">
-                {{-- <div class="menu-item here">
+                <div class="menu-item here">
                     <a href="{{ route('admin.dashboard') }}" class="menu-link {{ (Route::is('admin.dashboard'))?'active':'' }}">
                         <span class="menu-icon">
                             <i class="bi bi-grid fs-3"></i>
@@ -55,15 +55,15 @@
                         </span>
                         <span class="menu-title">Listar Produtos</span>
                     </a>
-                </div> --}}
+                </div>
 
-                {{-- <div class="menu-item">
+                <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
                         <span class="menu-section text-muted text-uppercase fs-8 ls-1">Categorias</span>
                     </div>
-                </div> --}}
+                </div>
 
-                {{-- <div class="menu-item">
+                <div class="menu-item">
                     <a class="menu-link {{ (Route::is('admin.categories.new') ||Route::is('admin.categories.edit'))?'active':'' }}" href="{{ route('admin.categories.new') }}">
                         <span class="menu-icon">
                             <i class="bi bi-tags fs-3"></i>
@@ -78,7 +78,7 @@
                         </span>
                         <span class="menu-title">Listar Categorias</span>
                     </a>
-                </div> --}}
+                </div>
 
                 <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
@@ -137,8 +137,8 @@
     <!--end::Aside menu-->
     <!--begin::Footer-->
     <div class="aside-footer flex-column-auto pt-5 pb-7 px-5" id="kt_aside_footer">
-        <a href="../../demo13/dist/documentation/getting-started.html" class="btn btn-custom btn-primary w-100" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-dismiss-="click" title="200+ in-house components and 3rd-party plugins">
-            <span class="btn-label">Docs &amp; Components</span>
+        <a href="https://bckcode.com.br" class="btn btn-custom btn-primary w-100" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-dismiss-="click" title="">
+            <span class="btn-label">Dev By &amp; BCKCode</span>
             <!--begin::Svg Icon | path: icons/duotune/general/gen005.svg-->
             <span class="svg-icon btn-icon svg-icon-2">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">

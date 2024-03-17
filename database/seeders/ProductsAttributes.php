@@ -29,7 +29,7 @@ class ProductsAttributes extends Seeder
                 'type' => 'select',
             ],
             [
-                'title' => 'MATERIAL',
+                'title' => 'Material',
                 'type' => 'select',
             ],
             [
