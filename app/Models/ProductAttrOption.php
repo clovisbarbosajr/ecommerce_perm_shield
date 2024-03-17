@@ -7,6 +7,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class ProductAttrOption extends Model
 {
-    use HasFactory;
     protected $table = 'product_attrs_options';
 }

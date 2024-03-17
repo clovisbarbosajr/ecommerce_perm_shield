@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+// use App\Models\ProductAttrOption;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -17,7 +18,9 @@ class DatabaseSeeder extends Seeder
         // \App\Models\User::factory(10)->create();
         $this->call([
             // AdminSeeder::class,
-            ResourceSeeder::class
+            // ResourceSeeder::class
+            // ProductsAttributes::class,
+            ProductsAttributesOptions::class,
         ]);
     }
 }
