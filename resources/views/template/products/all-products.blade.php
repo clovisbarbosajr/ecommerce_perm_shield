@@ -18,7 +18,7 @@
 
                             @foreach ($globalCategories as $categories)
                                 <li>
-                                    <a href="{{ route('category.list', $categories->category_slug) }}">
+                                    <a href="{{ route('product.all') }}?category={{ $categories->category_slug }}">
                                         {{ $categories->category_title }} <span></span>
                                     </a>
                                 </li>
