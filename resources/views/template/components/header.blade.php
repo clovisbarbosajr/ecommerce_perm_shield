@@ -21,9 +21,21 @@
                         <li class="dropdown"> <a href="{{ route('product.all') }}" class="dropdown-toggle">Products</a>
                             <ul class="dropdown-menu">
                                 @foreach ($globalCategories as $category)
-                                    <li> <a
-                                            href="{{ route('product.all') }}?category={{ $category->category_slug }}">{{ $category->category_title }}</a>
+                                    <li>
+                                        <a href="{{ route('product.all') }}?category={{ $category->category_slug }}">
+                                            {{ $category->category_title }}
+                                        </a>
                                     </li>
+                                    @if ($category->childs)
+                                        @foreach ($category->childs as $child)
+                                            <li style="margin-left: 15px">
+                                                <a
+                                                    href="{{ route('product.all') }}?category={{ $child->category_slug }}">
+                                                    {{ $child->category_title }}
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    @endif
                                 @endforeach
                             </ul>
                         </li>
@@ -32,7 +44,8 @@
                                 Resources</a>
                             <ul class="dropdown-menu">
                                 <li> <a href="{{ route('pages.all', 'register-your-purchase') }}">Warranty</a> </li>
-                                <li> <a href="{{ route('pages.all', 'installation-maintenance') }}">Installation & Maintenance</a> </li>
+                                <li> <a href="{{ route('pages.all', 'installation-maintenance') }}">Installation &
+                                        Maintenance</a> </li>
                                 <li> <a href="{{ route('pages.all', 'flooring-faqs') }}">Flooring FAQs</a></li>
                                 <li> <a href="{{ route('pages.all', 'digital-catalog') }}">Digital Catalog</a></li>
                             </ul>
@@ -51,9 +64,8 @@
                         <!-- USER INFO -->
                         <li class="dropdown user-acc">
                             @if (Auth::check())
-
-                            <a href="#" class="dropdown-toggle" data-toggle="dropdown"
-                            role="button"><i class="icon-user"></i> </a>
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button"><i
+                                        class="icon-user"></i> </a>
                                 <ul class="dropdown-menu">
                                     <li>
                                         <h6>HELLO, {{ Auth::user()->customer_name }}!</h6>
@@ -63,10 +75,9 @@
                                     <li><a href="{{ route('customer.logout') }}">LOG OUT</a></li>
                                 </ul>
                             @else
-                            <a href="{{ route('customer.login') }}" class="dropdown-toggle"
-                            role="button">
-                                <i class="icon-user"></i>
-                            </a>
+                                <a href="{{ route('customer.login') }}" class="dropdown-toggle" role="button">
+                                    <i class="icon-user"></i>
+                                </a>
                             @endif
                         </li>
                         <!-- USER BASKET -->

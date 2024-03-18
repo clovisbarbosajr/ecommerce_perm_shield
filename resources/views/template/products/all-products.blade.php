@@ -17,8 +17,21 @@
                         <ul class="shop-cate">
 
                             @foreach ($globalCategories as $categories)
-                                <li><a href="{{ route('category.list', $categories->category_slug) }}">
-                                        {{ $categories->category_title }} <span></span></a></li>
+                                <li>
+                                    <a href="{{ route('category.list', $categories->category_slug) }}">
+                                        {{ $categories->category_title }} <span></span>
+                                    </a>
+                                </li>
+                                @if ($categories->childs)
+                                        @foreach ($categories->childs as $child)
+                                            <li style="margin-left: 15px">
+                                                <a
+                                                    href="{{ route('product.all') }}?category={{ $child->category_slug }}">
+                                                    {{ $child->category_title }}
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    @endif
                             @endforeach
 
                         </ul>

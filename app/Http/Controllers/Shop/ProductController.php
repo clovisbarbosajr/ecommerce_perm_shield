@@ -46,13 +46,11 @@ class ProductController extends Controller
         // dd($filters);
         $category = null;
 
-        if (isset($filters['category'])) {
-            $category = Category::where('category_slug', $filters['category'])->first();
-        }
+        // if (isset($filters['category'])) {
+        //     $category = Category::where('category_slug', $filters['category'])->first();
+        // }
 
-        unset($filters['category']);
-
-
+        // unset($filters['category']);
 
         $products = [];
         $variations = [];
@@ -87,12 +85,7 @@ class ProductController extends Controller
                 $products[] = $variationId->variation->product;
 
             }
-
-            // dd($products);
-
         }
-
-
 
         $data = [
             'products' => (!empty($filters) || $category != null) ? array_unique($products) : Product::all()

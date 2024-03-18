@@ -19,8 +19,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             // AdminSeeder::class,
             // ResourceSeeder::class
-            ProductsAttributes::class,
-            ProductsAttributesOptions::class,
+            // ProductsAttributes::class,
+            // ProductsAttributesOptions::class,
+            CategoryToAttributeSeeder::class
         ]);
     }
 }
