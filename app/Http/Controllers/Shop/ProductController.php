@@ -43,6 +43,7 @@ class ProductController extends Controller
     public function allProducts(Request $request)
     {
         $filters = $request->query();
+        // dd($filters);
         $category = null;
 
         if (isset($filters['category'])) {
@@ -51,39 +52,47 @@ class ProductController extends Controller
 
         unset($filters['category']);
 
+
+
         $products = [];
+        $variations = [];
+        $variationsIds = [];
+        $options = [];
 
-        foreach ($filters as $key => $value) {
-            // id_variation = attr_option->id
-            // variation_option_title = $value
+        if (!empty($filters)) {
 
-            // pega o registro do attr pelo titulo
-            $attr = ProductAttr::where('title', 'LIKE', '%' . $key . '%')->first();
+            foreach ($filters as $filter => $value) {
 
-            // pega o registro do attr_option pelo titulo do attr
-            $attr_option = ProductAttrOption::where('attr_id', $attr->id)->where('title', 'LIKE', '%' . $value . '%')->first();
+                $variat = ProductVariation::where('variation_title', $filter)->get();
 
-            // Pega todos product_variation_option pelo id do attr_option
-            $product_variation_option = ProductVariationOption::where('id_variation', $attr_option->id)->where('variation_option_title', 'LIKE', '%' . $value . '%')->first();
-            if ($product_variation_option) {
-                $product_variation = ProductVariation::find($product_variation_option->id);
-
-                $product = Product::find($product_variation->id_product);
-
-                $products[] = $product;
-            }
-        }
-
-        if ($category != null) {
-            $products = array_filter($products, function ($product) use($category) {
-
-                if ($product->id_category != $category->id) {
-                    return false;
+                foreach ($variat as $varia) {
+                    $variations[] = $varia->id;
                 }
 
-                return true;
-            });
+                $options[] = ProductVariationOption::whereIn('id_variation', $variations)->where('variation_option_title', $value)->get();
+
+            }
+
+            foreach ($options as $option) {
+
+                foreach ($option as $opt) {
+
+                    $variationsIds[] = $opt;
+
+                }
+            }
+
+            foreach ($variationsIds as $variationId) {
+
+                $products[] = $variationId->variation->product;
+
+            }
+
+            // dd($products);
+
         }
+
+
 
         $data = [
             'products' => (!empty($filters) || $category != null) ? array_unique($products) : Product::all()
