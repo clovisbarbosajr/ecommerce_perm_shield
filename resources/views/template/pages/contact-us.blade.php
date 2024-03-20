@@ -8,7 +8,7 @@
         <section class="contact padding-top-100 padding-bottom-100">
             <div class="container">
                 <div class="contact-form">
-                    <h5 class="text-center" style="font-size: 2.3em;">PLEASE fill-up FEW details</h5>
+                    <h5 class="text-center" style="font-size: 2.3em;">Message us</h5>
                     <div class="row">
                         <div class="col-md-8">
 
@@ -55,7 +55,7 @@
                                     </li>
                                     <li class="col-sm-12">
                                         <button type="submit" value="submit" class="btn" id="btn_submit"
-                                            onClick="proceed();">SEND MAIL</button>
+                                            onClick="proceed();">SEND</button>
                                     </li>
                                 </ul>
                             </form>
@@ -68,12 +68,8 @@
                                 <ul>
                                     <li> <i class="icon-map-pin"></i> 1800 N Powerline Rd #5, Pompano Beach, FL 33069</li>
                                     <li> <i class="icon-call-end"></i> 954.586.4535</li>
-                                    <li> <i class="icon-envelope"></i> <a href="mailto:someone@example.com"
+                                    <li> <i class="icon-envelope"></i> <a href="mailto:info@permshield.com"
                                             target="_top">info@permshield.com</a> </li>
-                                    <li>
-                                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam erat turpis,
-                                            pellentesque non leo eget.</p>
-                                    </li>
                                 </ul>
                             </div>
                         </div>

@@ -46,9 +46,9 @@ class ProductController extends Controller
         // dd($filters);
         $category = null;
 
-        // if (isset($filters['category'])) {
-        //     $category = Category::where('category_slug', $filters['category'])->first();
-        // }
+        if (isset($filters['category'])) {
+            $category = Category::where('category_slug', $filters['category'])->first();
+        }
 
         // unset($filters['category']);
 
@@ -68,7 +68,6 @@ class ProductController extends Controller
                 }
 
                 $options[] = ProductVariationOption::whereIn('id_variation', $variations)->where('variation_option_title', $value)->get();
-
             }
 
             foreach ($options as $option) {
@@ -83,7 +82,16 @@ class ProductController extends Controller
             foreach ($variationsIds as $variationId) {
 
                 $products[] = $variationId->variation->product;
+            }
 
+            if (isset($filters['category'])) {
+                $category = Category::where('category_slug', $filters['category'])->first();
+
+                $products = array_filter($products, function ($item) use ($category) {
+                    if ($item->id_category == $category->id) {
+                        return $item;
+                    }
+                });
             }
         }
 
