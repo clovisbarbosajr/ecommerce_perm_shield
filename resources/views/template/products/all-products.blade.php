@@ -115,6 +115,8 @@
         }
 
         function handleFilter(filter_name, value) {
+            console.log(filter_name, value)
+            // return
             let querystring = window.location.search
             let urlParams = new URLSearchParams(querystring)
 

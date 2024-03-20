@@ -19,6 +19,6 @@ class ProductAttr extends Model
      */
     public function options(): HasMany
     {
-        return $this->hasMany(ProductAttrOption::class, 'attr_id', 'id');
+        return $this->hasMany(ProductAttrOption::class, 'attr_id', 'id')->orderBy('position', 'asc');
     }
 }
