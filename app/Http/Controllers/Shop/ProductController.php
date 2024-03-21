@@ -43,19 +43,34 @@ class ProductController extends Controller
     public function allProducts(Request $request)
     {
         $filters = $request->query();
-        // dd($filters);
         $category = null;
+        $catIds = [];
 
         if (isset($filters['category'])) {
             $category = Category::where('category_slug', $filters['category'])->first();
+
+            $catIds[] = $category->id;
+
+            if (count($category->childs) > 0) {
+                foreach ($category->childs as $childs) {
+                    $catIds[] = $childs->id;
+                }
+            }
         }
 
         // unset($filters['category']);
 
-        $products = [];
+        $products = ($category != null && count($category->childs) > 0)? Product::whereIn('id_category', $catIds)->get():[];
+        $p = [];
         $variations = [];
         $variationsIds = [];
         $options = [];
+
+        foreach ($products as $product) {
+            $p[] = $product;
+        }
+
+        $product = $p;
 
         if (!empty($filters)) {
 
@@ -84,19 +99,20 @@ class ProductController extends Controller
                 $products[] = $variationId->variation->product;
             }
 
-            if (isset($filters['category'])) {
-                $category = Category::where('category_slug', $filters['category'])->first();
 
-                $products = array_filter($products, function ($item) use ($category) {
-                    if ($item->id_category == $category->id) {
-                        return $item;
-                    }
-                });
-            }
+            $products = (is_array($products)) ? $products : $products->toArray();
         }
 
+        $p = [];
+
+        foreach ($products as $product) {
+            $p[] = Product::find($product['id']);
+        }
+
+        $products = $p;
+
         $data = [
-            'products' => (!empty($filters) || $category != null) ? array_unique($products) : Product::all()
+            'products' => (!empty($filters) || $category != null) ? $products : Product::all()
         ];
 
         return view('template.products.all-products', $data);
