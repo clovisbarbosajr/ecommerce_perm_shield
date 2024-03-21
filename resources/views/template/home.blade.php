@@ -144,23 +144,26 @@
                 <div class="row" style="margin-top: -50px;">
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
-                            <img src="{{ asset('template/images/collections/lite.jpg') }}" style="width: 100%;"
-                                alt="">
-                            <h5>LITE COLLECTION</h5>
+                            <a href="{{ route('product.all') }}?category=lite-collection">
+                                <img src="{{ asset('template/images/collections/lite.jpg') }}" style="width: 100%;" alt="">
+                            </a>
+                            <h5><a href="{{ route('product.all') }}?category=lite-collection">LITE COLLECTION</a></h5>
                         </div>
                     </div>
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
-                            <img src="{{ asset('template/images/collections/one-plus.jpg') }}" style="width: 100%;"
-                                alt="">
-                            <h5>ONE PLUS COLLECTION</h5>
+                            <a href="{{ route('product.all') }}?category=one-plus-collection">
+                                <img src="{{ asset('template/images/collections/one-plus.jpg') }}" style="width: 100%;" alt="">
+                            </a>
+                            <h5><a href="{{ route('product.all') }}?category=one-plus-collection">ONE PLUS COLLECTION</a></h5>
                         </div>
                     </div>
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
-                            <img src="{{ asset('template/images/collections/xl.jpg') }}" style="width: 100%;"
-                                alt="">
-                            <h5>XL COLLECTION</h5>
+                            <a href="{{ route('product.all') }}?category=xl-collection">
+                                <img src="{{ asset('template/images/collections/xl.jpg') }}" style="width: 100%;" alt="">
+                            </a>
+                            <h5><a href="{{ route('product.all') }}?category=xl-collection">XL COLLECTION</a></h5>
                         </div>
                     </div>
                 </div>
@@ -285,23 +288,26 @@
                 <div class="row">
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
-                            <img src="{{ asset('template/images/view-in-my-room.jpg') }}" style="width: 100%;"
-                                alt="">
+                            <a target="_blank" href="{{ route('pages.all', 'visualizer') }}">
+                                <img src="{{ asset('template/images/view-in-my-room.jpg') }}" style="width: 100%;" alt="">
+                            </a>
                             <h5><a target="_blank" href="{{ route('pages.all', 'visualizer') }}">View In My Room</a></h5>
                         </div>
                     </div>
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
-                            <img src="{{ asset('template/images/order-my-samples.jpg') }}" style="width: 100%;"
-                                alt="">
+                            <a href="{{ route('product.all') }}">
+                                <img src="{{ asset('template/images/order-my-samples.jpg') }}" style="width: 100%;" alt="">
+                            </a>
                             <h5><a href="{{ route('product.all') }}">Order My Samples</a></h5>
                         </div>
                     </div>
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
-                            <img src="{{ asset('template/images/stair-renewal.jpg') }}" style="width: 100%;"
-                                alt="">
-                            <h5>Stair Renewal</h5>
+                            <a href="{{ route('product.all') }}?category=stairs">
+                                <img src="{{ asset('template/images/stair-renewal.jpg') }}" style="width: 100%;" alt="">
+                            </a>
+                            <h5><a href="{{ route('product.all') }}?category=stairs">Stair Renewal</a></h5>
                         </div>
                     </div>
                 </div>

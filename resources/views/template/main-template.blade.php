@@ -124,7 +124,7 @@
                 <div class="about-footer"> <a href="{{ route('home') }}"><img class="margin-bottom-30"
                             src="{{ asset('template/images/logos/logo-light.png') }}" style="width: 180px;"
                             alt=""></a>
-                    <p><i class="icon-pointer"></i> 1800 N Powerline Rd #5,
+                    <p><i class="icon-pointer"></i> 1800 N Powerline Rd #5, <br>
                         Pompano Beach, FL 33069</p>
                     <p><i class="icon-call-end"></i> 954.586.4535</p>
                     <p><i class="icon-envelope"></i> info@permshield.com</p>
@@ -133,21 +133,22 @@
 
             <!-- HELPFUL LINKS -->
             <div class="col-md-3">
-                <h6>HELPFUL LINKS</h6>
+                <h6>VIEW RESOURCES</h6>
                 <ul class="link">
-                    <li><a href="{{ route('pages.all', 'register-your-purchase') }}"> Warranty Register</a></li>
+                    <li><a href="{{ route('pages.all', 'register-your-purchase') }}"> Warranty Registration</a></li>
                     <li><a href="{{ route('pages.all', 'where-to-buy') }}"> Where To Buy</a></li>
                     <li><a href="{{ route('pages.all', 'visualizer') }}"> Visualizer</a></li>
                     <li><a href="{{ route('pages.all', 'installation-maintenance') }}"> Installation & Maintenance</a>
                     </li>
                     <li><a href="{{ route('pages.all', 'flooring-faqs') }}"> Flooring FAQs</a></li>
+                    <li><a href="{{ route('pages.all', 'Technical-documents') }}"> Technical Documents</a></li>
                     <li><a href="{{ route('pages.all', 'digital-catalog') }}"> Digital Catalog </a></li>
                 </ul>
             </div>
 
             <!-- SHOP -->
             <div class="col-md-3">
-                <h6>SHOP</h6>
+                <h6>PRODUCTS</h6>
                 <ul class="link">
                     @foreach ($globalCategories as $category)
                         <li><a href="{{ route('product.all') }}?category={{ $category->category_slug }}">
@@ -156,7 +157,7 @@
                 </ul>
             </div>
 
-            <!-- MY ACCOUNT -->
+            {{-- <!-- MY ACCOUNT -->
             <div class="col-md-3">
                 <h6>MY ACCOUNT</h6>
                 <ul class="link">
@@ -165,7 +166,7 @@
                     <li><a href="{{ route('cart.index') }}"> My Cart</a></li>
                     <li><a href="{{ route('cart.index') }}"> Checkout</a></li>
                 </ul>
-            </div>
+            </div> --}}
 
             <!-- Rights -->
 
