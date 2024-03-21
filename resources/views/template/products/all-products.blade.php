@@ -23,15 +23,14 @@
                                     </a>
                                 </li>
                                 @if ($categories->childs)
-                                        @foreach ($categories->childs as $child)
-                                            <li style="margin-left: 15px">
-                                                <a
-                                                    href="{{ route('product.all') }}?category={{ $child->category_slug }}">
-                                                    {{ $child->category_title }}
-                                                </a>
-                                            </li>
-                                        @endforeach
-                                    @endif
+                                    @foreach ($categories->childs as $child)
+                                        <li style="margin-left: 15px">
+                                            <a href="{{ route('product.all') }}?category={{ $child->category_slug }}">
+                                                {{ $child->category_title }}
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                @endif
                             @endforeach
 
                         </ul>
@@ -104,7 +103,6 @@
             </div>
         </div>
     </section>
-
 @endsection
 
 @push('javascript')
@@ -115,24 +113,54 @@
         }
 
         function handleFilter(filter_name, value) {
-            console.log(filter_name, value)
-            // return
+            // Desmarca todos os checkbox com o mesmo nome
+            let options = document.querySelectorAll('input[name="' + filter_name + '"]')
+
+            for (let i in options) {
+                options[i].checked = 0
+            }
+
             let querystring = window.location.search
             let urlParams = new URLSearchParams(querystring)
 
             if (urlParams.has(filter_name)) {
-                urlParams.set(filter_name, value)
+
+                if (urlParams.get(filter_name) === value) {
+                    urlParams.delete(filter_name)
+                } else {
+                    urlParams.set(filter_name, value)
+                }
             } else {
                 urlParams.append(filter_name, value)
             }
 
+            for (let i in options) {
+                if (options[i] instanceof HTMLElement) {
+                    console.log(options[i])
+                    let attrValue = options[i].getAttribute('data-value')
+
+                    if (attrValue === value) {
+                        options[i].checked = 1
+                    }
+                }
+            }
 
             let newParameters = urlParams.toString()
 
-            window.location.href = "{{ Request::url() }}?"+newParameters
+            window.location.href = "{{ Request::url() }}?" + newParameters
 
-            return false
+            return true
         }
 
+        function isDOM(obj) {
+            var tag = obj.tagName;
+            try {
+                obj.tagName = ''; // Read-only for DOM, should throw exception
+                obj.tagName = tag; // Restore for normal objects
+                return false;
+            } catch (e) {
+                return true;
+            }
+        }
     </script>
 @endpush
