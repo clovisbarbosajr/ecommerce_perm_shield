@@ -111,12 +111,12 @@
                 <div class="col-md-3">
                     <h6>HELPFUL LINKS</h6>
                     <ul class="link">
-                        <li><a href="#."> Products</a></li>
-                        <li><a href="#."> Find a Store</a></li>
-                        <li><a href="#."> Features</a></li>
-                        <li><a href="#."> Privacy Policy</a></li>
-                        <li><a href="#."> Blog</a></li>
-                        <li><a href="#."> Press Kit </a></li>
+                        <li><a href="{{ route('pages.all', 'register-your-purchase') }}"> Warranty Register</a></li>
+                        <li><a href="{{ route('pages.all', 'where-to-buy') }}"> Where To Buy</a></li>
+                        <li><a href="{{ route('pages.all', 'visualizer') }}"> Visualizer</a></li>
+                        <li><a href="{{ route('pages.all', 'installation-maintenance') }}"> Installation & Maintenance</a></li>
+                        <li><a href="{{ route('pages.all', 'flooring-faqs') }}"> Flooring FAQs</a></li>
+                        <li><a href="{{ route('pages.all', 'digital-catalog') }}"> Digital Catalog </a></li>
                     </ul>
                 </div>
 
@@ -124,12 +124,9 @@
                 <div class="col-md-3">
                     <h6>SHOP</h6>
                     <ul class="link">
-                        <li><a href="#."> About Us</a></li>
-                        <li><a href="#."> Career</a></li>
-                        <li><a href="#."> Shipping Methods</a></li>
-                        <li><a href="#."> Contact</a></li>
-                        <li><a href="#."> Support</a></li>
-                        <li><a href="#."> Retailer</a></li>
+                        @foreach ($globalCategories as $category)
+                            <li><a href="{{ route('product.all') }}?category={{ $category->category_slug }}"> {{ $category->category_title }}</a></li>
+                        @endforeach
                     </ul>
                 </div>
 
@@ -137,11 +134,10 @@
                 <div class="col-md-3">
                     <h6>MY ACCOUNT</h6>
                     <ul class="link">
-                        <li><a href="#."> Login</a></li>
-                        <li><a href="#."> My Account</a></li>
-                        <li><a href="#."> My Cart</a></li>
-                        <li><a href="#."> Wishlist</a></li>
-                        <li><a href="#."> Checkout</a></li>
+                        <li><a href="{{ route('customer.login') }}"> Login</a></li>
+                        <li><a href="{{ route('customer.home') }}"> My Account</a></li>
+                        <li><a href="{{ route('cart.index') }}"> My Cart</a></li>
+                        <li><a href="{{ route('cart.index') }}"> Checkout</a></li>
                     </ul>
                 </div>
 
