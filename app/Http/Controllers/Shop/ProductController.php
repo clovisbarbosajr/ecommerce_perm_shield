@@ -4,14 +4,15 @@ namespace App\Http\Controllers\Shop;
 
 use Exception;
 use App\Models\Product;
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\ProductAttr;
-use App\Models\ProductAttrOption;
+use Illuminate\Http\Request;
 use App\Models\ProductVariation;
+use App\Models\ProductAttrOption;
+use App\Http\Controllers\Controller;
 use App\Models\ProductVariationOption;
 use Gloudemans\Shoppingcart\Facades\Cart;
+use Illuminate\Database\Eloquent\Builder;
 
 class ProductController extends Controller
 {
@@ -60,61 +61,38 @@ class ProductController extends Controller
 
         // unset($filters['category']);
 
-        $products = ($category != null && count($category->childs) > 0)? Product::whereIn('id_category', $catIds)->get():[];
-        $p = [];
-        $variations = [];
-        $variationsIds = [];
-        $options = [];
+        $builder = Product::query();
 
-        foreach ($products as $product) {
-            $p[] = $product;
+        if ($category != null && count($category->childs) > 0) {
+            $builder->whereIn('id_category', $catIds);
         }
 
-        $product = $p;
+        $this->addFilters($builder, $filters);
 
-        if (!empty($filters)) {
-
-            foreach ($filters as $filter => $value) {
-
-                $variat = ProductVariation::where('variation_title', $filter)->get();
-
-                foreach ($variat as $varia) {
-                    $variations[] = $varia->id;
-                }
-
-                $options[] = ProductVariationOption::whereIn('id_variation', $variations)->where('variation_option_title', $value)->get();
-            }
-
-            foreach ($options as $option) {
-
-                foreach ($option as $opt) {
-
-                    $variationsIds[] = $opt;
-
-                }
-            }
-
-            foreach ($variationsIds as $variationId) {
-
-                $products[] = $variationId->variation->product;
-            }
-
-
-            $products = (is_array($products)) ? $products : $products->toArray();
-        }
-
-        $p = [];
-
-        foreach ($products as $product) {
-            $p[] = Product::find($product['id']);
-        }
-
-        $products = $p;
 
         $data = [
-            'products' => (!empty($filters) || $category != null) ? $products : Product::all()
+            'products' => $builder->get()
         ];
 
         return view('template.products.all-products', $data);
+    }
+
+    private function addFilters(Builder $builder, ?array $filters)
+    {
+        if (empty($filters)) {
+            return;
+        }
+
+
+        foreach ($filters as $filter => $value) {
+
+            $builder->whereHas('variations', function ($query) use ($filter, $value){
+                $query->where('variation_title', $filter)
+                ->whereHas('options', function ($variationQuery) use ($value){
+                    $variationQuery->where('variation_option_title', $value);
+                });
+            });
+        }
+
     }
 }
