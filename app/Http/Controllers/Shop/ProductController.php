@@ -6,6 +6,7 @@ use Exception;
 use App\Models\Product;
 use App\Models\Category;
 use App\Models\ProductAttr;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\ProductVariation;
 use App\Models\ProductAttrOption;
@@ -47,28 +48,28 @@ class ProductController extends Controller
         $category = null;
         $catIds = [];
 
-        if (isset($filters['category'])) {
-            $category = Category::where('category_slug', $filters['category'])->first();
-
-            $catIds[] = $category->id;
-
-            if (count($category->childs) > 0) {
-                foreach ($category->childs as $childs) {
-                    $catIds[] = $childs->id;
-                }
-            }
-        }
-
-        // unset($filters['category']);
-
         $builder = Product::query();
 
-        if ($category != null && count($category->childs) > 0) {
-            $builder->whereIn('id_category', $catIds);
+        if (!empty($filters['category'])) {
+            $category = Category::with('childs')->where('category_slug', $filters['category'])->first();
+
+            $ids = $category->childs->map(function ($child) {
+                return $child->id;
+            });
+
+            $ids->add($category->id);
+
+            $builder->whereIn('id_category', $ids->toArray());
         }
+
+        unset($filters['category']);
 
         $this->addFilters($builder, $filters);
 
+        $sql = Str::replaceArray('?', $builder->getBindings(), $builder->toSql());
+// dd($sql);
+
+        // dd($builder->toSql());
 
         $data = [
             'products' => $builder->get()
@@ -83,16 +84,13 @@ class ProductController extends Controller
             return;
         }
 
-
         foreach ($filters as $filter => $value) {
-
-            $builder->whereHas('variations', function ($query) use ($filter, $value){
+            $builder->whereHas('variations', function ($query) use ($filter, $value) {
                 $query->where('variation_title', $filter)
-                ->whereHas('options', function ($variationQuery) use ($value){
-                    $variationQuery->where('variation_option_title', $value);
-                });
+                    ->whereHas('options', function ($variationQuery) use ($value) {
+                        $variationQuery->where('variation_option_title', $value);
+                    });
             });
         }
-
     }
 }
