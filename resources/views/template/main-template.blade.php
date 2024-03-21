@@ -44,20 +44,20 @@
                 font-size: 25px;
             }
 
-            .tp-caption{
-                font-size: 10px!important;
-                margin-left: 10px!important;
+            .tp-caption {
+                font-size: 10px !important;
+                margin-left: 10px !important;
             }
 
             .tp-caption .btn {
                 font-size: 40px;
                 padding: 40px;
-                margin-left: 10px!important;
+                margin-left: 10px !important;
             }
 
             /* Custom hero */
 
-            .custom-hero{
+            .custom-hero {
                 display: none;
             }
         }
@@ -91,68 +91,94 @@
 
         @yield('content')
 
-        <!--======= FOOTER =========-->
-        <footer>
+        <!-- News Letter -->
+        <section class="news-letter padding-top-150 padding-bottom-150">
             <div class="container">
-
-                <!-- ABOUT Location -->
-                <div class="col-md-3">
-                    <div class="about-footer"> <a href="{{ route('home') }}"><img class="margin-bottom-30"
-                                src="{{ asset('template/images/logos/logo-light.png') }}" style="width: 180px;"
-                                alt=""></a>
-                        <p><i class="icon-pointer"></i> 1800 N Powerline Rd #5,
-                            Pompano Beach, FL 33069</p>
-                        <p><i class="icon-call-end"></i> 954.586.4535</p>
-                        <p><i class="icon-envelope"></i> info@permshield.com</p>
-                    </div>
+                <div class="heading light-head text-center margin-bottom-30">
+                    <h4>Sing Up For Our NewsLetter</h4>
+                    <span style="color: #aaa;">Stay in the loop! Sign up for our newsletter now and never miss out on
+                        the latest updates, offers, and news. Join today! </span>
                 </div>
-
-                <!-- HELPFUL LINKS -->
-                <div class="col-md-3">
-                    <h6>HELPFUL LINKS</h6>
-                    <ul class="link">
-                        <li><a href="{{ route('pages.all', 'register-your-purchase') }}"> Warranty Register</a></li>
-                        <li><a href="{{ route('pages.all', 'where-to-buy') }}"> Where To Buy</a></li>
-                        <li><a href="{{ route('pages.all', 'visualizer') }}"> Visualizer</a></li>
-                        <li><a href="{{ route('pages.all', 'installation-maintenance') }}"> Installation & Maintenance</a></li>
-                        <li><a href="{{ route('pages.all', 'flooring-faqs') }}"> Flooring FAQs</a></li>
-                        <li><a href="{{ route('pages.all', 'digital-catalog') }}"> Digital Catalog </a></li>
-                    </ul>
-                </div>
-
-                <!-- SHOP -->
-                <div class="col-md-3">
-                    <h6>SHOP</h6>
-                    <ul class="link">
-                        @foreach ($globalCategories as $category)
-                            <li><a href="{{ route('product.all') }}?category={{ $category->category_slug }}"> {{ $category->category_title }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-
-                <!-- MY ACCOUNT -->
-                <div class="col-md-3">
-                    <h6>MY ACCOUNT</h6>
-                    <ul class="link">
-                        <li><a href="{{ route('customer.login') }}"> Login</a></li>
-                        <li><a href="{{ route('customer.home') }}"> My Account</a></li>
-                        <li><a href="{{ route('cart.index') }}"> My Cart</a></li>
-                        <li><a href="{{ route('cart.index') }}"> Checkout</a></li>
-                    </ul>
-                </div>
-
-                <!-- Rights -->
-
-                <div class="rights">
-                    <p>© {{ date('Y') }} Permshield All right reserved. </p>
-                    <p>Lovingly developed by <a style="color: #fff;" class="link" href="http://bckcode.com.br"
-                            target="_blank">BCKCode</a></p>
-                    <div class="scroll"> <a href="#wrap" class="go-up"><i class="lnr lnr-arrow-up"></i></a> </div>
+                <form>
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">SEND ME</button>
+                </form>
+            </div>
+            <div class="container padding-top-50">
+                <div style="display: flex; align-items:center;justify-content:center;">
+                    <img width="100px" src="{{ asset('template/images/newslatter/FloorScoreIcon.png') }}"
+                        alt="">
+                    <img width="100px" src="{{ asset('template/images/newslatter/GREENGUARD_Gold_cs5_Green.png') }}"
+                        alt="">
                 </div>
             </div>
-        </footer>
+        </section>
+    </div>
 
-        <!--======= RIGHTS =========-->
+    <!--======= FOOTER =========-->
+    <footer>
+        <div class="container">
+
+            <!-- ABOUT Location -->
+            <div class="col-md-3">
+                <div class="about-footer"> <a href="{{ route('home') }}"><img class="margin-bottom-30"
+                            src="{{ asset('template/images/logos/logo-light.png') }}" style="width: 180px;"
+                            alt=""></a>
+                    <p><i class="icon-pointer"></i> 1800 N Powerline Rd #5,
+                        Pompano Beach, FL 33069</p>
+                    <p><i class="icon-call-end"></i> 954.586.4535</p>
+                    <p><i class="icon-envelope"></i> info@permshield.com</p>
+                </div>
+            </div>
+
+            <!-- HELPFUL LINKS -->
+            <div class="col-md-3">
+                <h6>HELPFUL LINKS</h6>
+                <ul class="link">
+                    <li><a href="{{ route('pages.all', 'register-your-purchase') }}"> Warranty Register</a></li>
+                    <li><a href="{{ route('pages.all', 'where-to-buy') }}"> Where To Buy</a></li>
+                    <li><a href="{{ route('pages.all', 'visualizer') }}"> Visualizer</a></li>
+                    <li><a href="{{ route('pages.all', 'installation-maintenance') }}"> Installation & Maintenance</a>
+                    </li>
+                    <li><a href="{{ route('pages.all', 'flooring-faqs') }}"> Flooring FAQs</a></li>
+                    <li><a href="{{ route('pages.all', 'digital-catalog') }}"> Digital Catalog </a></li>
+                </ul>
+            </div>
+
+            <!-- SHOP -->
+            <div class="col-md-3">
+                <h6>SHOP</h6>
+                <ul class="link">
+                    @foreach ($globalCategories as $category)
+                        <li><a href="{{ route('product.all') }}?category={{ $category->category_slug }}">
+                                {{ $category->category_title }}</a></li>
+                    @endforeach
+                </ul>
+            </div>
+
+            <!-- MY ACCOUNT -->
+            <div class="col-md-3">
+                <h6>MY ACCOUNT</h6>
+                <ul class="link">
+                    <li><a href="{{ route('customer.login') }}"> Login</a></li>
+                    <li><a href="{{ route('customer.home') }}"> My Account</a></li>
+                    <li><a href="{{ route('cart.index') }}"> My Cart</a></li>
+                    <li><a href="{{ route('cart.index') }}"> Checkout</a></li>
+                </ul>
+            </div>
+
+            <!-- Rights -->
+
+            <div class="rights">
+                <p>© {{ date('Y') }} Permshield All right reserved. </p>
+                <p>Lovingly developed by <a style="color: #fff;" class="link" href="http://bckcode.com.br"
+                        target="_blank">BCKCode</a></p>
+                <div class="scroll"> <a href="#wrap" class="go-up"><i class="lnr lnr-arrow-up"></i></a> </div>
+            </div>
+        </div>
+    </footer>
+
+    <!--======= RIGHTS =========-->
 
     </div>
     <script>
@@ -172,7 +198,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"
         integrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    {{-- <script src="{{ asset('shop/js/lottie.js') }}"></script> --}}
+    <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
+    <div class="elfsight-app-08d7cebc-b5f9-47d8-be84-e72de24ac035" data-elfsight-app-lazy></div>
+
     @stack('javascript')
 </body>
 
