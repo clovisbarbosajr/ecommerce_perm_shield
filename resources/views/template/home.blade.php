@@ -21,7 +21,7 @@
                             data-easing="Power3.easeInOut" data-splitin="none" data-splitout="none" data-elementdelay="0.1"
                             data-endelementdelay="0.1" data-endspeed="300"
                             style="z-index: 7; font-size:18px; color:#fff; max-width: auto; max-height: auto; white-space: nowrap;">
-                            WATERPROOF. KID PROOF. PET PROOF. SCRATCHPROOF</div>
+                            WATERPROOF. KID PROOF. PET PROOF.</div>
 
                         <!-- LAYER NR. 2 -->
                         <!-- <div class="tp-caption sfl font-extra-bold tp-resizeme" data-x="left" data-hoffset="0"
@@ -62,7 +62,7 @@
                             style="z-index: 8;"><a href="{{ route('product.all') }}" class="btn"
                                 style="background-color: #1b1f49;">All Products</a> </div>
                     </li>
-                    
+
 
                     <!-- SLIDE  -->
                     <li data-transition="random" data-slotamount="7" data-masterspeed="300" data-saveperformance="off">
@@ -183,7 +183,7 @@
         </div>
 
         <!-- Popular Products -->
-        <section class="padding-top-150 padding-bottom-150">
+        <section class="padding-top-150 light-gray-bg padding-bottom-150">
             <div class="container">
 
                 <!-- Main Heading -->

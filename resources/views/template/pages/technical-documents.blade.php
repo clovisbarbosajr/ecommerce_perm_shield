@@ -82,6 +82,9 @@
                                     <a target="_blank" href="https://drive.google.com/file/d/1lcXpD2ivEyqeJrkUygjXnT08xdwZQD60/view?usp=sharing">XL Testing Results</a>
                                 </div>
                                 <div class="document-item">
+                                    <a target="_blank" href="https://drive.google.com/file/d/1dCkTVweaj_y0dvRTgT4eYWqlv54ybvvg/view?usp=drive_link">XL Testing Results</a>
+                                </div>
+                                <div class="document-item">
                                     <a target="_blank" href="{{ asset('resources/test-result-ixpe/Underlayment15mm-test.pdf') }}">1.5mm Underlayment Test Results</a>
                                 </div>
                                 <div class="document-item">
