@@ -99,9 +99,9 @@
                     <span style="color: #aaa;">Stay in the loop! Sign up for our newsletter now and never miss out on
                         the latest updates, offers, and news. Join today! </span>
                 </div>
-                <form>
-                    <input type="email" placeholder="Enter your email address" required>
-                    <button type="submit">SEND ME</button>
+                <form action="https://bckcode.us18.list-manage.com/subscribe/post?u=a9bded2d94678bc71b2d09567&amp;id=38ddd2e9d6&amp;f_id=009f20e1f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_self" novalidate="">
+                    <input type="email" name="EMAIL" placeholder="Enter your email address" required>
+                    <button name="subscribe" id="mc-embedded-subscribe" type="submit" value="Subscribe">SEND ME</button>
                 </form>
             </div>
             <div class="container padding-top-50">
