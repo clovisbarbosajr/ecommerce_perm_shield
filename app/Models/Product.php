@@ -110,7 +110,7 @@ class Product extends Model
         $variation = new Variation();
 
         $product = $this::find($id_product);
-        $product->images = $this->getProductImages($product->id);
+        // $product->images = $this->getProductImages($product->id);
 
         return $product;
     }

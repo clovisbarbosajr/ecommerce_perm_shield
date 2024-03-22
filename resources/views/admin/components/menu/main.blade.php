@@ -35,7 +35,7 @@
                     </a>
 
                 </div>
-                <div class="menu-item">
+                {{-- <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
                         <span class="menu-section text-muted text-uppercase fs-8 ls-1">Produtos</span>
                     </div>
@@ -78,7 +78,7 @@
                         </span>
                         <span class="menu-title">Listar Categorias</span>
                     </a>
-                </div>
+                </div> --}}
 
                 <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
