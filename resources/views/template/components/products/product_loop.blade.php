@@ -34,10 +34,8 @@
     </div>
     <!-- Item Name -->
     <div class="item-name"> <a title="{{ $product->product_title }}"
-            href="{{ route('product.single', $product->product_slug) }}">{{ mb_strimwidth($product->product_title, 0, 17) }}{{ Str::of($product->product_title)->length() > 17 ? '...' : '' }}
+            href="{{ route('home', $product->product_slug) }}">{{ mb_strimwidth($product->product_title, 0, 17) }}{{ Str::of($product->product_title)->length() > 17 ? '...' : '' }}
         </a>
         <p>{{ $product->category->category_title }}</p>
     </div>
-    <!-- Price -->
-    {{-- <span class="price"><small>$</small>299</span> --}}
 </div>
