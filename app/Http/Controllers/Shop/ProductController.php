@@ -67,7 +67,7 @@ class ProductController extends Controller
         $this->addFilters($builder, $filters);
 
         $sql = Str::replaceArray('?', $builder->getBindings(), $builder->toSql());
-// dd($sql);
+        // dd($sql);
 
         // dd($builder->toSql());
 
@@ -80,9 +80,20 @@ class ProductController extends Controller
 
     private function addFilters(Builder $builder, ?array $filters)
     {
+        $term = null;
+
         if (empty($filters)) {
             return;
         }
+
+        if (isset($filters['term'])) {
+            $term = $filters['term'];
+            unset($filters['term']);
+        }
+
+        $builder->when($term != null, function ($query) use ($term) {
+            $query->where('product_title', 'LIKE', '%'.$term.'%');
+        });
 
         foreach ($filters as $filter => $value) {
             $builder->whereHas('variations', function ($query) use ($filter, $value) {

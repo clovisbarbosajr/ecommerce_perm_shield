@@ -125,8 +125,8 @@
                                 <div class="search-overlay"></div>
                                 <div class="position-center-center">
                                     <div class="search">
-                                        <form>
-                                            <input type="search" placeholder="Search Shop">
+                                        <form method="GET" action="{{ route('product.all') }}">
+                                            <input name="term" type="search" placeholder="Search Shop">
                                             <button type="submit"><i class="icon-check"></i></button>
                                         </form>
                                     </div>
