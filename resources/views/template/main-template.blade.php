@@ -141,7 +141,7 @@
                     <li><a href="{{ route('pages.all', 'installation-maintenance') }}"> Installation & Maintenance</a>
                     </li>
                     <li><a href="{{ route('pages.all', 'flooring-faqs') }}"> Flooring FAQs</a></li>
-                    <li><a href="{{ route('pages.all', 'Technical-documents') }}"> Technical Documents</a></li>
+                    <li><a href="{{ route('pages.all', 'technical-documents') }}"> Technical Documents</a></li>
                     <li><a href="{{ route('pages.all', 'digital-catalog') }}"> Digital Catalog </a></li>
                 </ul>
             </div>

@@ -275,7 +275,7 @@
                         for everyone wherever they are installed.</span>
                 </div>
                 <div class="row" style="display: flex; align-items: center; justify-content: center;">
-                    <a href="{{ route('pages.all', 'Technical-documents') }}" class="btn"
+                    <a href="{{ route('pages.all', 'technical-documents') }}" class="btn"
                         style="background-color: rgb(27, 31, 73); transition: all 0.4s ease-in-out 0s; min-height: 0px; min-width: 0px; line-height: 46px; border-width: 0px; margin-top: -15px; padding: 5px 50px; letter-spacing: 1px; font-size: 18px;">
                         Technical Documents
                     </a>
