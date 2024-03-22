@@ -60,8 +60,9 @@
             .custom-hero {
                 display: none;
             }
-            #mp-tp-caption-main-text{
-                font-size: 1000px!important;
+
+            #mp-tp-caption-main-text {
+                font-size: 1000px !important;
             }
         }
     </style>
@@ -102,8 +103,12 @@
                     <span style="color: #aaa;">Stay in the loop! Sign up for our newsletter now and never miss out on
                         the latest updates, offers, and news. Join today! </span>
                 </div>
-                <form action="https://zapsupplies.us18.list-manage.com/subscribe/post?u=ee3eaa130e444e72248e448fe&amp;id=ab57a57ec4&amp;f_id=00c408e1f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_self" novalidate="">
-                    <input type="email" name="EMAIL" class="required email" id="mce-EMAIL" required="" value="">
+                <form
+                    action="https://zapsupplies.us18.list-manage.com/subscribe/post?u=ee3eaa130e444e72248e448fe&amp;id=ab57a57ec4&amp;f_id=00c408e1f0"
+                    method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate"
+                    target="_self" novalidate="">
+                    <input type="email" name="EMAIL" class="required email" id="mce-EMAIL" required=""
+                        value="" placeholder="Enter your email address">
                     <input type="hidden" name="tags" value="2274208,2274209,2274210">
                     <button name="subscribe" id="mc-embedded-subscribe" type="submit" value="Subscribe">SEND
                         ME</button>
@@ -118,12 +123,14 @@
 
             <!-- ABOUT Location -->
             <div class="col-md-3">
-                <div class="about-footer"> <a href="{{ route('home') }}"><img class="margin-bottom-30"
-                            src="{{ asset('template/images/logos/logo-light.png') }}" style="width: 180px;"
-                            alt=""></a>
+                <div class="about-footer">
+                    <a href="{{ route('home') }}">
+                        <img class="margin-bottom-30" src="{{ asset('template/images/logos/logo-light.png') }}"
+                            style="width: 180px;" alt="">
+                    </a>
                     <p><i class="icon-pointer"></i> 1800 N Powerline Rd #5, <br>
                         Pompano Beach, FL 33069</p>
-                    <p><i class="icon-call-end"></i> 954.586.4535</p>
+                    <p style="color: #999!important;"><i class="icon-call-end"></i> 954.586.4535</p>
                     <p><i class="icon-envelope"></i> info@permshield.com</p>
                 </div>
             </div>
@@ -159,18 +166,25 @@
                 <h6>Connect With Us</h6>
                 <ul class="link">
                     <li style="margin-top: 20px;">
-                        <a target="_blank" href="https://www.facebook.com/permshield"><i style="margin-right: 5px; margin-top: 5px;" class="fa-brands fa-square-facebook fa-3x"></i>Facebook</a>
+                        <a target="_blank" href="https://www.facebook.com/permshield"><i
+                                style="margin-right: 5px; margin-top: 5px;"
+                                class="fa-brands fa-square-facebook fa-3x"></i>Facebook</a>
                     </li>
                     <li style="margin-top: 20px;">
-                        <a target="_blank" href="https://www.instagram.com/permshield"><i style="margin-right: 5px; margin-top: 5px;" class="fa-brands fa-square-instagram fa-3x"></i> Instagram</a>
+                        <a target="_blank" href="https://www.instagram.com/permshield"><i
+                                style="margin-right: 5px; margin-top: 5px;"
+                                class="fa-brands fa-square-instagram fa-3x"></i> Instagram</a>
                     </li>
                     <li style="margin-top: 20px;">
-                        <a target="_blank" href="https://www.pinterest.com/permshield/"> <i style="margin-right: 5px; margin-top: 5px;" class="fa-brands fa-square-pinterest fa-3x"></i>Pinterest</a>
+                        <a target="_blank" href="https://www.pinterest.com/permshield/"> <i
+                                style="margin-right: 5px; margin-top: 5px;"
+                                class="fa-brands fa-square-pinterest fa-3x"></i>Pinterest</a>
                     </li>
                     <li>
                         <div class="padding-top-50">
                             <div style="">
-                                <img width="100px" src="{{ asset('template/images/newslatter/FloorScoreIcon.png') }}"
+                                <img width="100px"
+                                    src="{{ asset('template/images/newslatter/FloorScoreIcon.png') }}"
                                     alt="">
                                 <img width="100px"
                                     src="{{ asset('template/images/newslatter/GREENGUARD_Gold_cs5_Green.png') }}"
