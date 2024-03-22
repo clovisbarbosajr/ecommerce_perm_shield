@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Shop;
 
 use App\Models\Product;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -32,9 +33,18 @@ class HomeController extends Controller
             return $productController->allProducts($request);
         }
 
-        $product = new Product();
+        $builder = Product::query();
+
+        $category = Category::with('childs')->where('category_slug', 'luxury-pinyl-planks')->first();
+
+        $ids = $category->childs->map(function ($child) {
+            return $child->id;
+        });
+
+        $ids->add($category->id);
+
         $data = [
-            'products' => $product::inRandomOrder()->limit(10)->get()
+            'products' => $builder->get()
         ];
 
         return view('template.home', $data);
