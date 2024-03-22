@@ -25,36 +25,42 @@
 
                         <!-- LAYER NR. 2 -->
                         <!-- <div class="tp-caption sfl font-extra-bold tp-resizeme" data-x="left" data-hoffset="0"
-                                data-y="center" data-voffset="-120" data-speed="800" data-start="800"
-                                data-easing="Power3.easeInOut" data-splitin="none" data-splitout="none"
-                                data-elementdelay="0.07" data-endelementdelay="0.1" data-endspeed="300"
-                                style="z-index: 6; font-size:80px; color:#fff; text-transform:uppercase; white-space: nowrap;">
-                                <small class="font-regular"></small>
-                            </div> -->
+                                    data-y="center" data-voffset="-120" data-speed="800" data-start="800"
+                                    data-easing="Power3.easeInOut" data-splitin="none" data-splitout="none"
+                                    data-elementdelay="0.07" data-endelementdelay="0.1" data-endspeed="300"
+                                    style="z-index: 6; font-size:80px; color:#fff; text-transform:uppercase; white-space: nowrap;">
+                                    <small class="font-regular"></small>
+                                </div> -->
 
                         <!-- LAYER NR. 2 -->
                         <div class="tp-caption sfr font-extra-bold tp-resizeme" data-x="left" data-hoffset="0"
                             data-y="center" data-voffset="0" data-speed="800" data-start="800"
                             data-easing="Power3.easeInOut" data-splitin="chars" data-splitout="none"
                             data-elementdelay="0.07" data-endelementdelay="0.1" data-endspeed="300"
-                            style="z-index: 6; font-size:120px; color:#fff; text-transform:uppercase; white-space: nowrap;">
+                            style="z-index: 6; font-size:120px; color:#fff; text-transform:uppercase; white-space: nowrap;" id="mp-tp-caption-main-text">
                             Meet Permshield</div>
 
                         <!-- LAYER NR. 2 -->
                         <!-- <div class="tp-caption sfr font-extra-bold tp-resizeme" data-x="left" data-hoffset="0"
-                                data-y="center" data-voffset="110" data-speed="800" data-start="1300"
-                                data-easing="Power3.easeInOut" data-splitin="chars" data-splitout="none"
-                                data-elementdelay="0.07" data-endelementdelay="0.1" data-endspeed="300"
-                                style="z-index: 6; font-size:120px; color:#fff; text-transform:uppercase; white-space: nowrap;">
-                                Permshield </div> -->
+                                    data-y="center" data-voffset="110" data-speed="800" data-start="1300"
+                                    data-easing="Power3.easeInOut" data-splitin="chars" data-splitout="none"
+                                    data-elementdelay="0.07" data-endelementdelay="0.1" data-endspeed="300"
+                                    style="z-index: 6; font-size:120px; color:#fff; text-transform:uppercase; white-space: nowrap;">
+                                    Permshield </div> -->
 
                         <!-- LAYER NR. 4 -->
-                        <div class="tp-caption lfb tp-resizeme" data-x="left" data-hoffset="0" data-y="center"
+                        {{-- <div class="tp-caption lfb tp-resizeme" data-x="left" data-hoffset="0" data-y="center"
                             data-voffset="240" data-speed="800" data-start="2200" data-easing="Power3.easeInOut"
                             data-elementdelay="0.1" data-endelementdelay="0.1" data-endspeed="300" data-scrolloffset="0"
                             style="z-index: 8;"><a href="{{ route('product.all') }}" class="btn"
                                 style="background-color: #1b1f49;">All
-                                Products</a> </div>
+                                Products</a> </div> --}}
+
+                        <div class="tp-caption lfb tp-resizeme" data-x="left" data-hoffset="0" data-y="center"
+                            data-voffset="240" data-speed="800" data-start="2200" data-easing="Power3.easeInOut"
+                            data-elementdelay="0.1" data-endelementdelay="0.1" data-endspeed="300" data-scrolloffset="0"
+                            style="z-index: 8;"><a href="{{ route('pages.all', 'visualizer') }}" class="btn"
+                                style="background-color: #1b1f49;">All Products</a> </div>
                     </li>
 
                     <!-- SLIDE  -->
@@ -91,11 +97,11 @@
 
                         <!-- LAYER NR. 2 -->
                         <!-- <div class="tp-caption sfr font-extra-bold tp-resizeme" data-x="left" data-hoffset="0"
-                                data-y="center" data-voffset="110" data-speed="800" data-start="1300"
-                                data-easing="Power3.easeInOut" data-splitin="chars" data-splitout="none"
-                                data-elementdelay="0.07" data-endelementdelay="0.1" data-endspeed="300"
-                                style="z-index: 6; font-size:120px; color:#fff; text-transform:uppercase; white-space: nowrap;">
-                                cycle </div> -->
+                                    data-y="center" data-voffset="110" data-speed="800" data-start="1300"
+                                    data-easing="Power3.easeInOut" data-splitin="chars" data-splitout="none"
+                                    data-elementdelay="0.07" data-endelementdelay="0.1" data-endspeed="300"
+                                    style="z-index: 6; font-size:120px; color:#fff; text-transform:uppercase; white-space: nowrap;">
+                                    cycle </div> -->
 
                         <!-- LAYER NR. 4 -->
                         <div class="tp-caption lfb tp-resizeme" data-x="left" data-hoffset="0" data-y="center"
@@ -124,8 +130,8 @@
                 <div class="container">
                     <div class="col-sm-6 center-block">
                         <!-- <h4>New Arrival</h4>
-                      <p>Phasellus lacinia fermentutm bibendum. Interdum et malante ipuctus non. Nulla lacinia,
-                        eros vel fermentum consectetur, ris dolor in ex. </p> -->
+                          <p>Phasellus lacinia fermentutm bibendum. Interdum et malante ipuctus non. Nulla lacinia,
+                            eros vel fermentum consectetur, ris dolor in ex. </p> -->
                     </div>
                 </div>
             </div>
@@ -145,7 +151,8 @@
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <a href="{{ route('product.all') }}?category=lite-collection">
-                                <img src="{{ asset('template/images/collections/lite.jpg') }}" style="width: 100%;" alt="">
+                                <img src="{{ asset('template/images/collections/lite.jpg') }}" style="width: 100%;"
+                                    alt="">
                             </a>
                             <h5><a href="{{ route('product.all') }}?category=lite-collection">LITE COLLECTION</a></h5>
                         </div>
@@ -153,15 +160,18 @@
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <a href="{{ route('product.all') }}?category=one-plus-collection">
-                                <img src="{{ asset('template/images/collections/one-plus.jpg') }}" style="width: 100%;" alt="">
+                                <img src="{{ asset('template/images/collections/one-plus.jpg') }}" style="width: 100%;"
+                                    alt="">
                             </a>
-                            <h5><a href="{{ route('product.all') }}?category=one-plus-collection">ONE PLUS COLLECTION</a></h5>
+                            <h5><a href="{{ route('product.all') }}?category=one-plus-collection">ONE PLUS COLLECTION</a>
+                            </h5>
                         </div>
                     </div>
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <a href="{{ route('product.all') }}?category=xl-collection">
-                                <img src="{{ asset('template/images/collections/xl.jpg') }}" style="width: 100%;" alt="">
+                                <img src="{{ asset('template/images/collections/xl.jpg') }}" style="width: 100%;"
+                                    alt="">
                             </a>
                             <h5><a href="{{ route('product.all') }}?category=xl-collection">XL COLLECTION</a></h5>
                         </div>
@@ -202,7 +212,7 @@
 
                         </div>
                         <div class="item-name">
-                            <a href="{{ route('product.all') }}?color=Tan">Tan</a>
+                            <a href="{{ route('product.all') }}?color=BEIGE / TAN">Tan</a>
                         </div>
                     </div>
 
@@ -289,7 +299,8 @@
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <a target="_blank" href="{{ route('pages.all', 'visualizer') }}">
-                                <img src="{{ asset('template/images/view-in-my-room.jpg') }}" style="width: 100%;" alt="">
+                                <img src="{{ asset('template/images/view-in-my-room.jpg') }}" style="width: 100%;"
+                                    alt="">
                             </a>
                             <h5><a target="_blank" href="{{ route('pages.all', 'visualizer') }}">View In My Room</a></h5>
                         </div>
@@ -297,7 +308,8 @@
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <a href="{{ route('product.all') }}">
-                                <img src="{{ asset('template/images/order-my-samples.jpg') }}" style="width: 100%;" alt="">
+                                <img src="{{ asset('template/images/order-my-samples.jpg') }}" style="width: 100%;"
+                                    alt="">
                             </a>
                             <h5><a href="{{ route('product.all') }}">Order My Samples</a></h5>
                         </div>
@@ -305,7 +317,8 @@
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <a href="{{ route('product.all') }}?category=stairs">
-                                <img src="{{ asset('template/images/stair-renewal.jpg') }}" style="width: 100%;" alt="">
+                                <img src="{{ asset('template/images/stair-renewal.jpg') }}" style="width: 100%;"
+                                    alt="">
                             </a>
                             <h5><a href="{{ route('product.all') }}?category=stairs">Stair Renewal</a></h5>
                         </div>
@@ -327,11 +340,11 @@
 
                 <!-- Social Icons -->
                 <ul class="social_icons">
-                    <li><a target="_blank" href="https://www.facebook.com/permshield"><i
+                    <li><a target="_blank" href="https://www.facebook.com/permshield"><i style=""
                                 class="icon-social-facebook"></i></a></li>
-                    <li><a target="_blank" href="https://www.instagram.com/permshield"><i
+                    <li><a target="_blank" href="https://www.instagram.com/permshield"><i style=""
                                 class="fa-brands fa-instagram"></i></a></li>
-                    <li><a target="_blank" href="https://www.pinterest.com/permshield/"><i
+                    <li><a target="_blank" href="https://www.pinterest.com/permshield/"><i style=""
                                 class="fa-brands fa-pinterest-p"></i></a></li>
                 </ul>
             </div>

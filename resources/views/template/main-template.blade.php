@@ -60,6 +60,9 @@
             .custom-hero {
                 display: none;
             }
+            #mp-tp-caption-main-text{
+                font-size: 10px!important;
+            }
         }
     </style>
 
@@ -95,22 +98,16 @@
         <section class="news-letter padding-top-150 padding-bottom-150">
             <div class="container">
                 <div class="heading light-head text-center margin-bottom-30">
-                    <h4>Sing Up For Our NewsLetter</h4>
+                    <h4>SIGN Up For Our NewsLetter</h4>
                     <span style="color: #aaa;">Stay in the loop! Sign up for our newsletter now and never miss out on
                         the latest updates, offers, and news. Join today! </span>
                 </div>
-                <form action="https://bckcode.us18.list-manage.com/subscribe/post?u=a9bded2d94678bc71b2d09567&amp;id=38ddd2e9d6&amp;f_id=009f20e1f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_self" novalidate="">
-                    <input type="email" name="EMAIL" placeholder="Enter your email address" required>
-                    <button name="subscribe" id="mc-embedded-subscribe" type="submit" value="Subscribe">SEND ME</button>
+                <form action="https://zapsupplies.us18.list-manage.com/subscribe/post?u=ee3eaa130e444e72248e448fe&amp;id=ab57a57ec4&amp;f_id=00c408e1f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_self" novalidate="">
+                    <input type="email" name="EMAIL" class="required email" id="mce-EMAIL" required="" value="">
+                    <input type="hidden" name="tags" value="2274208,2274209,2274210">
+                    <button name="subscribe" id="mc-embedded-subscribe" type="submit" value="Subscribe">SEND
+                        ME</button>
                 </form>
-            </div>
-            <div class="container padding-top-50">
-                <div style="display: flex; align-items:center;justify-content:center;">
-                    <img width="100px" src="{{ asset('template/images/newslatter/FloorScoreIcon.png') }}"
-                        alt="">
-                    <img width="100px" src="{{ asset('template/images/newslatter/GREENGUARD_Gold_cs5_Green.png') }}"
-                        alt="">
-                </div>
             </div>
         </section>
     </div>
@@ -157,16 +154,32 @@
                 </ul>
             </div>
 
-            {{-- <!-- MY ACCOUNT -->
+            <!-- MY ACCOUNT -->
             <div class="col-md-3">
-                <h6>MY ACCOUNT</h6>
+                <h6>Connect With Us</h6>
                 <ul class="link">
-                    <li><a href="{{ route('customer.login') }}"> Login</a></li>
-                    <li><a href="{{ route('customer.home') }}"> My Account</a></li>
-                    <li><a href="{{ route('cart.index') }}"> My Cart</a></li>
-                    <li><a href="{{ route('cart.index') }}"> Checkout</a></li>
+                    <li style="margin-top: 20px;">
+                        <a target="_blank" href="https://www.facebook.com/permshield"><i style="margin-right: 5px; margin-top: 5px;" class="fa-brands fa-square-facebook fa-3x"></i>Facebook</a>
+                    </li>
+                    <li style="margin-top: 20px;">
+                        <a target="_blank" href="https://www.instagram.com/permshield"><i style="margin-right: 5px; margin-top: 5px;" class="fa-brands fa-square-instagram fa-3x"></i> Instagram</a>
+                    </li>
+                    <li style="margin-top: 20px;">
+                        <a target="_blank" href="https://www.pinterest.com/permshield/"> <i style="margin-right: 5px; margin-top: 5px;" class="fa-brands fa-square-pinterest fa-3x"></i>Pinterest</a>
+                    </li>
+                    <li>
+                        <div class="padding-top-50">
+                            <div style="">
+                                <img width="100px" src="{{ asset('template/images/newslatter/FloorScoreIcon.png') }}"
+                                    alt="">
+                                <img width="100px"
+                                    src="{{ asset('template/images/newslatter/GREENGUARD_Gold_cs5_Green.png') }}"
+                                    alt="">
+                            </div>
+                        </div>
+                    </li>
                 </ul>
-            </div> --}}
+            </div>
 
             <!-- Rights -->
 
