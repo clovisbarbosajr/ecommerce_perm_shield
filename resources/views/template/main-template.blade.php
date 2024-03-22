@@ -61,7 +61,7 @@
                 display: none;
             }
             #mp-tp-caption-main-text{
-                font-size: 10px!important;
+                font-size: 1000px!important;
             }
         }
     </style>

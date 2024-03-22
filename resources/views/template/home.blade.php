@@ -37,7 +37,7 @@
                             data-y="center" data-voffset="0" data-speed="800" data-start="800"
                             data-easing="Power3.easeInOut" data-splitin="chars" data-splitout="none"
                             data-elementdelay="0.07" data-endelementdelay="0.1" data-endspeed="300"
-                            style="z-index: 6; font-size:120px; color:#fff; text-transform:uppercase; white-space: nowrap;" id="mp-tp-caption-main-text">
+                            style="z-index: 6; font-size:110px; color:#fff; text-transform:uppercase;" id="mp-tp-caption-main-text">
                             Meet Permshield</div>
 
                         <!-- LAYER NR. 2 -->
@@ -59,7 +59,7 @@
                         <div class="tp-caption lfb tp-resizeme" data-x="left" data-hoffset="0" data-y="center"
                             data-voffset="240" data-speed="800" data-start="2200" data-easing="Power3.easeInOut"
                             data-elementdelay="0.1" data-endelementdelay="0.1" data-endspeed="300" data-scrolloffset="0"
-                            style="z-index: 8;"><a href="{{ route('pages.all', 'visualizer') }}" class="btn"
+                            style="z-index: 8;"><a href="{{ route('product.all') }}" class="btn"
                                 style="background-color: #1b1f49;">All Products</a> </div>
                     </li>
 
