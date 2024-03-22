@@ -13,7 +13,7 @@
                 <ul class="nav nav-custom nav-tabs nav-line-tabs nav-line-tabs-2x border-0 fs-4 fw-bold mb-lg-n2 me-auto">
                     <!--begin:::Tab item-->
                     <li class="nav-item">
-                        <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#kt_ecommerce_sales_order_summary">Detalhes do pedido</a>
+                        <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#kt_ecommerce_sales_order_summary">Sample details</a>
                     </li>
                     <!--end:::Tab item-->
                 </ul>
@@ -26,7 +26,7 @@
                     <!--begin::Card header-->
                     <div class="card-header">
                         <div class="card-title">
-                            <h2>Detalhes do pedido (#{{ $saleData->id }})</h2>
+                            <h2>Sample details (#{{ $saleData->id }})</h2>
                         </div>
                     </div>
                     <!--end::Card header-->
@@ -48,16 +48,15 @@
                                                     <path d="M19 0.400024H1C0.4 0.400024 0 0.800024 0 1.40002V4.40002C0 5.00002 0.4 5.40002 1 5.40002H19C19.6 5.40002 20 5.00002 20 4.40002V1.40002C20 0.800024 19.6 0.400024 19 0.400024Z" fill="currentColor" />
                                                 </svg>
                                             </span>
-                                            <!--end::Svg Icon-->Criado em:</div>
+                                            <!--end::Svg Icon-->Created At:</div>
                                         </td>
                                         <td class="fw-bolder text-end">{{ maskDate($saleData->created_at) }}</td>
                                     </tr>
                                     <!--end::Date-->
                                     <!--begin::Payment method-->
-                                    <tr>
+                                    {{-- <tr>
                                         <td class="text-muted">
                                             <div class="d-flex align-items-center">
-                                            <!--begin::Svg Icon | path: icons/duotune/finance/fin008.svg-->
                                             <span class="svg-icon svg-icon-2 me-2">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                                     <path opacity="0.3" d="M3.20001 5.91897L16.9 3.01895C17.4 2.91895 18 3.219 18.1 3.819L19.2 9.01895L3.20001 5.91897Z" fill="currentColor" />
@@ -65,27 +64,26 @@
                                                     <path d="M13 13.9189C13 12.2189 14.3 10.9189 16 10.9189H21V7.91895C21 6.81895 20.1 5.91895 19 5.91895H3C2.4 5.91895 2 6.31895 2 6.91895V20.9189C2 21.5189 2.4 21.9189 3 21.9189H19C20.1 21.9189 21 21.0189 21 19.9189V16.9189H16C14.3 16.9189 13 15.6189 13 13.9189Z" fill="currentColor" />
                                                 </svg>
                                             </span>
-                                            <!--end::Svg Icon-->Tipo de pagamento</div>
+                                            Tipo de pagamento</div>
                                         </td>
                                         <td class="fw-bolder text-end">Online
-                                        {{-- <img src="assets/media/svg/card-logos/visa.svg" class="w-50px ms-2" /></td> --}}
-                                    </tr>
+                                    </tr> --}}
                                     <!--end::Payment method-->
                                     <!--begin::Date-->
-                                    <tr>
+                                    {{-- <tr>
                                         <td class="text-muted">
                                             <div class="d-flex align-items-center">
-                                            <!--begin::Svg Icon | path: icons/duotune/ecommerce/ecm006.svg-->
+
                                             <span class="svg-icon svg-icon-2 me-2">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                                     <path d="M20 8H16C15.4 8 15 8.4 15 9V16H10V17C10 17.6 10.4 18 11 18H16C16 16.9 16.9 16 18 16C19.1 16 20 16.9 20 18H21C21.6 18 22 17.6 22 17V13L20 8Z" fill="currentColor" />
                                                     <path opacity="0.3" d="M20 18C20 19.1 19.1 20 18 20C16.9 20 16 19.1 16 18C16 16.9 16.9 16 18 16C19.1 16 20 16.9 20 18ZM15 4C15 3.4 14.6 3 14 3H3C2.4 3 2 3.4 2 4V13C2 13.6 2.4 14 3 14H15V4ZM6 16C4.9 16 4 16.9 4 18C4 19.1 4.9 20 6 20C7.1 20 8 19.1 8 18C8 16.9 7.1 16 6 16Z" fill="currentColor" />
                                                 </svg>
                                             </span>
-                                            <!--end::Svg Icon-->Tipo de envio</div>
+                                            Tipo de envio</div>
                                         </td>
                                         <td class="fw-bolder text-end">{{ $saleData->shipping_type }}</td>
-                                    </tr>
+                                    </tr> --}}
                                     <!--end::Date-->
                                 </tbody>
                                 <!--end::Table body-->
@@ -101,7 +99,7 @@
                     <!--begin::Card header-->
                     <div class="card-header">
                         <div class="card-title">
-                            <h2>Informações do Cliente</h2>
+                            <h2>Customer Details</h2>
                         </div>
                     </div>
                     <!--end::Card header-->
@@ -123,7 +121,7 @@
                                                     <path d="M12 22C14.6 22 17 21 18.7 19.4C17.9 16.9 15.2 15 12 15C8.8 15 6.09999 16.9 5.29999 19.4C6.99999 21 9.4 22 12 22Z" fill="currentColor" />
                                                 </svg>
                                             </span>
-                                            <!--end::Svg Icon-->Nome</div>
+                                            <!--end::Svg Icon-->Name</div>
                                         </td>
                                         <td class="fw-bolder text-end">
                                             <div class="d-flex align-items-center justify-content-end">
@@ -172,7 +170,7 @@
                                                     <path opacity="0.3" d="M19 4H5V20H19V4Z" fill="currentColor" />
                                                 </svg>
                                             </span>
-                                            <!--end::Svg Icon-->Telefone</div>
+                                            <!--end::Svg Icon-->Phone</div>
                                         </td>
                                         <td class="fw-bolder text-end">{{ $addressData->celphoneP }}</td>
                                     </tr>
@@ -187,7 +185,7 @@
                 </div>
                 <!--end::Customer details-->
                 <!--begin::Documents-->
-                <div class="card card-flush py-4 flex-row-fluid">
+                {{-- <div class="card card-flush py-4 flex-row-fluid">
                     <!--begin::Card header-->
                     <div class="card-header">
                         <div class="card-title">
@@ -276,7 +274,7 @@
                         </div>
                     </div>
                     <!--end::Card body-->
-                </div>
+                </div> --}}
                 <!--end::Documents-->
             </div>
             <!--end::Order summary-->
@@ -297,22 +295,22 @@
                                 <!--begin::Card header-->
                                 <div class="card-header">
                                     <div class="card-title">
-                                        <h2>Endereço de envio</h2>
+                                        <h2>Shipping address</h2>
                                     </div>
                                 </div>
                                 <!--end::Card header-->
                                 <!--begin::Card body-->
-                                <div class="card-body pt-0">Rua: <strong>{{ $addressData->street }}, {{ $addressData->number }}</strong>
-                                    <br />Bairro: <strong>{{ $addressData->neighbourhood }}</strong>,
-                                    <br />Cidade: <strong>{{ $addressData->city }}</strong>,
-                                    <br />Estado: <strong>{{ $addressData->state }}</strong>,
-                                    <br />CEP: <strong>{{ $addressData->zipcode }}</strong>
+                                <div class="card-body pt-0">Address Line 1: <strong>{{ $addressData->street }}, {{ $addressData->number }}</strong>
+                                    <br /><strong>{{ $addressData->neighbourhood }}</strong>,
+                                    <br /><strong>{{ $addressData->city }}</strong>,
+                                    <br /><strong>{{ $addressData->state }}</strong>,
+                                    <br /><strong>{{ $addressData->zipcode }}</strong>
                                 </div>
                                 <!--end::Card body-->
                             </div>
                             <!--end::Shipping address-->
                             <!--begin::Shipping address-->
-                            <div class="card card-flush py-4 flex-row-fluid overflow-hidden">
+                            {{-- <div class="card card-flush py-4 flex-row-fluid overflow-hidden">
                                 <!--begin::Background-->
                                 <div class="position-absolute top-0 end-0 opacity-10 pe-none text-end">
                                     <img src="assets/media/icons/duotune/ecommerce/ecm006.svg" class="w-175px" />
@@ -343,7 +341,7 @@
                                     </div>
                                 </div>
                                 <!--end::Card body-->
-                            </div>
+                            </div> --}}
                             <!--end::Shipping address-->
                         </div>
                         <!--begin::Product List-->
@@ -351,7 +349,7 @@
                             <!--begin::Card header-->
                             <div class="card-header">
                                 <div class="card-title">
-                                    <h2>Itens do pedido #{{ $saleData->id }}</h2>
+                                    <h2>Samples #{{ $saleData->id }}</h2>
                                 </div>
                             </div>
                             <!--end::Card header-->
@@ -363,10 +361,10 @@
                                         <!--begin::Table head-->
                                         <thead>
                                             <tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
-                                                <th class="min-w-175px">Produto</th>
+                                                <th class="min-w-175px">Product</th>
                                                 <th class="min-w-100px text-end">ID</th>
-                                                <th class="min-w-70px text-end">Quantidade</th>
-                                                <th class="min-w-100px text-end">Valor Unitário</th>
+                                                <th class="min-w-70px text-end">Quantity</th>
+                                                <th class="min-w-100px text-end">Value</th>
                                                 <th class="min-w-100px text-end">Total</th>
                                             </tr>
                                         </thead>
@@ -409,17 +407,17 @@
                                                     <td class="text-end">{{ $product->product_qt }}</td>
                                                     <!--end::Quantity-->
                                                     <!--begin::Price-->
-                                                    <td class="text-end">{{ formatMoney($product->product_value_unit, true) }}</td>
+                                                    <td class="text-end">{{ formatMoney(0, true) }}</td>
                                                     <!--end::Price-->
                                                     <!--begin::Total-->
-                                                    <td class="text-end">{{ formatMoney($product->product_value_subtotal, true) }}</td>
+                                                    <td class="text-end">{{ formatMoney(0, true) }}</td>
                                                     <!--end::Total-->
                                                 </tr>
                                             @endforeach
                                             <!--begin::Subtotal-->
                                             <tr>
                                                 <td colspan="4" class="text-end">Subtotal</td>
-                                                <td class="text-end">{{ formatMoney($saleData->value_purchase, true) }}</td>
+                                                <td class="text-end">{{ formatMoney(0, true) }}</td>
                                             </tr>
                                             <!--end::Subtotal-->
                                             <!--begin::Shipping-->

@@ -13,11 +13,11 @@
                 <!--begin::Table row-->
                 <tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
                     <th class="">ID</th>
-                    <th class="">Cliente</th>
+                    <th class="">Client</th>
                     {{-- <th class="">Valor Compra</th>
                     <th class="">Valor Frete</th>
                     <th class="">Status do pagamento</th> --}}
-                    <th class=" min-w-70px">Opções</th>
+                    <th class=" min-w-70px">Options</th>
                 </tr>
                 <!--end::Table row-->
             </thead>
@@ -50,7 +50,7 @@
                             @endswitch
                         </td> --}}
                         <td>
-                            <a href="{{ route('admin.sales.view', $sale->id) }}">Visualizar</a>
+                            <a href="{{ route('admin.sales.view', $sale->id) }}">View</a>
                         </td>
                     </tr>
                 @empty
