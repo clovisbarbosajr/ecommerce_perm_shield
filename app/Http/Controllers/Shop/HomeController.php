@@ -13,7 +13,7 @@ class HomeController extends Controller
     {
         $product = new Product();
         $data = [
-            'products' => $product->getProducts()
+            'products' => $product::inRandomOrder()->limit(10)->get()
         ];
 
         return view('template.home', $data);
