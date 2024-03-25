@@ -78,7 +78,7 @@
                                     <div class="media-body">
                                         <div class="position-center-center">
                                             <h5>{{ $item->productData->product_title }}</h5>
-                                            <p>Lorem ipsum dolor sit amet</p>
+                                            <p>{{ Str::words($item->productData->short_description, 10, '...') }}</p>
                                         </div>
                                     </div>
                                 </div>
