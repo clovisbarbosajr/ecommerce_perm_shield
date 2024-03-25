@@ -1,6 +1,6 @@
 const cart = {
     init: function () {
-        document.querySelector('#add_to_cart_button').addEventListener('click', this.addToCart)
+        // document.querySelector('#add_to_cart_button').addEventListener('click', this.addToCart)
         // document.querySelector('#btn-close-modal').addEventListener('click', this.closeModal)
     },
     addToCart: async function (id = null) {

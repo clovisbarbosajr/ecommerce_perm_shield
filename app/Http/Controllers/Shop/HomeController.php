@@ -31,6 +31,10 @@ class HomeController extends Controller
             $productController = new ProductController();
 
             return $productController->allProducts($request);
+        } else if ($request->product_slug === 'carrinho') {
+            $cartController = new CartController();
+
+            return $cartController->index($request);
         }
 
         $builder = Product::query();

@@ -28,6 +28,8 @@ class Product extends Model
         'weight'
     ];
 
+    protected $with = ['images'];
+
     public function newProduct($data)
     {
         return $this::create([
