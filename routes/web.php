@@ -125,6 +125,7 @@ Route::prefix('/produto/')->name('product.')->controller(ProductController::clas
 });
 Route::prefix('/carrinho/')->name('cart.')->controller(CartController::class)->group(function () {
     Route::get('/', 'index')->name('index');
+    Route::get('/remove/{row_id}', 'removeToCart')->name('remove');
 
     Route::post('/add', 'addToCart'); // Acess via ajax
     Route::post('/updateQuantity', 'updateQuantity');

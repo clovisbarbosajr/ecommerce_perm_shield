@@ -25,6 +25,11 @@ class CartM extends Model
         Cart::add(['id' => $id_product, 'name' => $product_name, 'qty' => $qt, 'price' => floatval($price), 'options' => $variations]);
     }
 
+    public static function removeToCart($rowId)
+    {
+        return Cart::remove($rowId);
+    }
+
     public function updateQUantity($rowId, $quantity)
     {
         return Cart::update($rowId, $quantity);

@@ -51,6 +51,13 @@ class CartController extends Controller
         $cart->addToCart($request->id_product, $request->product_name, $request->product_qty, $request->product_price, $variationsHandled);
     }
 
+    public function removeToCart(Request $request)
+    {
+        CartM::removeToCart($request->row_id);
+
+        return redirect()->back()->withSuccess("The sample has been successfully removed from your order!");
+    }
+
     public function updateQuantity(Request $request)
     {
         $request->validate([

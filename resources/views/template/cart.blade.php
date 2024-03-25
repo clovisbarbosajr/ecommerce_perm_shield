@@ -7,7 +7,8 @@
         <div class="position-center-center">
             <div class="container">
                 <h4>Order Samples</h4>
-                <p style="color: #fff;">If you're still not sure which Permshield floor is right for your space, order your samples now.</p>
+                <p style="color: #fff;">If you're still not sure which Permshield floor is right for your space, order
+                    your samples now.</p>
                 <ol class="breadcrumb">
                     <li><a href="{{ URL::to('/') }}">Home</a></li>
                     <li><a href="{{ route('product.all') }}">SHOP</a></li>
@@ -20,6 +21,10 @@
     <div class="content">
         <section class="padding-top-100 padding-bottom-50 pages-in chart-page">
             <div class="container">
+
+                @if (session()->has('success'))
+                    <div class="alert alert-success">{{ session()->get('success') }}</div>
+                @endif
 
                 <!-- Payments Steps -->
                 <div class="shopping-cart text-center">
@@ -51,7 +56,6 @@
                     </div>
 
                     @foreach (Cart::content() as $item)
-
                         <!-- Cart Details -->
                         <ul class="row cart-details">
                             <li class="col-sm-6">
@@ -60,9 +64,12 @@
                                     <div class="media-left media-middle">
                                         <a href="#." class="item-img">
                                             @if (count($item->productData->images) > 0)
-                                                <img class="media-object" src="{{asset('storage/'.$item->productData->images[0]->file)}}" alt="">
+                                                <img class="media-object"
+                                                    src="{{ asset('storage/' . $item->productData->images[0]->file) }}"
+                                                    alt="">
                                             @else
-                                            <img class="media-object" src="{{asset('template/images/sem-imagem.png')}}" alt="">
+                                                <img class="media-object"
+                                                    src="{{ asset('template/images/sem-imagem.png') }}" alt="">
                                             @endif
                                         </a>
                                     </div>
@@ -103,7 +110,8 @@
 
                             <!-- REMOVE -->
                             <li class="col-sm-1">
-                                <div class="position-center-center"> <a href="#."><i class="icon-close"></i></a> </div>
+                                <div class="position-center-center"> <a href="{{ route('cart.remove', $item->rowId) }}"><i
+                                            class="icon-close"></i></a> </div>
                             </li>
                         </ul>
                     @endforeach
