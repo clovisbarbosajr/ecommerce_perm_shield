@@ -17,6 +17,7 @@ use App\Http\Controllers\Shop\NotificationsController;
 use App\Http\Controllers\Shop\PaymentController;
 use App\Http\Controllers\Shop\ProductController;
 use App\Http\Controllers\Shop\ShippingController;
+use App\Http\Controllers\TestsController;
 use App\Services\ZipCodeBaseService;
 use Illuminate\Support\Facades\Route;
 
@@ -202,3 +203,5 @@ Route::prefix('/address/')->controller(HomeController::class)->group(function() 
 Route::fallback(function () {
     return view('shop.404');
 });
+
+Route::any('/email-test', [TestsController::class, 'emailTest']);

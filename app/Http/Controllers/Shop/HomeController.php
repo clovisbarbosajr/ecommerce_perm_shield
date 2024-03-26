@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\TestsController;
 use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
@@ -35,6 +36,10 @@ class HomeController extends Controller
             $cartController = new CartController();
 
             return $cartController->index($request);
+        } else if ($request->product_slug === 'email-test') {
+            $emailTest = new TestsController();
+
+            return $emailTest->emailTest();
         }
 
         $builder = Product::query();
