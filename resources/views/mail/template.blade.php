@@ -5,7 +5,7 @@
     <div style="margin-top: 20px; width: 600px; border-radius: 40px; background-color: #fff; ">
 
         <div style="border-radius: 40px 0px; background-color: #1b1f49; padding: 15px;">
-            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div style="text-align: center;">
                 <img width="150px" src="{{asset('template/images/logos/logo-light.png')}}" alt="">
             </div>
         </div>
