@@ -147,6 +147,7 @@
                     <li><a href="{{ route('pages.all', 'flooring-faqs') }}"> Flooring FAQs</a></li>
                     <li><a href="{{ route('pages.all', 'technical-documents') }}"> Technical Documents</a></li>
                     <li><a href="{{ route('pages.all', 'digital-catalog') }}"> Digital Catalog </a></li>
+                    <li><a href="{{ route('pages.all', 'type-form') }}"> Become a Dealer </a></li>
                 </ul>
             </div>
 
@@ -209,6 +210,7 @@
     <!--======= RIGHTS =========-->
 
     </div>
+
     <script>
         const cart_url = '{{ URL::to('/carrinho') }}'
         let base_site_storage = '{{ URL::to('/') }}/storage/'
