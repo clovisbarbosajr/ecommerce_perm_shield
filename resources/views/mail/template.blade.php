@@ -9,8 +9,7 @@
                 Thanks for shopping with us!
             </div>
             <div style="display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center;">
-                <strong>He had doubts?</strong>
-                <b>WhatsApp:</b> <a href="https://contate.me/dopaminefit" style="color:#fff;text-decoration:underline" target="_blank">(954)586.4535</a>
+                <img width="150px" src="{{asset('template/images/logos/logo-light.png')}}" alt="">
             </div>
         </div>
 
