@@ -130,7 +130,7 @@
                     </a>
                     <p><i class="icon-pointer"></i> 1800 N Powerline Rd #5, <br>
                         Pompano Beach, FL 33069</p>
-                    <p style="color: #999!important;"><i class="icon-call-end"></i> 954.586.4535</p>
+                    <p><i class="icon-call-end"></i> <a style="color: #999!important;" href="tel:+1 (954) 586-4535">+1 (954) 586-4535</a></p>
                     <p><i class="icon-envelope"></i> info@permshield.com</p>
                 </div>
             </div>
