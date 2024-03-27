@@ -37,6 +37,13 @@ const cart = {
             return false
         }
 
+        const response = await req.json()
+
+        console.log(response)
+            if (typeof response.error != undefined && response.error === true) {
+                toastr.warning(response.message)
+            }
+
         cart.mountCartSection()
 
         // let newSubtotal = await cart.getCartSubtotal()

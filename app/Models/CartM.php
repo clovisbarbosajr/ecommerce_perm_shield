@@ -58,6 +58,11 @@ class CartM extends Model
         return Cart::total(2, ',', '.');
     }
 
+    public function count()
+    {
+        return Cart::count();
+    }
+
     public function getCartDimentions(){
         $content = Cart::content();
         $product = new Product();

@@ -38,17 +38,32 @@ class CartController extends Controller
 
     public function addToCart(Request $request)
     {
+        try {
+            $request->validate([
+                'id_product' => ['required'],
+            ]);
 
-        $request->validate([
-            'id_product' => ['required'],
-        ]);
+            $cart = new CartM();
+            $variations = new Variation();
+            $variationsHandled = $variations->handleVariationsToCart($request->variations);
 
-        $cart = new CartM();
-        $variations = new Variation();
-        $variationsHandled = $variations->handleVariationsToCart($request->variations);
+            if ($cart->count() >= env('LIMIT_SAMPLES_TO_ORDER', 2)) {
+                throw new Exception('You can only add '.env('LIMIT_SAMPLES_TO_ORDER_TEXT', 'two').' samples to your request!');
+            }
 
+            $cartResponse = $cart->addToCart($request->id_product, $request->product_name, $request->product_qty, $request->product_price, $variationsHandled);
 
-        $cart->addToCart($request->id_product, $request->product_name, $request->product_qty, $request->product_price, $variationsHandled);
+            return response()->json([
+                'error' => false,
+                'data' => $cartResponse
+            ]);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'error' => true,
+                'message' => $e->getMessage()
+            ]);
+        }
     }
 
     public function removeToCart(Request $request)
@@ -70,7 +85,6 @@ class CartController extends Controller
         $response = $cart->updateQuantity($request->rowId, $request->quantity);
 
         return response()->json($response);
-
     }
 
     public function getInfo(Request $request)
@@ -117,7 +131,6 @@ class CartController extends Controller
             ];
 
             return view('template.finish-order', $data);
-
         } else {
             return redirect()->route('cart.confirm-shipping');
         }
@@ -172,7 +185,7 @@ class CartController extends Controller
             'password' => ['required']
         ]);
 
-        try{
+        try {
             $customer->register($request);
 
             $credentials = $request->validate([
@@ -189,7 +202,6 @@ class CartController extends Controller
             return back()->withErrors([
                 'email' => 'Incorrect email or password.',
             ]);
-
         } catch (Exception $e) {
             return redirect()->back()->withErrors($e->getMessage());
         }
@@ -223,11 +235,11 @@ class CartController extends Controller
     {
         $address = new Address();
 
-        try{
+        try {
             $addressData = $address->getAddressData($request->addressId);
 
             return response()->json($addressData);
-        } catch(Exception $e){
+        } catch (Exception $e) {
             return response()->json($e->getMessage());
         }
 
@@ -265,7 +277,7 @@ class CartController extends Controller
 
             // Enviar Email
             Mail::to($customerData->email)
-            ->send($newOrderMail);
+                ->send($newOrderMail);
 
             return response()->json($saleId);
         } catch (Exception $e) {
