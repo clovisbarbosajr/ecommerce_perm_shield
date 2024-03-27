@@ -28,14 +28,14 @@
                 <!--begin::Select2-->
                 <select class="form-select mb-2" data-control="select2" data-hide-search="true" data-placeholder="Select an option" id="kt_ecommerce_add_product_status_select">
                     <option></option>
-                    <option value="published" selected="selected">Publicado</option>
+                    <option value="published" selected="selected">Published</option>
                     {{-- <option value="draft">Draft</option>
                     <option value="scheduled">Scheduled</option>
                     <option value="inactive">Inactive</option> --}}
                 </select>
                 <!--end::Select2-->
                 <!--begin::Description-->
-                <div class="text-muted fs-7">Definir Status do produto.</div>
+                <div class="text-muted fs-7">Set Product Status.</div>
                 <!--end::Description-->
                 <!--begin::Datepicker-->
                 <div class="d-none mt-10">
@@ -53,7 +53,7 @@
             <div class="card-header">
                 <!--begin::Card title-->
                 <div class="card-title">
-                    <h2>Detalhes do Produto</h2>
+                    <h2>Product Details</h2>
                 </div>
                 <!--end::Card title-->
             </div>
@@ -62,7 +62,7 @@
             <div class="card-body pt-0">
                 <!--begin::Input group-->
                 <!--begin::Label-->
-                <label class="form-label">Categoria</label>
+                <label class="form-label">Category</label>
                 <!--end::Label-->
                 <!--begin::Select2-->
                 <select class="form-select mb-2" data-control="select2" data-placeholder="Selecione uma opção" name="id_category">
@@ -70,7 +70,7 @@
                         <option {{ ($productData->id_category == $category->id)?'selected':'' }} value="{{ $category->id }}">{{ $category->category_title }}</option>
                     @endforeach
                 </select>
-                <div class="text-muted fs-7 mb-7">Adicione uma categoria ao produto.</div>
+                <div class="text-muted fs-7 mb-7">Add a category to the product.</div>
             </div>
             <!--end::Card body-->
         </div>
@@ -83,13 +83,13 @@
         <ul class="nav nav-custom nav-tabs nav-line-tabs nav-line-tabs-2x border-0 fs-4 fw-bold mb-n2">
             <!--begin:::Tab item-->
             <li class="nav-item">
-                <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#kt_ecommerce_add_product_general">Geral</a>
+                <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#kt_ecommerce_add_product_general">General</a>
             </li>
             <!--end:::Tab item-->
             <!--begin:::Tab item-->
-            <li class="nav-item">
+            {{-- <li class="nav-item">
                 <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_add_product_advanced">Avançado</a>
-            </li>
+            </li> --}}
             <!--end:::Tab item-->
         </ul>
         <!--end:::Tabs-->
@@ -103,7 +103,7 @@
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
-                                <h2>Geral</h2>
+                                <h2>General</h2>
                             </div>
                         </div>
                         <!--end::Card header-->
@@ -112,7 +112,7 @@
                             <!--begin::Input group-->
                             <div class="mb-10 fv-row">
                                 <!--begin::Label-->
-                                <label class="required form-label">Nome do produto</label>
+                                <label class="required form-label">Product's name</label>
                                 <!--end::Label-->
                                 <!--begin::Input-->
                                 <input type="text" name="product_name" class="form-control mb-2" placeholder="Product name" value="{{ $productData->product_title }}" />
@@ -128,12 +128,10 @@
                                 <label class="form-label">Descrição</label>
                                 <!--end::Label-->
                                 <!--begin::Editor-->
-                                <textarea name="description" class="form-control" cols="30" rows="10">
-                                    {!! $productData->long_description !!}
-                                </textarea>
+                                <textarea name="description" class="form-control" cols="30" rows="10">{!! $productData->long_description !!}</textarea>
                                 <!--end::Editor-->
                                 <!--begin::Description-->
-                                <div class="text-muted fs-7">Defina uma descrição para o produto.</div>
+                                <div class="text-muted fs-7">Set a description for the product.</div>
                                 <!--end::Description-->
                             </div>
                             <!--end::Input group-->
@@ -146,7 +144,7 @@
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
-                                <h2>Imagens</h2>
+                                <h2>Images</h2>
                             </div>
                         </div>
                         <!--end::Card header-->
@@ -164,8 +162,8 @@
 
                                         <!--begin::Info-->
                                         <div class="ms-4">
-                                            <h3 class="fs-5 fw-bolder text-gray-900 mb-1">Solte os arquivos aqui ou clique para selecionar.</h3>
-                                            <span class="fs-7 fw-bold text-gray-400">Imagens dos produdos</span>
+                                            <h3 class="fs-5 fw-bolder text-gray-900 mb-1">Drop files here or click to select.</h3>
+                                            <span class="fs-7 fw-bold text-gray-400">Product images</span>
                                         </div>
                                         <!--end::Info-->
                                     </div>
@@ -179,12 +177,12 @@
                                             <!--begin::Preview existing avatar-->
                                             <div class="image-input-wrapper w-150px h-150px" style="background-image: url({{ Storage::url($image->file) }})"></div>
                                             <!--end::Preview existing avatar-->
-                                            <a href="{{ route('admin.products.delete.image', $image->id) }}">Apagar</a>
+                                            <a href="{{ route('admin.products.delete.image', $image->id) }}">Delete</a>
                                         </div>
                                     @endforeach
                                 </div>
                             <!--begin::Description-->
-                            <div class="text-muted fs-7">Imagens para a galeria do produto.</div>
+                            <div class="text-muted fs-7">Images for the product gallery.</div>
                             <!--end::Description-->
                         </div>
                         <!--end::Card header-->
@@ -195,7 +193,7 @@
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
-                                <h2>Preço</h2>
+                                <h2>Price</h2>
                             </div>
                         </div>
                         <!--end::Card header-->
@@ -204,13 +202,13 @@
                             <!--begin::Input group-->
                             <div class="mb-10 fv-row">
                                 <!--begin::Label-->
-                                <label class="required form-label">Preço do produto</label>
+                                <label class="required form-label">Price of the product</label>
                                 <!--end::Label-->
                                 <!--begin::Input-->
-                                <input type="text" name="price" class="form-control mb-2" placeholder="Preço do produto" value="{{ $productData->price }}" />
+                                <input type="text" name="price" class="form-control mb-2" placeholder="Price of the product" value="{{ $productData->price }}" />
                                 <!--end::Input-->
                                 <!--begin::Description-->
-                                <div class="text-muted fs-7">Valor que será exibido e cobrado na loja.</div>
+                                <div class="text-muted fs-7">Amount that will be displayed and charged in the store.</div>
                                 <!--end::Description-->
                             </div>
                             <!--end::Input group-->

@@ -35,9 +35,9 @@
                     </a>
 
                 </div>
-                {{-- <div class="menu-item">
+                <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
-                        <span class="menu-section text-muted text-uppercase fs-8 ls-1">Produtos</span>
+                        <span class="menu-section text-muted text-uppercase fs-8 ls-1">Products</span>
                     </div>
                 </div>
                 <div class="menu-item">
@@ -45,7 +45,7 @@
                         <span class="menu-icon">
                             <i class="bi bi-folder-plus fs-3"></i>
                         </span>
-                        <span class="menu-title">Adicionar Produto</span>
+                        <span class="menu-title">Add Product</span>
                     </a>
                 </div>
                 <div class="menu-item">
@@ -53,11 +53,11 @@
                         <span class="menu-icon">
                             <i class="bi bi-layers fs-3"></i>
                         </span>
-                        <span class="menu-title">Listar Produtos</span>
+                        <span class="menu-title">List Products</span>
                     </a>
                 </div>
 
-                <div class="menu-item">
+                {{-- <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
                         <span class="menu-section text-muted text-uppercase fs-8 ls-1">Categorias</span>
                     </div>

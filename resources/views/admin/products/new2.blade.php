@@ -30,14 +30,14 @@
                 <!--begin::Select2-->
                 <select class="form-select mb-2" data-control="select2" data-hide-search="true" data-placeholder="Select an option" id="kt_ecommerce_add_product_status_select">
                     <option></option>
-                    <option value="published" selected="selected">Publicado</option>
+                    <option value="published" selected="selected">Published</option>
                     {{-- <option value="draft">Draft</option>
                     <option value="scheduled">Scheduled</option>
                     <option value="inactive">Inactive</option> --}}
                 </select>
                 <!--end::Select2-->
                 <!--begin::Description-->
-                <div class="text-muted fs-7">Definir Status do produto.</div>
+                <div class="text-muted fs-7">Set Product Status.</div>
                 <!--end::Description-->
                 <!--begin::Datepicker-->
                 <div class="d-none mt-10">
@@ -55,7 +55,7 @@
             <div class="card-header">
                 <!--begin::Card title-->
                 <div class="card-title">
-                    <h2>Detalhes do Produto</h2>
+                    <h2>Product Details</h2>
                 </div>
                 <!--end::Card title-->
             </div>
@@ -64,7 +64,7 @@
             <div class="card-body pt-0">
                 <!--begin::Input group-->
                 <!--begin::Label-->
-                <label class="form-label">Categoria</label>
+                <label class="form-label">Category</label>
                 <!--end::Label-->
                 <!--begin::Select2-->
                 <select required name="category" class="form-select mb-2" data-control="select2" data-placeholder="Selecione uma opção" data-allow-clear="true" >
@@ -73,7 +73,7 @@
                         <option value="{{ $category->id }}">{{ $category->category_title }}</option>
                     @endforeach
                 </select>
-                <div class="text-muted fs-7 mb-7">Adicione uma categoria ao produto.</div>
+                <div class="text-muted fs-7 mb-7">Add a category to the product.</div>
             </div>
             <!--end::Card body-->
         </div>
@@ -86,7 +86,7 @@
         <ul class="nav nav-custom nav-tabs nav-line-tabs nav-line-tabs-2x border-0 fs-4 fw-bold mb-n2">
             <!--begin:::Tab item-->
             <li class="nav-item">
-                <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#kt_ecommerce_add_product_general">Geral</a>
+                <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#kt_ecommerce_add_product_general">General</a>
             </li>
             <!--end:::Tab item-->
         </ul>
@@ -101,7 +101,7 @@
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
-                                <h2>Geral</h2>
+                                <h2>General</h2>
                             </div>
                         </div>
                         <!--end::Card header-->
@@ -110,10 +110,10 @@
                             <!--begin::Input group-->
                             <div class="mb-10 fv-row">
                                 <!--begin::Label-->
-                                <label class="required form-label">Nome do produto</label>
+                                <label class="required form-label">Product's name</label>
                                 <!--end::Label-->
                                 <!--begin::Input-->
-                                <input required type="text" name="product_name" class="form-control mb-2" placeholder="Nome do produto" />
+                                <input required type="text" name="product_name" class="form-control mb-2" placeholder="Product's name" />
                                 <!--end::Input-->
                                 <!--begin::Description-->
                                 {{-- <div class="text-muted fs-7">è necessari.</div> --}}
@@ -123,14 +123,14 @@
                             <!--begin::Input group-->
                             <div>
                                 <!--begin::Label-->
-                                <label class="form-label">Descrição</label>
+                                <label class="form-label">Description</label>
                                 <!--end::Label-->
                                 <!--begin::Editor-->
                                 {{-- <div id="kt_ecommerce_add_product_description" name="description" class="min-h-200px mb-2"></div> --}}
                                 <textarea name="description" class="form-control" id="desc_editor" cols="30" rows="10"></textarea>
                                 <!--end::Editor-->
                                 <!--begin::Description-->
-                                <div class="text-muted fs-7">Defina uma descrição para o produto.</div>
+                                <div class="text-muted fs-7">Set a description for the product.</div>
                                 <!--end::Description-->
                             </div>
                             <!--end::Input group-->
@@ -143,7 +143,7 @@
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
-                                <h2>Preço</h2>
+                                <h2>Price</h2>
                             </div>
                         </div>
                         <!--end::Card header-->
@@ -155,10 +155,10 @@
                                 <label class="required form-label">Preço do produto</label>
                                 <!--end::Label-->
                                 <!--begin::Input-->
-                                <input type="text" name="price" class="form-control mb-2" placeholder="Preço do produto" value="" />
+                                <input type="text" name="price" class="form-control mb-2" placeholder="Preço do produto" value="0" />
                                 <!--end::Input-->
                                 <!--begin::Description-->
-                                <div class="text-muted fs-7">Valor que será exibido e cobrado na loja.</div>
+                                <div class="text-muted fs-7">Value will always be zero</div>
                                 <!--end::Description-->
                             </div>
                             <!--end::Input group-->
@@ -186,7 +186,7 @@
                                 <input type="text" readonly name="slug" class="form-control mb-2" placeholder="slug" value="" />
                                 <!--end::Input-->
                                 <!--begin::Description-->
-                                <div class="text-muted fs-7">Será utilizado na url amigavel para pesquisa do produto.</div>
+                                <div class="text-muted fs-7">It will be used in the friendly url to search for the product.</div>
                                 <!--end::Description-->
                             </div>
                             <!--end::Input group-->
@@ -199,7 +199,7 @@
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
-                                <h2>Envio</h2>
+                                <h2>Shipping</h2>
                             </div>
                         </div>
                         <!--end::Card header-->
@@ -210,30 +210,30 @@
                                 <!--begin::Input group-->
                                 <div class="mb-10 fv-row">
                                     <!--begin::Label-->
-                                    <label class="form-label">Peso</label>
+                                    <label class="form-label">Weight</label>
                                     <!--end::Label-->
                                     <!--begin::Editor-->
-                                    <input type="text" name="weight" class="form-control mb-2" placeholder="Peso do produto" value="" />
+                                    <input type="text" name="weight" class="form-control mb-2" placeholder="Peso do produto" value="12" />
                                     <!--end::Editor-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Informe o peso do produto em quilogramas (kg).</div>
+                                    <div class="text-muted fs-7">Enter the weight of the product in kilograms (kg).</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Input group-->
                                 <!--begin::Input group-->
                                 <div class="fv-row">
                                     <!--begin::Label-->
-                                    <label class="form-label">Dimensões</label>
+                                    <label class="form-label">Dimensions</label>
                                     <!--end::Label-->
                                     <!--begin::Input-->
                                     <div class="d-flex flex-wrap flex-sm-nowrap gap-3">
-                                        <input type="number" name="width" class="form-control mb-2" placeholder="Largura (L)" value="" />
-                                        <input type="number" name="height" class="form-control mb-2" placeholder="Altura (A)" value="" />
-                                        <input type="number" name="length" class="form-control mb-2" placeholder="Comprimento (C)" value="" />
+                                        <input type="number" name="width" class="form-control mb-2" placeholder="Width (W)" value="12" />
+                                        <input type="number" name="height" class="form-control mb-2" placeholder="Height (H)" value="12" />
+                                        <input type="number" name="length" class="form-control mb-2" placeholder="Length (L)" value="12" />
                                     </div>
                                     <!--end::Input-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Informe as dimensões do produto em centimetros (cm).</div>
+                                    <div class="text-muted fs-7">Enter the dimensions of the product in centimeters (cm).</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Input group-->
@@ -253,8 +253,8 @@
             <!--end::Button-->
             <!--begin::Button-->
             <button type="submit" id="kt_ecommerce_add_product_submit" class="btn btn-primary">
-                <span class="indicator-label">Salvar</span>
-                <span class="indicator-progress">Aguarde...
+                <span class="indicator-label">Save</span>
+                <span class="indicator-progress">Wait...
                 <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
             </button>
             <!--end::Button-->
