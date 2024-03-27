@@ -17,8 +17,8 @@ class DatabaseSeeder extends Seeder
     {
         // \App\Models\User::factory(10)->create();
         $this->call([
-            // AdminSeeder::class,
-            ResourceSeeder::class
+            AdminSeeder::class,
+            // ResourceSeeder::class
             // ProductsAttributes::class,
             // ProductsAttributesOptions::class,
             // CategoryToAttributeSeeder::class

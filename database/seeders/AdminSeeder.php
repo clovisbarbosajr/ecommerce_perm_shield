@@ -16,10 +16,20 @@ class AdminSeeder extends Seeder
      */
     public function run()
     {
+        // User::create([
+        //     'name' => "Alison Bucker",
+        //     'email' => 'alison@bckcode.com.br',
+        //     'password' => Hash::make('bckcode@#2021')
+        // ]);
         User::create([
-            'name' => "Alison Bucker",
-            'email' => 'alison@bckcode.com.br',
-            'password' => Hash::make('bckcode@#2021')
+            'name' => "Admin",
+            'email' => 'admin@permshield.com',
+            'password' => Hash::make('Blades4u!')
+        ]);
+        User::create([
+            'name' => "Aimee",
+            'email' => 'aimee@permshield.com',
+            'password' => Hash::make('Zapaimee2')
         ]);
     }
 }
