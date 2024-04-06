@@ -38,8 +38,8 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
             Route::get('/', 'index')->name('list');
             Route::get('/create', 'create')->name('create');
             Route::post('/create', 'createAction')->name('create.action');
-            // Route::get('/edit/{admin_id}', 'create')->name('create');
-            // Route::post('/edit/{admin_id}', 'create')->name('create');
+            Route::get('/edit/{admin_id}', 'edit')->name('edit');
+            Route::post('/edit/{admin_id}', 'editAction')->name('edit.action');
             Route::get('/delete/{admin_id}', 'delete')->name('delete');
         });
 
