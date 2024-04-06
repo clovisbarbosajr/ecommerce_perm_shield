@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ActionsController;
+use App\Http\Controllers\Admin\AdminsController;
 use App\Http\Controllers\Admin\CategoriesController as AdminCategoriesController;
 use App\Http\Controllers\Admin\CustomersController;
 use App\Http\Controllers\Admin\IndexController;
@@ -31,6 +32,15 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
     Route::middleware(['auth:admin'])->group(function () {
         Route::controller(IndexController::class)->group(function () {
             Route::get('/', 'index')->name('dashboard');
+        });
+
+        Route::prefix('admins/')->controller(AdminsController::class)->name('admins.')->group(function () {
+            Route::get('/', 'index')->name('list');
+            Route::get('/create', 'create')->name('create');
+            Route::post('/create', 'createAction')->name('create.action');
+            // Route::get('/edit/{admin_id}', 'create')->name('create');
+            // Route::post('/edit/{admin_id}', 'create')->name('create');
+            Route::get('/delete/{admin_id}', 'delete')->name('delete');
         });
 
         Route::prefix('warranty/')->controller(WarrantyController::class)->name('warranty.')->group(function () {

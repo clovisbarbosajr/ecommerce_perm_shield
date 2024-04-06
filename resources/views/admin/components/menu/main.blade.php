@@ -131,6 +131,30 @@
                     </div>
                 </div>
             </div>
+
+            <div class="menu-item">
+                <div class="menu-content pt-8 pb-2">
+                    <span class="menu-section text-muted text-uppercase fs-8 ls-1">Admins</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <a class="menu-link {{ (Route::is('admin.admins.list'))?'active':'' }}" href="{{ route('admin.admins.list') }}">
+                    <span class="menu-icon">
+                        <i class="bi bi-people fs-3"></i>
+                    </span>
+                    <span class="menu-title">List Admins</span>
+                </a>
+            </div>
+            <div class="menu-item">
+                <a class="menu-link {{ (Route::is('admin.admins.create'))?'active':'' }}" href="{{ route('admin.admins.create') }}">
+                    <span class="menu-icon">
+                        <i class="bi bi-people fs-3"></i>
+                    </span>
+                    <span class="menu-title">Create Admin</span>
+                </a>
+            </div>
+
             <!--end::Menu-->
         </div>
     </div>
