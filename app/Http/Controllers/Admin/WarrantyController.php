@@ -43,7 +43,7 @@ class WarrantyController extends Controller
     {
 
         $warranty = WarrantyCoverage::find($request->request_id);
-
+        
         if ($warranty && $warranty->certificate_file == null) {
             $hasPermission = PermissionService::checkHasPermission('warranty_issue_certificate');
 
@@ -83,7 +83,7 @@ class WarrantyController extends Controller
             $hasPermission = PermissionService::checkHasPermission('warranty_view_certificate');
 
             if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
-            
+
             return redirect(asset('storage/'.$warranty->certificate_file));
         }
     }
