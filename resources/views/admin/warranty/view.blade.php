@@ -136,18 +136,30 @@
                 <!--end::Body-->
                 <!-- begin::Footer-->
                 <div class="d-flex flex-stack flex-wrap mt-lg-20 pt-13">
-                    <!-- begin::Actions-->
-                    <div class="my-1 me-5">
-                        <a href="{{ route('admin.warranty.change-status', ['new_status' => 'in-proccess', 'request_id' => $warranty->id]) }}" type="button" class="btn btn-warning my-1 me-12">Mark to In Proccess</a>
-                        <a href="{{ route('admin.warranty.change-status', ['new_status' => 'finished', 'request_id' => $warranty->id]) }}" type="button" class="btn btn-success my-1 me-12">Mark to Finished</a>
-                        <a href="{{ route('admin.warranty.change-status', ['new_status' => 'rejected', 'request_id' => $warranty->id]) }}" type="button" class="btn btn-danger my-1 me-12">Mark to rejected</a>
-                    </div>
-                    <!-- end::Actions-->
-                    <!-- begin::Action-->
-                    <a target="_blank" href="{{ route('admin.warranty.issue-certificate', $warranty->id) }}" class="btn btn-primary my-1">
-                        {{ $warranty->status == 'finished' ? 'View': 'Issue' }} Certificate
-                    </a>
-                    <!-- end::Action-->
+                    @if (App\Services\PermissionService::checkHasPermission('warranty_change_status'))
+                        <!-- begin::Actions-->
+                        <div class="my-1 me-5">
+                            <a href="{{ route('admin.warranty.change-status', ['new_status' => 'in-proccess', 'request_id' => $warranty->id]) }}" type="button" class="btn btn-warning my-1 me-12">Mark to In Proccess</a>
+                            <a href="{{ route('admin.warranty.change-status', ['new_status' => 'finished', 'request_id' => $warranty->id]) }}" type="button" class="btn btn-success my-1 me-12">Mark to Finished</a>
+                            <a href="{{ route('admin.warranty.change-status', ['new_status' => 'rejected', 'request_id' => $warranty->id]) }}" type="button" class="btn btn-danger my-1 me-12">Mark to rejected</a>
+                        </div>
+                        <!-- end::Actions-->
+                    @endif
+                    @if ($warranty->status == 'finished' && App\Services\PermissionService::checkHasPermission('warranty_view_certificate'))
+                        <!-- begin::Action-->
+                        <a target="_blank" href="{{ route('admin.warranty.issue-certificate', $warranty->id) }}" class="btn btn-primary my-1">
+                            View Certificate
+                        </a>
+                        <!-- end::Action-->
+                    @endif
+
+                    @if ($warranty->status !== 'finished' && App\Services\PermissionService::checkHasPermission('warranty_issue_certificate'))
+                        <!-- begin::Action-->
+                        <a target="_blank" href="{{ route('admin.warranty.issue-certificate', $warranty->id) }}" class="btn btn-primary my-1">
+                            Issue Certificate
+                        </a>
+                        <!-- end::Action-->
+                    @endif
                 </div>
                 <!-- end::Footer-->
             </div>

@@ -50,18 +50,21 @@
                         <td class="text-center">{{ $warranty->first_name }}</td>
                         <td class="text-center">{{ $warranty->store_name }}</td>
                         <td class="text-center">
-                            @if ($warranty->certificate_file != null)
+                            @if ($warranty->certificate_file != null && App\Services\PermissionService::checkHasPermission('warranty_view_certificate'))
 
                                 <a href="{{ asset('storage/'.$warranty->certificate_file) }}" target="_blank">
                                     <i class="fa-solid fa-file-pdf"></i>
                                 </a>
+
                             @else
                                 <i class="fa-regular fa-file-pdf"></i>
                             @endif
                         </td>
                         <td class="text-center">{{ $warranty->created_at }}</td>
                         <td class="text-center">
-                            <a href="{{route('admin.warranty.view', [$warranty->id])  }}"><i class="fa-solid fa-eye"></i></a>
+                            @if (App\Services\PermissionService::checkHasPermission('warranty_view'))
+                                <a href="{{route('admin.warranty.view', [$warranty->id])  }}"><i class="fa-solid fa-eye"></i></a>
+                            @endif
                         </td>
                     </tr>
 
