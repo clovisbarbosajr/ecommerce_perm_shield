@@ -35,27 +35,39 @@
                     </a>
 
                 </div>
-                <div class="menu-item">
-                    <div class="menu-content pt-8 pb-2">
-                        <span class="menu-section text-muted text-uppercase fs-8 ls-1">Products</span>
+
+                @if (App\Services\PermissionService::checkHasPermission('samples_view') || App\Services\PermissionService::checkHasPermission('samples_create'))
+
+                    <div class="menu-item">
+                        <div class="menu-content pt-8 pb-2">
+                            <span class="menu-section text-muted text-uppercase fs-8 ls-1">Products</span>
+                        </div>
                     </div>
-                </div>
-                <div class="menu-item">
-                    <a class="menu-link {{ (Route::is('admin.products.edit') || Route::is('admin.products.new'))?'active':'' }}" href="{{ route('admin.products.new') }}">
-                        <span class="menu-icon">
-                            <i class="bi bi-folder-plus fs-3"></i>
-                        </span>
-                        <span class="menu-title">Add Product</span>
-                    </a>
-                </div>
-                <div class="menu-item">
-                    <a class="menu-link {{ (Route::is('admin.products.index'))?'active':'' }}" href="{{ route('admin.products.index') }}">
-                        <span class="menu-icon">
-                            <i class="bi bi-layers fs-3"></i>
-                        </span>
-                        <span class="menu-title">List Products</span>
-                    </a>
-                </div>
+                    @if (App\Services\PermissionService::checkHasPermission('samples_create'))
+                        <div class="menu-item">
+                            <a class="menu-link {{ (Route::is('admin.products.edit') || Route::is('admin.products.new'))?'active':'' }}" href="{{ route('admin.products.new') }}">
+                                <span class="menu-icon">
+                                    <i class="bi bi-folder-plus fs-3"></i>
+                                </span>
+                                <span class="menu-title">Add Product</span>
+                            </a>
+                        </div>
+                    @endif
+
+                    @if (App\Services\PermissionService::checkHasPermission('samples_view'))
+                        <div class="menu-item">
+                            <a class="menu-link {{ (Route::is('admin.products.index'))?'active':'' }}" href="{{ route('admin.products.index') }}">
+                                <span class="menu-icon">
+                                    <i class="bi bi-layers fs-3"></i>
+                                </span>
+                                <span class="menu-title">List Products</span>
+                            </a>
+                        </div>
+                    @endif
+
+                @endif
+
+
 
                 {{-- <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
@@ -80,20 +92,22 @@
                     </a>
                 </div> --}}
 
-                <div class="menu-item">
-                    <div class="menu-content pt-8 pb-2">
-                        <span class="menu-section text-muted text-uppercase fs-8 ls-1">Requests</span>
+                @if (App\Services\PermissionService::checkHasPermission('samples_requests_view') || App\Services\PermissionService::checkHasPermission('samples_requests_edit'))
+                    <div class="menu-item">
+                        <div class="menu-content pt-8 pb-2">
+                            <span class="menu-section text-muted text-uppercase fs-8 ls-1">Requests</span>
+                        </div>
                     </div>
-                </div>
 
-                <div class="menu-item">
-                    <a class="menu-link {{ (Route::is('admin.sales.*'))?'active':'' }}" href="{{ route('admin.sales.index') }}">
-                        <span class="menu-icon">
-                            <i class="bi bi-card-checklist fs-3"></i>
-                        </span>
-                        <span class="menu-title">Sample Requests</span>
-                    </a>
-                </div>
+                    <div class="menu-item">
+                        <a class="menu-link {{ (Route::is('admin.sales.*'))?'active':'' }}" href="{{ route('admin.sales.index') }}">
+                            <span class="menu-icon">
+                                <i class="bi bi-card-checklist fs-3"></i>
+                            </span>
+                            <span class="menu-title">Sample Requests</span>
+                        </a>
+                    </div>
+                @endif
 
                 {{-- <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
@@ -110,50 +124,61 @@
                     </a>
                 </div> --}}
 
+                @if (App\Services\PermissionService::checkHasPermission('warranty_view'))
+
+                    <div class="menu-item">
+                        <div class="menu-content pt-8 pb-2">
+                            <span class="menu-section text-muted text-uppercase fs-8 ls-1">Warranty</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link {{ (Route::is('admin.warranty.*'))?'active':'' }}" href="{{ route('admin.warranty.index') }}">
+                            <span class="menu-icon">
+                                <i class="bi bi-people fs-3"></i>
+                            </span>
+                            <span class="menu-title">Warranty Requests</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-content">
+                            <div class="separator mx-1 my-4"></div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            @if (App\Services\PermissionService::checkHasPermission('admin_view') || App\Services\PermissionService::checkHasPermission('admin_create') || App\Services\PermissionService::checkHasPermission('admin_edit') || App\Services\PermissionService::checkHasPermission('admin_delete'))
+
                 <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
-                        <span class="menu-section text-muted text-uppercase fs-8 ls-1">Warranty</span>
+                        <span class="menu-section text-muted text-uppercase fs-8 ls-1">Admins</span>
                     </div>
                 </div>
+                @if (App\Services\PermissionService::checkHasPermission('admin_view') || App\Services\PermissionService::checkHasPermission('admin_delete') || App\Services\PermissionService::checkHasPermission('admin_edit'))
 
-                <div class="menu-item">
-                    <a class="menu-link {{ (Route::is('admin.warranty.*'))?'active':'' }}" href="{{ route('admin.warranty.index') }}">
-                        <span class="menu-icon">
-                            <i class="bi bi-people fs-3"></i>
-                        </span>
-                        <span class="menu-title">Warranty Requests</span>
-                    </a>
-                </div>
-
-                <div class="menu-item">
-                    <div class="menu-content">
-                        <div class="separator mx-1 my-4"></div>
+                    <div class="menu-item">
+                        <a class="menu-link {{ (Route::is('admin.admins.list'))?'active':'' }}" href="{{ route('admin.admins.list') }}">
+                            <span class="menu-icon">
+                                <i class="bi bi-people fs-3"></i>
+                            </span>
+                            <span class="menu-title">List Admins</span>
+                        </a>
                     </div>
-                </div>
-            </div>
+                @endif
 
-            <div class="menu-item">
-                <div class="menu-content pt-8 pb-2">
-                    <span class="menu-section text-muted text-uppercase fs-8 ls-1">Admins</span>
-                </div>
-            </div>
-
-            <div class="menu-item">
-                <a class="menu-link {{ (Route::is('admin.admins.list'))?'active':'' }}" href="{{ route('admin.admins.list') }}">
-                    <span class="menu-icon">
-                        <i class="bi bi-people fs-3"></i>
-                    </span>
-                    <span class="menu-title">List Admins</span>
-                </a>
-            </div>
-            <div class="menu-item">
-                <a class="menu-link {{ (Route::is('admin.admins.create'))?'active':'' }}" href="{{ route('admin.admins.create') }}">
-                    <span class="menu-icon">
-                        <i class="bi bi-people fs-3"></i>
-                    </span>
-                    <span class="menu-title">Create Admin</span>
-                </a>
-            </div>
+                @if (App\Services\PermissionService::checkHasPermission('admin_create'))
+                    <div class="menu-item">
+                        <a class="menu-link {{ (Route::is('admin.admins.create'))?'active':'' }}" href="{{ route('admin.admins.create') }}">
+                            <span class="menu-icon">
+                                <i class="bi bi-people fs-3"></i>
+                            </span>
+                            <span class="menu-title">Create Admin</span>
+                        </a>
+                    </div>
+                @endif
+            @endif;
 
             <!--end::Menu-->
         </div>
