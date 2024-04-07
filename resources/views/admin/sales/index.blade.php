@@ -50,7 +50,9 @@
                             @endswitch
                         </td> --}}
                         <td>
-                            <a href="{{ route('admin.sales.view', $sale->id) }}">View</a>
+                            @if (App\Services\PermissionService::checkHasPermission('samples_requests_view') || App\Services\PermissionService::checkHasPermission('samples_requests_edit'))
+                                <a href="{{ route('admin.sales.view', $sale->id) }}">View</a>
+                            @endif
                         </td>
                     </tr>
                 @empty
