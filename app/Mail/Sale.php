@@ -41,7 +41,7 @@ class Sale extends Mailable
             $this->id,
             $this->customer
             ])
-            ->from('compras@dopaminefit.com.br', 'Permshield')
+            ->from('admin@permsield.com', 'Permshield')
             ->subject($this->subject)
             ->tag('Dopamine');
     }

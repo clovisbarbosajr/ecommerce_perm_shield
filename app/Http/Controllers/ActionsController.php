@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Upload;
 use App\Mail\ContactForm;
+use App\Mail\WarrantyMail;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\WarrantyCoverage;
@@ -63,6 +64,17 @@ class ActionsController extends Controller
         $data['invoice_file'] = $upload->handleUpload($request->file('invoice_field'), 'invoices', $folderName);
 
         $warranty = WarrantyCoverage::create($data);
+
+        // Enviar email pro admin
+
+        $warrantyMail = new WarrantyMail([
+            'warranty_request' => $warranty
+        ]);
+
+        // return $warrantyMail;
+
+        Mail::to(env('NOTIFICABLE_EMAIL'))
+            ->send($warrantyMail);
 
         if ($warranty) {
             return redirect()->back()->withSuccess('Success! Your data has been sent for analysis!');
