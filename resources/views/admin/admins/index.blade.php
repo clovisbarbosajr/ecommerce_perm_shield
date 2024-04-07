@@ -36,12 +36,18 @@
                     <tr>
 
                         <td class="">
-                            <a href="{{ route('admin.admins.edit', $admin->id) }}">{{ $admin->name }}</a>
+                            @if (App\Services\PermissionService::checkHasPermission('admin_edit'))
+                                <a href="{{ route('admin.admins.edit', $admin->id) }}">{{ $admin->name }}</a>
+                            @else
+                                {{ $admin->name }}
+                            @endif
                         </td>
                         <td class="text-center">{{ $admin->email }}</td>
                         <td class="text-center">Permissions</td>
                         <td class="text-center">
-                            <a onclick="return confirm('Are you sure you want to remove this administrator?')" href="{{ route('admin.admins.delete', $admin->id) }}" class="btn btn-danger">Remove</a>
+                            @if (App\Services\PermissionService::checkHasPermission('admin_delete'))
+                                <a onclick="return confirm('Are you sure you want to remove this administrator?')" href="{{ route('admin.admins.delete', $admin->id) }}" class="btn btn-danger">Remove</a>
+                            @endif
                         </td>
 
                     </tr>
