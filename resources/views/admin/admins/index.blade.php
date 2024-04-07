@@ -35,7 +35,9 @@
                 @forelse ($admins as $admin)
                     <tr>
 
-                        <td class="">{{ $admin->name }}</td>
+                        <td class="">
+                            <a href="{{ route('admin.admins.edit', $admin->id) }}">{{ $admin->name }}</a>
+                        </td>
                         <td class="text-center">{{ $admin->email }}</td>
                         <td class="text-center">Permissions</td>
                         <td class="text-center">

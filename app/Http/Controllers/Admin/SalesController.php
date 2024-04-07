@@ -4,17 +4,22 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\Sale;
 use App\Models\Address;
+use App\Models\Receipt;
 use App\Models\Customer;
 use Illuminate\Http\Request;
 use App\Mail\Sale as MailSale;
+use App\Services\PermissionService;
 use App\Http\Controllers\Controller;
-use App\Models\Receipt;
 use Illuminate\Support\Facades\Mail;
 
 class SalesController extends Controller
 {
     public function index(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('samples_requests_view');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $sale = new Sale();
 
         $data = [
@@ -25,6 +30,10 @@ class SalesController extends Controller
     }
     public function viewSale(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('samples_requests_view');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $address = new Address();
         $sale = new Sale();
         $customer = new Customer();
@@ -44,6 +53,10 @@ class SalesController extends Controller
 
     public function updatePaymentStatus (Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('samples_requests_edit');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $customer = new Customer();
         $sale = new Sale();
         $sale->updatePaymentStatus($request);
@@ -62,6 +75,10 @@ class SalesController extends Controller
     }
     public function updateShippingCode (Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('samples_requests_edit');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $customer = new Customer();
         $sale = new Sale();
         $sale->updateShippingCode($request);
@@ -80,6 +97,10 @@ class SalesController extends Controller
     }
     public function updateSaleStatus (Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('samples_requests_edit');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+        
         $customer = new Customer();
         $sale = new Sale();
         $sale->updateSaleStatus($request);

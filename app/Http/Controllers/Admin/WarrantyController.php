@@ -2,18 +2,23 @@
 
 namespace App\Http\Controllers\Admin;
 
-use Illuminate\Support\Facades\Mail;
 use App\Mail\MailWarranty;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\WarrantyCoverage;
+use App\Services\PermissionService;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 class WarrantyController extends Controller
 {
     public function index(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('warranty_view');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $data = [
             'warranties' => WarrantyCoverage::orderBy('id', 'desc')->get()
         ];
@@ -23,6 +28,9 @@ class WarrantyController extends Controller
 
     public function view(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('warranty_view');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
 
         $data = [
             'warranty' => WarrantyCoverage::find($request->warranty_id)
@@ -33,9 +41,14 @@ class WarrantyController extends Controller
 
     public function issueCertificate(Request $request)
     {
+
         $warranty = WarrantyCoverage::find($request->request_id);
 
         if ($warranty && $warranty->certificate_file == null) {
+            $hasPermission = PermissionService::checkHasPermission('warranty_issue_certificate');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
             $directory = Storage::makeDirectory('public/WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name), '775');
 
             $uuid = Str::uuid();
@@ -67,12 +80,19 @@ class WarrantyController extends Controller
 
             return redirect(asset('storage/'.$pathToSave));
         } else {
+            $hasPermission = PermissionService::checkHasPermission('warranty_view_certificate');
+
+            if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+            
             return redirect(asset('storage/'.$warranty->certificate_file));
         }
     }
 
     public function changeStatus(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('warranty_change_status');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
 
         $warranty = WarrantyCoverage::find($request->request_id);
 

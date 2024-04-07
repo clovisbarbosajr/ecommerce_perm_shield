@@ -12,6 +12,10 @@ class AdminsController extends Controller
 {
     public function index(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('admin_view');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $data = [
             'admins' => User::where('email', '!=','alison@bckcode.com.br')->get()
         ];
@@ -21,12 +25,23 @@ class AdminsController extends Controller
 
     public function create(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('admin_create');
 
-        return view('admin.admins.create');
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
+        $data = [
+            'permissions' => json_encode(PermissionService::getAvaliablePermissions())
+        ];
+
+        return view('admin.admins.create', $data);
     }
 
     public function createAction(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('admin_create');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $data = $request->only(['name', 'email']);
         $data['password'] = Hash::make($request->password);
         $data['permissions'] = PermissionService::decodePermissionsToSave($request->permissions);
@@ -40,12 +55,17 @@ class AdminsController extends Controller
 
     public function edit(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('admin_edit');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $admin = User::find($request->admin_id);
 
         if (!$admin) return redirect()->back()->withErrors('No admin found');
 
         $data = [
-            'admin' => $admin
+            'admin' => $admin,
+            'permissions' => PermissionService::getAvaliablePermissions()
         ];
 
         return view('admin.admins.edit', $data);
@@ -53,6 +73,10 @@ class AdminsController extends Controller
 
     public function editAction(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('admin_edit');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $data = $request->only(['name', 'email']);
 
         if ($request->password != null) {
@@ -72,6 +96,10 @@ class AdminsController extends Controller
 
     public function delete (Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('admin_delete');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         User::find($request->admin_id)->delete();
         return redirect()->back()->withErrors('The administrator has been successfully deleted!');
     }

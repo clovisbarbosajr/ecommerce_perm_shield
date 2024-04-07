@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Variation;
 use App\Models\ProductImage;
 use Illuminate\Http\Request;
+use App\Services\PermissionService;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Storage;
 
@@ -16,6 +17,10 @@ class ProductsController extends Controller
 {
     public function index(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('samples_view');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $product = new Product();
 
         $data = [
@@ -26,6 +31,9 @@ class ProductsController extends Controller
     }
     public function newProduct(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('samples_create');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
         $category = new Category();
 
         $data = [
@@ -36,6 +44,10 @@ class ProductsController extends Controller
     }
     public function newProductAction(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('samples_create');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $product = new Product();
 
         $productData = $product->newProduct($request);
@@ -49,6 +61,10 @@ class ProductsController extends Controller
     }
     public function editProduct(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('samples_edit');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $category = new Category();
         $product = new Product();
         $variation = new Variation();
@@ -63,6 +79,10 @@ class ProductsController extends Controller
     }
     public function editProductAction(Request $request, $id)
     {
+        $hasPermission = PermissionService::checkHasPermission('samples_edit');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $product = new Product();
         $product->updateProduct($request, $id);
 

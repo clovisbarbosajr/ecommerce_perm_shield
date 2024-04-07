@@ -62,11 +62,15 @@
 
         var input = document.querySelector('#permissions');
         var tagify = new Tagify(input, {
-            whitelist:[
-                'product_view', 'product_add', 'product_create', 'product_remove',
-                'sample_view', 'sample_edit',
-                'warranty_view', 'warranty_change_status', 'warranty_issue_certificate'
-            ],
+            whitelist:let permissions = [
+            'admin_view', 'admin_create', 'admin_edit', 'admin_delete',
+
+            'samples_view', 'samples_add', 'samples_create', 'samples_remove',
+
+            'samples_requests_view', 'samples_requests_edit',
+
+            'warranty_view', 'warranty_change_status', 'warranty_issue_certificate'
+        ],
             maxTags: 999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999,
             dropdown: {
                 maxItems: 999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999,
