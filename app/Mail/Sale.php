@@ -43,6 +43,6 @@ class Sale extends Mailable
             ])
             ->from('admin@permsield.com', 'Permshield')
             ->subject($this->subject)
-            ->tag('Dopamine');
+            ->tag('Permshield');
     }
 }

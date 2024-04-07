@@ -12,6 +12,7 @@ use App\Models\Customer;
 use App\Models\Variation;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Mail\NewOrderToAdminMail;
 use App\Services\ZipCodeBaseService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
@@ -266,6 +267,17 @@ class CartController extends Controller
             $customerData = $customer::find($saleData->customer_id);
 
             $cart->destroyCart();
+
+            // Enviar email pro admin ao fechar nova solicitação
+
+            $adminEmail = new NewOrderToAdminMail([
+                'addressData' => $address::find($saleData->customer_address_id),
+                'saleData' => $saleData,
+                'customerData' => $customerData
+            ]);
+
+            Mail::to(env('NOTIFICABLE_EMAIL'))
+                ->send($adminEmail);
 
             $newOrderMail = new NewOrder([
                 'addressData' => $address::find($saleData->customer_address_id),
