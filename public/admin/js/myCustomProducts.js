@@ -199,5 +199,95 @@ const customP = {
         }
 
         rowToDelete.remove()
+    },
+    updateSpec: async function (obj) {
+        let spec_type = obj.getAttribute('data-specField')
+
+        if (spec_type == 'value') {
+            customP.updateSpecValue(obj)
+        } else if (spec_type == 'key') {
+            customP.updateSpecKey(obj)
+        }
+    },
+    updateSpecValue: async function (obj) {
+        let id = obj.getAttribute('data-spec-id')
+        let value = obj.value
+        let id_product = document.querySelector('#id_product').value
+
+        let req = await fetch('/administrativo/produtos/specs/'+id+'/atualizar/value', {
+            method:"POST",
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value,
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+            },
+            body: JSON.stringify({
+                value, id_product
+            })
+        })
+
+        let response = await req.json()
+
+        if (id == 'null') {
+            obj.setAttribute('data-spec-id', response.id)
+            let otherInput = obj.parentNode.parentNode.querySelectorAll('.col-5')[0].querySelector('input')
+            let trashbutton = obj.parentNode.parentNode.querySelector('.col-2').querySelector('button')
+
+            otherInput.setAttribute('data-spec-id', response.id)
+            trashbutton.setAttribute('data-spec-id', response.id)
+        }
+
+        toastr.success('The specification has been updated successfully!')
+    },
+    updateSpecKey: async function (obj) {
+        let id = obj.getAttribute('data-spec-id')
+        let value = obj.value
+        let id_product = document.querySelector('#id_product').value
+
+        let req = await fetch('/administrativo/produtos/specs/'+id+'/atualizar/key', {
+            method:"POST",
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value,
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+            },
+            body: JSON.stringify({
+                value, id_product
+            })
+        })
+
+        let response = await req.json()
+
+        if (id == 'null') {
+            obj.setAttribute('data-spec-id', response.id)
+            let otherInput = obj.parentNode.parentNode.querySelectorAll('.col-5')[1].querySelector('input')
+            let trashbutton = obj.parentNode.parentNode.querySelector('.col-2').querySelector('button')
+            otherInput.setAttribute('data-spec-id', response.id)
+            trashbutton.setAttribute('data-spec-id', response.id)
+        }
+
+        toastr.success('The specification has been updated successfully!')
+    },
+    removeSpec: async function (obj) {
+        let rowMother = obj.parentNode.parentNode
+        let id = obj.getAttribute('data-spec-id')
+
+
+        await fetch('/administrativo/produtos/specs/'+id+'/delete', {
+            method:"GET",
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value,
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+            }
+        })
+
+        rowMother.remove()
+        toastr.success('The specification was successfully removed!')
+    },
+    handleNewSpec: function () {
+        let specsArea = document.querySelector('#specs-area')
+        let specsRow = document.querySelector('.models #spec-model-row').cloneNode(true)
+        specsArea.appendChild(specsRow)
     }
 }

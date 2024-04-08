@@ -9,4 +9,5 @@ class ProductSpec extends Model
 {
     use HasFactory;
     protected $table = 'products_specs';
+    protected $fillable = ['id_product', 'value', 'key'];
 }

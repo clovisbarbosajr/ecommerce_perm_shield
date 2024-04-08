@@ -62,6 +62,12 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
             Route::post('/upload-images/{product_slug}/{id_product}', 'uploadImages');
             Route::get('/delete-image/{id_image}', 'deleteImage')->name('delete.image');
 
+            Route::prefix('specs/')->group(function () {
+                Route::post('/{spec_id}/atualizar/value', 'updateValueSpec');
+                Route::post('/{spec_id}/atualizar/key', 'updateKeySpec');
+                Route::any('/{spec_id}/delete', 'deleteSpec');
+            });
+
             Route::prefix('variacao/')->group(function(){
                 Route::post('nova', 'newVariation');
                 Route::get('remover/{id_variation}', 'removeVariation');

@@ -11,6 +11,7 @@ use App\Models\ProductImage;
 use Illuminate\Http\Request;
 use App\Services\PermissionService;
 use App\Http\Controllers\Controller;
+use App\Models\ProductSpec;
 use Illuminate\Support\Facades\Storage;
 
 class ProductsController extends Controller
@@ -177,5 +178,58 @@ class ProductsController extends Controller
         $variation->removeOption($request->optionId);
 
         return true;
+    }
+
+    public function updateValueSpec (Request $request)
+    {
+        if ($request->spec_id == 'null') {
+            $spec = ProductSpec::create([
+                'id_product' => $request->id_product,
+                'value' => $request->value
+            ]);
+
+            return $spec;
+        }
+
+        $spec = ProductSpec::find($request->spec_id);
+
+        if (!$spec) return false;
+
+        $spec->value = $request->value;
+        $spec->save();
+
+        return $spec;
+    }
+
+    public function updateKeySpec(Request $request)
+    {
+
+        if ($request->spec_id == 'null') {
+            $spec = ProductSpec::create([
+                'id_product' => $request->id_product,
+                'key' => $request->value
+            ]);
+
+            return $spec;
+        }
+
+        $spec = ProductSpec::find($request->spec_id);
+
+        if (!$spec) return false;
+
+        $spec->key = $request->value;
+        $spec->save();
+
+        return $spec;
+    }
+
+    public function deleteSpec(Request $request)
+    {
+
+        $spec = ProductSpec::find($request->spec_id);
+
+        if (!$spec) return false;
+
+        return $spec->delete();
     }
 }

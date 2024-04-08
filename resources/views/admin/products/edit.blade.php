@@ -85,6 +85,9 @@
             <li class="nav-item">
                 <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#kt_ecommerce_add_product_general">General</a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#specs_edit_area">Specs</a>
+            </li>
             <!--end:::Tab item-->
             <!--begin:::Tab item-->
             {{-- <li class="nav-item">
@@ -219,6 +222,48 @@
                 </div>
             </div>
             <!--end::Tab pane-->
+
+            <!--begin::Tab pane-->
+            <div class="tab-pane fade show active" id="specs_edit_area" role="tab-panel">
+                <div class="d-flex flex-column gap-7 gap-lg-10">
+                    <!--begin::General options-->
+                    <div class="card card-flush py-4">
+                        <!--begin::Card header-->
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h2>Specs Editor</h2>
+                            </div>
+                        </div>
+                        <!--end::Card header-->
+                        <!--begin::Card body-->
+                        <div class="card-body pt-0" id="specs-area">
+                            <!--begin::Input group-->
+
+                            @foreach ($productData->specifications as $spec)
+                                <div class="row mb-5" style="display: flex; align-items: center; justify-content: center; line-height: auto;">
+                                    <div class="col-5">
+                                        <label>Key</label>
+                                        <input type="text" class="form-control" value="{{ $spec->key }}" data-specField="key" data-spec-id="{{$spec->id}}" onblur="customP.updateSpec(this)">
+                                    </div>
+                                    <div class="col-5">
+                                        <label for="">Value</label>
+                                        <input type="text" class="form-control" value="{{ $spec->value }}" data-specField="value" data-spec-id="{{$spec->id}}" onblur="customP.updateSpec(this)">
+                                    </div>
+                                    <div class="col-2">
+                                        <button class="btn btn-danger" data-spec-id="{{$spec->id}}" onclick="customP.removeSpec(this);return false">X</button>
+                                    </div>
+                                </div>
+                            @endforeach
+                            <!--end::Input group-->
+                        </div>
+                        <button class="btn btn-primary" onclick="customP.handleNewSpec();return false">Add New Spec</button>
+                        <!--end::Card header-->
+                    </div>
+                    <!--end::General options-->
+                </div>
+            </div>
+            <!--end::Tab pane-->
+
             <!--begin::Tab pane-->
             <div class="tab-pane fade" id="kt_ecommerce_add_product_advanced" role="tab-panel">
                 <div class="d-flex flex-column gap-7 gap-lg-10">
@@ -393,6 +438,24 @@
         </div>
     </div>
 
+    <div class="specs-model" id="spec-model-row">
+
+        <div class="row mb-5" style="display: flex; align-items: center; justify-content: center; line-height: auto;">
+            <div class="col-5">
+                <label>Key</label>
+                <input type="text" class="form-control" data-specField="key" data-spec-id="null" onblur="customP.updateSpec(this)">
+            </div>
+            <div class="col-5">
+                <label for="">Value</label>
+                <input type="text" class="form-control" data-specField="value" data-spec-id="null" onblur="customP.updateSpec(this)">
+            </div>
+            <div class="col-2">
+                <button class="btn btn-danger" data-spec-id="null" onclick="customP.removeSpec(this);return false">X</button>
+            </div>
+        </div>
+
+    </div>
+
     <div class="d-flex flex-column" id="option_row">
         <div class="col-md-5 mb-5">
             <input onblur="customP.handleNewOption(this)" class="form-control-lg form-control-solid" value="" data-variation-option-id="" />
@@ -401,6 +464,7 @@
     </div>
 </div>
 
+<input type="hidden" id="id_product" name="id_product" value="{{$productData->id}}">
 
 @endsection
 
