@@ -1,8 +1,8 @@
 const cSale = {
     init: function () {
-        document.querySelector('select[name="payment_status"]').addEventListener('change', this.handlePaymentStatus)
+        // document.querySelector('select[name="payment_status"]').addEventListener('change', this.handlePaymentStatus)
         document.querySelector('input[name="shipping_code"]').addEventListener('blur', this.handleShippingCode)
-        document.querySelector('select[name="sale_status"]').addEventListener('change', this.handleSaleStatus)
+        // document.querySelector('select[name="sale_status"]').addEventListener('change', this.handleSaleStatus)
     },
     handlePaymentStatus: function (e) {
         let data = {
