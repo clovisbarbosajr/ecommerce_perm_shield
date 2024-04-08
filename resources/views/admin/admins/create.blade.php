@@ -62,7 +62,7 @@
 
         var input = document.querySelector('#permissions');
         var tagify = new Tagify(input, {
-            whitelist:let permissions = [
+            whitelist: [
             'admin_view', 'admin_create', 'admin_edit', 'admin_delete',
 
             'samples_view', 'samples_add', 'samples_create', 'samples_remove',
