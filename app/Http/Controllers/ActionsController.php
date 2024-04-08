@@ -18,7 +18,7 @@ class ActionsController extends Controller
 
         $registerEmail = new ContactForm($data);
 
-        Mail::to(env('CONTACT_FORM_EMAIL', 'originalalison@gmail.com'))
+        Mail::to(env('CONTACT_FORM_EMAIL', 'sales@permshield.com'))
             ->send($registerEmail);
 
         return back()->with('success', 'Thank You. Your Message has been Submitted!');
@@ -73,7 +73,7 @@ class ActionsController extends Controller
 
         // return $warrantyMail;
 
-        Mail::to(env('NOTIFICABLE_EMAIL'))
+        Mail::to(env('WARRANTY_EMAIL', 'warranty@permshield.com'))
             ->send($warrantyMail);
 
         if ($warranty) {

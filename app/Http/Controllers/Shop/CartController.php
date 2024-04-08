@@ -276,7 +276,7 @@ class CartController extends Controller
                 'customerData' => $customerData
             ]);
 
-            Mail::to(env('NOTIFICABLE_EMAIL'))
+            Mail::to(env('SAMPLES_EMAIL', 'samples@permshield.com'))
                 ->send($adminEmail);
 
             $newOrderMail = new NewOrder([
