@@ -65,7 +65,7 @@
             whitelist: [
             'admin_view', 'admin_create', 'admin_edit', 'admin_delete',
 
-            'samples_view', 'samples_add', 'samples_create', 'samples_remove',
+            'samples_view', 'samples_add', 'samples_create', 'samples_remove', 'samples_edit',
 
             'samples_requests_view', 'samples_requests_edit',
 

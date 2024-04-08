@@ -64,13 +64,13 @@
         let permissions = [
             'admin_view', 'admin_create', 'admin_edit', 'admin_delete',
 
-            'samples_view', 'samples_add', 'samples_create', 'samples_remove',
+            'samples_view', 'samples_add', 'samples_create', 'samples_remove', 'samples_edit',
 
             'samples_requests_view', 'samples_requests_edit',
 
             'warranty_view', 'warranty_change_status', 'warranty_issue_certificate'
         ]
-        
+
         var tagify = new Tagify(input, {
             whitelist:permissions,
             maxTags: 999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999,
