@@ -33,6 +33,6 @@ class ContactForm extends Mailable
     {
         return $this->view('mail.contact-form', $this->data)
             ->from('alison@bckcode.com.br')
-            ->subject('New Submission From Contact Form Whebsite PermShield');
+            ->subject('New Submission From Contact Form Website PermShield');
     }
 }
