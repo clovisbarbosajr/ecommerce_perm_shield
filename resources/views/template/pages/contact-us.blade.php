@@ -54,6 +54,10 @@
                                         </label>
                                     </li>
                                     <li class="col-sm-12">
+                                        <div id="recaptchaContainer"></div>
+                                        <div class="g-recaptcha" data-sitekey="{{ env('WEBSITE_KEY', null) }}"></div>
+                                    </li>
+                                    <li class="col-sm-12">
                                         <button type="submit" value="submit" class="btn" id="btn_submit"
                                             onClick="proceed();">SEND</button>
                                     </li>
@@ -79,3 +83,11 @@
         </section>
     </div>
 @endsection
+
+@push('javascript')
+    <script async src="https://www.google.com/recaptcha/api.js"></script>
+@endpush
+@push('css')
+    <link rel="preconnect" href="https://www.google.com">
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+@endpush
