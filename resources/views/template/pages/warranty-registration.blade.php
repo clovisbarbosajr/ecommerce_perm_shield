@@ -140,7 +140,7 @@
                                     </li>
                                     <li class="col-sm-7">
                                         <div id="recaptchaContainer"></div>
-                                        <div class="g-recaptcha" data-sitekey="{{ env('WEBSITE_KEY', null) }}"></div>
+                                        <div class="g-recaptcha" data-sitekey="{{ env('WEBSITE_KEY', '6Lcdg48pAAAAAK62-CZrda41ZB5hFVek1Smc7KxU') }}"></div>
                                     </li>
 
 
