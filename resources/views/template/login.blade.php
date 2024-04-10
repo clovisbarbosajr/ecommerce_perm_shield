@@ -71,7 +71,7 @@
                         <!-- SUB TOTAL -->
                         <div class="col-sm-5">
 
-                            <h6>LOGIN YOUR ACCOUNT</h6>
+                            <h6>CREATE AN ACCOUNT</h6>
                             <form method="POST" action={{ route('customer.register') }}>
                                 @csrf
                                 <ul class="row">
