@@ -16,19 +16,7 @@ class HomeController extends Controller
 
         if ($request->product_slug && !in_array($request->product_slug, ['produto', 'pages'])) {
 
-            $category = Category::with('childs')->where('slug', 'luxury-pinyl-planks')->first();
-
-            if ($category) {
-                $ids = $category->childs->map(function ($child) {
-                    return $child->id;
-                });
-
-                $ids->add($category->id);
-            }
-
-            $product = Product::where('product_slug', $request->product_slug)
-            ->whereIn('id_category', $ids->toArray())
-            ->first();
+            $product = Product::where('product_slug', $request->product_slug)->first();
 
             if ($product) {
                 $data = [
@@ -67,6 +55,8 @@ class HomeController extends Controller
         });
 
         $ids->add($category->id);
+
+        $builder->whereIn('id_category', $ids->toArray());
 
         $data = [
             'products' => $builder->get()
