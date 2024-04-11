@@ -54,8 +54,8 @@
                                         </label>
                                     </li>
                                     <li class="col-sm-12">
-                                        <div id="recaptchaContainer"></div>
-                                        <div class="g-recaptcha" data-sitekey="{{ env('WEBSITE_KEY', '6LfrNbYpAAAAAPSEpbplq2RIwZUmIMmRmtX0ndJ8') }}"></div>
+                                        {{-- <div id="recaptchaContainer"></div> --}}
+                                        <div class="g-recaptcha" data-sitekey="{{ env('WEBSITE_KEY', '6LcRWLgpAAAAAASQv_KLrARI1KKZIR-fvdSYVP8B') }}"></div>
                                     </li>
                                     <li class="col-sm-12">
                                         <button type="submit" value="submit" class="btn" id="btn_submit"
@@ -85,9 +85,12 @@
 @endsection
 
 @push('javascript')
-    <script async src="https://www.google.com/recaptcha/api.js"></script>
+<script defer src="https://code.getmdl.io/1.3.0/material.min.js"></script>
+<script defer src="https://www.google.com/recaptcha/api.js" async defer></script>
 @endpush
+
 @push('css')
-    <link rel="preconnect" href="https://www.google.com">
-    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://code.getmdl.io/1.3.0/material.indigo-pink.min.css">
 @endpush
+
