@@ -40,6 +40,10 @@ class HomeController extends Controller
             $emailTest = new TestsController();
 
             return $emailTest->emailTest();
+        } else if ($request->product_slug === 'area-cliente') {
+            $areaCliente = new CustomerController();
+
+            return $areaCliente->index();
         }
 
         $builder = Product::query();
