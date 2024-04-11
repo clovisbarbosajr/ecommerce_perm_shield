@@ -51,15 +51,19 @@ class ProductController extends Controller
         $builder = Product::query();
 
         if (!empty($filters['category'])) {
-            $category = Category::with('childs')->where('category_slug', $filters['category'])->first();
+            $slug = Str::slug($filters['category']);
+            
+            $category = Category::with('childs')->where('category_slug', $slug)->first();
 
-            $ids = $category->childs->map(function ($child) {
-                return $child->id;
-            });
+            if ($category) {
+                $ids = $category->childs->map(function ($child) {
+                    return $child->id;
+                });
 
-            $ids->add($category->id);
+                $ids->add($category->id);
 
-            $builder->whereIn('id_category', $ids->toArray());
+                $builder->whereIn('id_category', $ids->toArray());
+            }
         }
 
         unset($filters['category']);
