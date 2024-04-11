@@ -55,7 +55,7 @@
                                     </li>
                                     <li class="col-sm-12">
                                         <div id="recaptchaContainer"></div>
-                                        <div class="g-recaptcha" data-sitekey="{{ env('WEBSITE_KEY', '6Lcdg48pAAAAAK62-CZrda41ZB5hFVek1Smc7KxU') }}"></div>
+                                        <div class="g-recaptcha" data-sitekey="{{ env('WEBSITE_KEY', '6LfrNbYpAAAAAPSEpbplq2RIwZUmIMmRmtX0ndJ8') }}"></div>
                                     </li>
                                     <li class="col-sm-12">
                                         <button type="submit" value="submit" class="btn" id="btn_submit"
