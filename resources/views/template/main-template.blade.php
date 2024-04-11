@@ -228,8 +228,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"
         integrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
-    <div class="elfsight-app-08d7cebc-b5f9-47d8-be84-e72de24ac035" data-elfsight-app-lazy></div>
+    {{-- <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
+    <div class="elfsight-app-08d7cebc-b5f9-47d8-be84-e72de24ac035" data-elfsight-app-lazy></div> --}}
 
     @stack('javascript')
 </body>
