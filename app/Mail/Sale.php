@@ -41,7 +41,7 @@ class Sale extends Mailable
             $this->id,
             $this->customer
             ])
-            ->from('admin@permsield.com', 'Permshield')
+            ->from(env('SAMPLES_EMAIL', 'admin@permshield.com'), 'Permshield')
             ->subject($this->subject)
             ->tag('Permshield');
     }

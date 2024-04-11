@@ -40,7 +40,7 @@ class NewOrder extends Mailable
                 'customer' => $this->customer,
                 'sale' => $this->sale
             ])
-            ->from('noreply@permshield.com', 'PermShield')
+            ->from(env('SAMPLES_EMAIL', 'noreply@permshield.com'), 'PermShield')
             ->subject('PermShield - Hello, '.PrimeiroNome($this->customer->customer_name).'! We received your order sample  #'.$this->sale->id.'!!')
             ->tag('PermShield');
     }
