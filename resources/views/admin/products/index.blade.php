@@ -50,7 +50,7 @@
                             <span class="fw-bolder text-dark">{{ formatMoney($product->price, true) }}</span>
                         </td>
                         <td class="text-end pe-0" data-order="Published">
-                            <div class="badge badge-light-success">Publicado</div>
+                            <div class="badge badge-light-success">Published</div>
                         </td>
                         {{-- <td class="text-end">
 

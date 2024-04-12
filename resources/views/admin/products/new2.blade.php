@@ -152,10 +152,10 @@
                             <!--begin::Input group-->
                             <div class="mb-10 fv-row">
                                 <!--begin::Label-->
-                                <label class="required form-label">Preço do produto</label>
+                                <label class="required form-label">Product Price</label>
                                 <!--end::Label-->
                                 <!--begin::Input-->
-                                <input type="text" name="price" class="form-control mb-2" placeholder="Preço do produto" value="0" />
+                                <input type="text" name="price" class="form-control mb-2" placeholder="Product Price" value="0" />
                                 <!--end::Input-->
                                 <!--begin::Description-->
                                 <div class="text-muted fs-7">Value will always be zero</div>
