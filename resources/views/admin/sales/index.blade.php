@@ -14,6 +14,7 @@
                 <tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
                     <th class="">ID</th>
                     <th class="">Client</th>
+                    <th class="">Status</th>
                     {{-- <th class="">Valor Compra</th>
                     <th class="">Valor Frete</th>
                     <th class="">Status do pagamento</th> --}}
@@ -28,6 +29,29 @@
                     <tr>
                         <td>#{{ $sale->id }}</td>
                         <td>{{ $sale->customerData->customer_name }}</td>
+                        <td>
+
+                            @if ($sale->payment_status === 1)
+                                    @switch($sale->sale_status)
+                                        @case(0)
+                                            <b style="color: orange;">Waiting Confirmation</b>
+                                        @break
+
+                                        @case(1)
+                                            <b style="color: #142d7e;">Preparing package</b>
+                                        @break
+
+                                        @case(2)
+                                            <b style="color: #23b100;">Shipping</b>
+                                        @break
+
+                                        @default
+                                    @endswitch
+                                @else
+                                    <small style="color: orange;">Waiting Confirmation</small>
+                                @endif
+
+                        </td>
                         {{-- <td>{{ formatMoney($sale->value_purchase, true) }}</td>
                         <td>{{ formatMoney($sale->value_shipping, true) }}</td>
                         <td>
