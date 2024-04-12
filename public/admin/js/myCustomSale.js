@@ -2,7 +2,7 @@ const cSale = {
     init: function () {
         // document.querySelector('select[name="payment_status"]').addEventListener('change', this.handlePaymentStatus)
         document.querySelector('input[name="shipping_code"]').addEventListener('blur', this.handleShippingCode)
-        // document.querySelector('select[name="sale_status"]').addEventListener('change', this.handleSaleStatus)
+        document.querySelector('select[name="sale_status"]').addEventListener('change', this.handleSaleStatus)
     },
     handlePaymentStatus: function (e) {
         let data = {
@@ -17,6 +17,8 @@ const cSale = {
             shippingCode: e.target.value
         }
         cSale.myAjax('/administrativo/vendas/atualizar/rastreio',data)
+
+        toastr.success('The tracking code has been updated!')
     },
     handleSaleStatus: function (e) {
         let data = {
@@ -24,6 +26,7 @@ const cSale = {
             status: e.target.value
         }
         cSale.myAjax('/administrativo/vendas/atualizar/venda',data)
+        toastr.success('The order status has been updated!')
     },
     myAjax: async function (url, data) {
         const req = await fetch (url,{

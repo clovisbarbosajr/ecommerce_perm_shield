@@ -9,7 +9,7 @@
             <div class="container">
 
                 <section class="main-box">
-                    <h1 class="text-center margin-bottom-50">My Order Sample</h1>
+                    <h1 class="text-center margin-bottom-50">MY SAMPLE ORDER</h1>
 
                     @if (session()->has('success'))
 

@@ -100,7 +100,7 @@ class SalesController extends Controller
         $hasPermission = PermissionService::checkHasPermission('samples_requests_edit');
 
         if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
-        
+
         $customer = new Customer();
         $sale = new Sale();
         $sale->updateSaleStatus($request);
@@ -116,5 +116,14 @@ class SalesController extends Controller
                 'subject' => "Permshield - The status of your sample order #".$request[0]['idSale'].' it has been updated!'
             ])
         );
+    }
+
+    public function deleteOrder(Request $request)
+    {
+        $order = Sale::find($request->sale_id);
+
+        if ($order)  $order->delete();
+
+        return redirect()->route('admin.sales.index')->withSuccess('Order deleted successfully!');
     }
 }

@@ -96,6 +96,7 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
         Route::prefix('vendas/')->controller(SalesController::class)->name('sales.')->group(function() {
             Route::get('/', 'index')->name('index');
             Route::get('/ver/{id_sale}', 'viewSale')->name('view');
+            Route::get('/delete/{sale_id}', 'deleteOrder')->name('delete');
 
             Route::post('/atualizar/pagamento/{id_sale}', 'updatePayment')->name('update.payment');
             Route::post('/atualizar/pedido/{id_sale}', 'updateSale')->name('update.sale');
