@@ -67,30 +67,33 @@
 
                 @endif
 
-
-
-                {{-- <div class="menu-item">
-                    <div class="menu-content pt-8 pb-2">
-                        <span class="menu-section text-muted text-uppercase fs-8 ls-1">Categorias</span>
+                @if (App\Services\PermissionService::checkHasPermission('categories_view') || App\Services\PermissionService::checkHasPermission('categories_create'))
+                    <div class="menu-item">
+                        <div class="menu-content pt-8 pb-2">
+                            <span class="menu-section text-muted text-uppercase fs-8 ls-1">Categories</span>
+                        </div>
                     </div>
-                </div>
-
-                <div class="menu-item">
-                    <a class="menu-link {{ (Route::is('admin.categories.new') ||Route::is('admin.categories.edit'))?'active':'' }}" href="{{ route('admin.categories.new') }}">
-                        <span class="menu-icon">
-                            <i class="bi bi-tags fs-3"></i>
-                        </span>
-                        <span class="menu-title">Adicionar Categoria</span>
-                    </a>
-                </div>
-                <div class="menu-item">
-                    <a class="menu-link {{ (Route::is('admin.categories.index'))?'active':'' }}" href="{{ route('admin.categories.index') }}">
-                        <span class="menu-icon">
-                            <i class="bi bi-layers fs-3"></i>
-                        </span>
-                        <span class="menu-title">Listar Categorias</span>
-                    </a>
-                </div> --}}
+                    @if (App\Services\PermissionService::checkHasPermission('categories_create'))
+                        <div class="menu-item">
+                            <a class="menu-link {{ (Route::is('admin.categories.new') ||Route::is('admin.categories.edit'))?'active':'' }}" href="{{ route('admin.categories.new') }}">
+                                <span class="menu-icon">
+                                    <i class="bi bi-tags fs-3"></i>
+                                </span>
+                                <span class="menu-title">Add Category</span>
+                            </a>
+                        </div>
+                    @endif
+                    @if (App\Services\PermissionService::checkHasPermission('categories_view'))
+                        <div class="menu-item">
+                            <a class="menu-link {{ (Route::is('admin.categories.index'))?'active':'' }}" href="{{ route('admin.categories.index') }}">
+                                <span class="menu-icon">
+                                    <i class="bi bi-layers fs-3"></i>
+                                </span>
+                                <span class="menu-title">List Categories</span>
+                            </a>
+                        </div>
+                    @endif
+                @endif
 
                 @if (App\Services\PermissionService::checkHasPermission('samples_requests_view') || App\Services\PermissionService::checkHasPermission('samples_requests_edit'))
                     <div class="menu-item">
@@ -187,7 +190,7 @@
     <!--begin::Footer-->
     <div class="aside-footer flex-column-auto pt-5 pb-7 px-5" id="kt_aside_footer">
         <a href="https://bckcode.com.br" class="btn btn-custom btn-primary w-100" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-dismiss-="click" title="">
-            <span class="btn-label">Dev By &amp; BCKCode</span>
+            <span class="btn-label">Dev By  BCKCode</span>
             <!--begin::Svg Icon | path: icons/duotune/general/gen005.svg-->
             <span class="svg-icon btn-icon svg-icon-2">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">

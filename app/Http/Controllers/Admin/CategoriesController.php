@@ -2,14 +2,19 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use App\Services\PermissionService;
+use App\Http\Controllers\Controller;
 
 class CategoriesController extends Controller
 {
     public function index(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('categories_view');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $category = new Category();
         $data = [
             'categories' => Category::where('category_id_parent', null)->get()
@@ -19,6 +24,10 @@ class CategoriesController extends Controller
     }
     public function newCategory(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('categories_add');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $data = [
             'categories' => Category::where('category_id_parent', null)->get()
         ];
@@ -35,6 +44,10 @@ class CategoriesController extends Controller
     }
     public function editCategory(Request $request)
     {
+        $hasPermission = PermissionService::checkHasPermission('categories_edit');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
         $category = new Category();
 
         $data = [
@@ -53,7 +66,15 @@ class CategoriesController extends Controller
     }
     public function deleteCategory(Request $request)
     {
-        echo 'delete category';
+        $hasPermission = PermissionService::checkHasPermission('categories_delete');
+
+        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
+        $category = Category::find($request->id_category);
+
+        if ($category) $category->delete();
+
+        return redirect()->back()->withSuccess('Category removed successfully!');
     }
 
     public function makeSlug(Request $request)
