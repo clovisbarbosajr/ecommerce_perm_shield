@@ -68,7 +68,7 @@
 
             'samples_requests_view', 'samples_requests_edit',
 
-            'warranty_view', 'warranty_change_status', 'warranty_issue_certificate',
+            'warranty_view', 'warranty_change_status', 'warranty_issue_certificate', 'warranty_view_certificate',
 
             'categories_edit', 'categories_view', 'categories_delete', 'categories_create'
         ]

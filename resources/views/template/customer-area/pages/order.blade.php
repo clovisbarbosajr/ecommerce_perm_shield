@@ -145,7 +145,7 @@
                                         @break
 
                                         @case(2)
-                                            <b style="color: #23b100;">Shipping</b>
+                                            <b style="color: #23b100;">Shipped</b>
                                         @break
 
                                         @default
