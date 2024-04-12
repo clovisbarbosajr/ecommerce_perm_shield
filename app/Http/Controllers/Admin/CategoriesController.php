@@ -24,7 +24,7 @@ class CategoriesController extends Controller
     }
     public function newCategory(Request $request)
     {
-        $hasPermission = PermissionService::checkHasPermission('categories_add');
+        $hasPermission = PermissionService::checkHasPermission('categories_create');
 
         if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
 
