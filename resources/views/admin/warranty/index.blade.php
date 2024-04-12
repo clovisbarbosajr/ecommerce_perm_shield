@@ -35,7 +35,7 @@
                                     <span class="badge badge-warning">{{ $warranty->status }}</span>
                                     @break
                                 @case('in-proccess')
-                                    <span class="badge badge-purple">{{ $warranty->status }}</span>
+                                    <span class="badge badge-primary">{{ $warranty->status }}</span>
                                     @break
                                 @case('finished')
                                     <span class="badge badge-success">{{ $warranty->status }}</span>
