@@ -12,8 +12,8 @@
                 <thead>
                     <!--begin::Table row-->
                     <tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
-                        <th class="min-w-200px">Titulo</th>
-                        <th class="text-end min-w-70px">Opções</th>
+                        <th class="min-w-200px">Title</th>
+                        <th class="text-end min-w-70px">Options</th>
                     </tr>
                     <!--end::Table row-->
                 </thead>
@@ -48,7 +48,8 @@
                                     @if (App\Services\PermissionService::checkHasPermission('categories_delete'))
                                         <div class="menu-item px-3 text-red">
                                             <a href="{{ route('admin.categories.delete', $category->id) }}"
-                                                class="menu-link px-3">Delete</a>
+                                                class="menu-link px-3"
+                                                onclick='return confirm("Are you sure you want to remove the category: {{ $category->category_title }}")'>Delete</a>
                                         </div>
                                     @endif
                                     {{-- <div class="menu-item px-3">
