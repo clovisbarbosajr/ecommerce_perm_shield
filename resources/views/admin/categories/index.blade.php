@@ -86,7 +86,7 @@
                                     @if (App\Services\PermissionService::checkHasPermission('categories_delete'))
                                         <div class="menu-item px-3 text-red">
                                             <a href="{{ route('admin.categories.delete', $item->id) }}"
-                                                class="menu-link px-3">Delete</a>
+                                                class="menu-link px-3" onclick='return confirm("Are you sure you want to remove the category: {{ $item->category_title }}")'>Delete</a>
                                         </div>
                                     @endif
                                 </div>
