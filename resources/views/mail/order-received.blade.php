@@ -8,7 +8,7 @@
     <p style="margin-top: 15px; text-align: justify;">As soon as your order has been shipped, we will let you know via email</p>
     <h2 style="font-size: 17px; text-align: center;">View your sample order summary</h2>
     <h3>Items:</h3>
-    <table width="100%" >
+    {{-- <table width="100%" >
         <thead style="margin-top: 15px !important;">
             <tr>
                 <th>Sample</th>
@@ -44,7 +44,7 @@
                 </tr>
             @endforeach
         </tbody>
-    </table>
+    </table> --}}
 
     <div style="display: flex; flex-direction: column; align-items: flex-end;">
         {{-- <div>Frete: <strong>{{ formatMoney($sale->value_shipping, true) }}</strong></div> --}}

@@ -279,8 +279,6 @@ class CartController extends Controller
             ]);
 
             MailToAdminJob::dispatch($adminEmail);
-            // Mail::to(env('SAMPLES_EMAIL', 'samples@permshield.com'))
-            //     ->send($adminEmail);
 
             $newOrderMail = new NewOrder([
                 'addressData' => $address::find($saleData->customer_address_id),
@@ -290,12 +288,6 @@ class CartController extends Controller
 
             // Enviar Email Para Fila
             MailToCustomerJob::dispatch($newOrderMail, $customerData);
-
-            // return $newOrderMail;
-
-
-            // Mail::to($customerData->email)
-            //     ->send($newOrderMail);
 
             return response()->json($saleId);
         } catch (Exception $e) {
