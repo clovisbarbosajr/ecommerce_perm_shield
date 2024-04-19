@@ -1,26 +1,34 @@
 <?php
 
-use App\Http\Controllers\ActionsController;
-use App\Http\Controllers\Admin\AdminsController;
-use App\Http\Controllers\Admin\CategoriesController as AdminCategoriesController;
-use App\Http\Controllers\Admin\CustomersController;
-use App\Http\Controllers\Admin\IndexController;
-use App\Http\Controllers\Admin\LoginController;
-use App\Http\Controllers\Admin\ProductsController;
-use App\Http\Controllers\Admin\SalesController;
-use App\Http\Controllers\Admin\WarrantyController;
-use App\Http\Controllers\PagesController;
-use App\Http\Controllers\Shop\CartController;
-use App\Http\Controllers\Shop\CategoriesController;
-use App\Http\Controllers\Shop\CustomerController;
-use App\Http\Controllers\Shop\HomeController;
-use App\Http\Controllers\Shop\NotificationsController;
-use App\Http\Controllers\Shop\PaymentController;
-use App\Http\Controllers\Shop\ProductController;
-use App\Http\Controllers\Shop\ShippingController;
-use App\Http\Controllers\TestsController;
 use App\Services\ZipCodeBaseService;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CronsController;
+use App\Http\Controllers\PagesController;
+use App\Http\Controllers\TestsController;
+use App\Http\Controllers\ActionsController;
+use App\Http\Controllers\Shop\CartController;
+use App\Http\Controllers\Shop\HomeController;
+use App\Http\Controllers\Admin\IndexController;
+use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\SalesController;
+use App\Http\Controllers\Admin\AdminsController;
+use App\Http\Controllers\Shop\PaymentController;
+use App\Http\Controllers\Shop\ProductController;
+use App\Http\Controllers\Shop\CustomerController;
+use App\Http\Controllers\Shop\ShippingController;
+use App\Http\Controllers\Admin\ProductsController;
+use App\Http\Controllers\Admin\WarrantyController;
+use App\Http\Controllers\Admin\CustomersController;
+use App\Http\Controllers\Shop\CategoriesController;
+use App\Http\Controllers\Shop\NotificationsController;
+use App\Http\Controllers\Admin\CategoriesController as AdminCategoriesController;
+
+
+Route::prefix('crons/')->name('crons.')->controller(CronsController::class)->group(function () {
+    Route::prefix('queues/')->name('queues.')->group(function () {
+        Route::any('emails', 'sendEmailsJob')->name('emails');
+    });
+});
 
 Route::prefix('/administrativo')->name('admin.')->group(function () {
     Route::controller(LoginController::class)->name('login.')->group(function(){

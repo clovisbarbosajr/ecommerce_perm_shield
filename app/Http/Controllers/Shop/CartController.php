@@ -12,6 +12,8 @@ use App\Models\Customer;
 use App\Models\Variation;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Jobs\MailToAdminJob;
+use App\Jobs\MailToCustomerJob;
 use App\Mail\NewOrderToAdminMail;
 use App\Services\ZipCodeBaseService;
 use Illuminate\Support\Facades\Auth;
@@ -276,6 +278,7 @@ class CartController extends Controller
                 'customerData' => $customerData
             ]);
 
+            MailToAdminJob::dispatch($adminEmail);
             // Mail::to(env('SAMPLES_EMAIL', 'samples@permshield.com'))
             //     ->send($adminEmail);
 
@@ -285,9 +288,12 @@ class CartController extends Controller
                 'customerData' => $customerData
             ]);
 
+            // Enviar Email Para Fila
+            MailToCustomerJob::dispatch($newOrderMail, $customerData);
+
             // return $newOrderMail;
 
-            // Enviar Email
+
             // Mail::to($customerData->email)
             //     ->send($newOrderMail);
 
