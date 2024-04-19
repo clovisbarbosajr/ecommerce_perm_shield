@@ -31,7 +31,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $cart = new CartM();
 // dd($cart->getCart());
-        Schema::defaultStringLength(999);
+        Schema::defaultStringLength(1000);
 
         View::share('globalCategories', Category::where('category_id_parent', null)->get());
         View::share('globalproductAttr', ProductAttr::all());
