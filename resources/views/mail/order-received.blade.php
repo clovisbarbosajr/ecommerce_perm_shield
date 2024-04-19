@@ -6,8 +6,8 @@
 </pre>
     <h1 style="font-size: 19px; text-align:center;">We received your sample order, {{ $customer->customer_name }}!!</h1>
     <p style="margin-top: 15px; text-align: justify;">As soon as your order has been shipped, we will let you know via email</p>
-    <h2 style="font-size: 17px; text-align: center;">View your sample order summary</h2>
-    <h3>Items:</h3>
+    <h2 style="font-size: 17px; text-align: center;">View your sample order summary in your account</h2>
+    {{-- <h3>Items:</h3> --}}
     {{-- <table width="100%" >
         <thead style="margin-top: 15px !important;">
             <tr>
