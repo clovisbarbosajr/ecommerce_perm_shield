@@ -276,8 +276,8 @@ class CartController extends Controller
                 'customerData' => $customerData
             ]);
 
-            Mail::to(env('SAMPLES_EMAIL', 'samples@permshield.com'))
-                ->send($adminEmail);
+            // Mail::to(env('SAMPLES_EMAIL', 'samples@permshield.com'))
+            //     ->send($adminEmail);
 
             $newOrderMail = new NewOrder([
                 'addressData' => $address::find($saleData->customer_address_id),
@@ -288,8 +288,8 @@ class CartController extends Controller
             // return $newOrderMail;
 
             // Enviar Email
-            Mail::to($customerData->email)
-                ->send($newOrderMail);
+            // Mail::to($customerData->email)
+            //     ->send($newOrderMail);
 
             return response()->json($saleId);
         } catch (Exception $e) {
