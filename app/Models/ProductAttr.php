@@ -11,6 +11,9 @@ class ProductAttr extends Model
     use HasFactory;
 
     protected $table = 'product_attrs';
+    protected $fillable = [
+        'title'
+    ];
 
     /**
      * Get all of the options for the ProductAttr

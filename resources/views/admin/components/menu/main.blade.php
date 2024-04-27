@@ -67,6 +67,25 @@
 
                 @endif
 
+                @if (App\Services\PermissionService::checkHasPermission('attributes_view') || App\Services\PermissionService::checkHasPermission('attributes_create'))
+
+                    <div class="menu-item">
+                        <div class="menu-content pt-8 pb-2">
+                            <span class="menu-section text-muted text-uppercase fs-8 ls-1">Products Attributes</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link {{ (Route::is('admin.attributes.*'))?'active':'' }}" href="{{ route('admin.attributes.index') }}">
+                            <span class="menu-icon">
+                                <i class="bi bi-layers fs-3"></i>
+                            </span>
+                            <span class="menu-title">List Attributes</span>
+                        </a>
+                    </div>
+
+                @endif
+
                 @if (App\Services\PermissionService::checkHasPermission('categories_view') || App\Services\PermissionService::checkHasPermission('categories_create'))
                     <div class="menu-item">
                         <div class="menu-content pt-8 pb-2">

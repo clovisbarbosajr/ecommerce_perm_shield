@@ -70,7 +70,9 @@
 
             'warranty_view', 'warranty_change_status', 'warranty_issue_certificate', 'warranty_view_certificate',
 
-            'categories_edit', 'categories_view', 'categories_delete', 'categories_create'
+            'categories_edit', 'categories_view', 'categories_delete', 'categories_create',
+
+            'attributes_create', 'attributes_view', 'attributes_edit', 'attributes_delete',
         ]
 
         var tagify = new Tagify(input, {

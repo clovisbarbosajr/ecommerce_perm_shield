@@ -90,9 +90,9 @@
             </li>
             <!--end:::Tab item-->
             <!--begin:::Tab item-->
-            {{-- <li class="nav-item">
-                <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_add_product_advanced">Avançado</a>
-            </li> --}}
+            <li class="nav-item">
+                <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_add_product_advanced">Advanced</a>
+            </li>
             <!--end:::Tab item-->
         </ul>
         <!--end:::Tabs-->
@@ -224,7 +224,7 @@
             <!--end::Tab pane-->
 
             <!--begin::Tab pane-->
-            <div class="tab-pane fade show active" id="specs_edit_area" role="tab-panel">
+            <div class="tab-pane fade show" id="specs_edit_area" role="tab-panel">
                 <div class="d-flex flex-column gap-7 gap-lg-10">
                     <!--begin::General options-->
                     <div class="card card-flush py-4">

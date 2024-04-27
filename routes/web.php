@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\IndexController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\SalesController;
 use App\Http\Controllers\Admin\AdminsController;
+use App\Http\Controllers\Admin\AttributesController;
 use App\Http\Controllers\Shop\PaymentController;
 use App\Http\Controllers\Shop\ProductController;
 use App\Http\Controllers\Shop\CustomerController;
@@ -40,6 +41,30 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
     Route::middleware(['auth:admin'])->group(function () {
         Route::controller(IndexController::class)->group(function () {
             Route::get('/', 'index')->name('dashboard');
+        });
+
+        Route::prefix('attributes/')->controller(AttributesController::class)->name('attributes.')->group(function () {
+
+            Route::get('/', 'index')->name('index');
+            Route::get('/{id_attr}/edit', 'editAttr')->name('edit');
+            Route::post('/{id_attr}/edit', 'editAttrAction')->name('edit.action');
+            Route::get('/{id_attr}/delete', 'deleteAttr')->name('delete');
+            Route::get('/create', 'createAttr')->name('create');
+            Route::post('/create', 'createAttrAction')->name('create.action');
+
+
+            Route::prefix('options')->name('options.')->group(function(){
+
+                Route::get('/{id_attr}/delete', 'deleteAttrOption')->name('delete');
+
+                Route::get('/create', 'createAttrOption')->name('create');
+                Route::post('/create', 'createAttrOptionAction')->name('create.action');
+
+                Route::get('/{id_attr}/edit', 'editAttrOption')->name('edit');
+                Route::post('/{id_attr}/edit', 'editAttrOptionAction')->name('edit.action');
+            });
+
+
         });
 
         Route::prefix('admins/')->controller(AdminsController::class)->name('admins.')->group(function () {
