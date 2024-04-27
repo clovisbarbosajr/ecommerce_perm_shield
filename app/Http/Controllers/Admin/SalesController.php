@@ -91,7 +91,7 @@ class SalesController extends Controller
                 'idSale' => $request[0]['idSale'],
                 'view' => 'mail.order-refreshed',
                 'customer' => $customerData,
-                'subject' => "Permshield - We send your sample #".$request[0]['idSale'].'!'
+                'subject' => "Permshield - We sent your sample #".$request[0]['idSale'].'!'
             ])
         );
     }
