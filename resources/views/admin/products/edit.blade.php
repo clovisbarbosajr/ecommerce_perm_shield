@@ -268,7 +268,7 @@
             <div class="tab-pane fade" id="kt_ecommerce_add_product_advanced" role="tab-panel">
                 <div class="d-flex flex-column gap-7 gap-lg-10">
                     <!--begin::Inventory-->
-                    <div class="card card-flush py-4">
+                    {{-- <div class="card card-flush py-4">
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
@@ -293,14 +293,14 @@
                             <!--end::Input group-->
                         </div>
                         <!--end::Card header-->
-                    </div>
+                    </div> --}}
                     <!--end::Inventory-->
                     <!--begin::Variations-->
                     <div class="card card-flush py-4">
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
-                                <h2>Variações</h2>
+                                <h2>Variations</h2>
                             </div>
                         </div>
                         <!--end::Card header-->
@@ -309,27 +309,27 @@
                             <!--begin::Input group-->
                             <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
                                 <!--begin::Label-->
-                                <label class="form-label">Variações</label>
+                                <label class="form-label">Variations</label>
                                 <!--end::Label-->
                                 <div class="repeater-variation-area">
                                     @foreach ($variations as $variation)
                                         <div class="variations-model">
                                             <div class="variations-title mt-5">
-                                                <label class="form-label">Titulo</label>
+                                                <label class="form-label">Title</label>
                                                 <div class="row mb-5">
                                                     <div class="d-flex flex-row mb-3">
-                                                        <input onblur="customP.updateVariationTitle(this)" placeholder="Titulo da variação" value="{{ $variation->variation_title }}" class="form-control" type="text" name="variations_title" data-variation-id="{{ $variation->id }}">
-                                                        <span class="btn btn-danger" onclick="customP.removeVariation(this)">Apagar</span>
-                                                        <span class="btn btn-info" onclick="customP.addNewOption(this)">Adicionar</span>
+                                                        <input onblur="customP.updateVariationTitle(this)" placeholder="Variation Title" value="{{ $variation->variation_title }}" class="form-control" type="text" name="variations_title" data-variation-id="{{ $variation->id }}">
+                                                        <span class="btn btn-danger" onclick="customP.removeVariation(this)">Trash</span>
+                                                        <span class="btn btn-info" onclick="customP.addNewOption(this)">Add</span>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <label class="form-label">Opções</label>
+                                            <label class="form-label">Options</label>
                                             <div class="d-flex flex-column new_options_area">
                                                 @foreach ($variation->options as $option)
                                                     <div class="col-md-5 mb-5">
                                                         <input onblur="customP.updateVariationOptionTitle(this)" class="form-control-lg form-control-solid" value="{{ $option->variation_option_title }}" data-variation-option-id="{{ $option->id }}"/>
-                                                        <span class="btn btn-danger" onclick="customP.deleteVariationOption(this)">Apagar</span>
+                                                        <span class="btn btn-danger" onclick="customP.deleteVariationOption(this)">Trash</span>
                                                     </div>
                                                 @endforeach
                                             </div>
@@ -338,7 +338,7 @@
                                     <div id="new_variations_area"></div>
                                 </div>
 
-                                <span class="btn btn-info mt-8" onclick="customP.addNewVariation()">Adicionar</span>
+                                <span class="btn btn-info mt-8" onclick="customP.addNewVariation()">Add</span>
 
                             </div>
                             <!--end::Input group-->
@@ -347,7 +347,7 @@
                     </div>
                     <!--end::Variations-->
                     <!--begin::Shipping-->
-                    <div class="card card-flush py-4">
+                    {{-- <div class="card card-flush py-4">
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
@@ -393,7 +393,7 @@
                             <!--end::Shipping form-->
                         </div>
                         <!--end::Card header-->
-                    </div>
+                    </div> --}}
                     <!--end::Shipping-->
                 </div>
             </div>
@@ -420,16 +420,16 @@
 <div class="models" style="display: none;">
     <div class="variations-model" id="variation-row">
         <div class="variations-title mt-5">
-            <label class="form-label">Titulo</label>
+            <label class="form-label">Title</label>
             <div class="row mb-5">
                 <div class="d-flex flex-row">
-                    <input onblur="customP.handleNewVariation(this)" placeholder="Titulo da variação" value="" class="form-control" type="text" name="variations_title" data-variation-id="" data-product-id="{{ $productData->id }}">
-                    <span class="btn btn-danger" onclick="customP.removeVariation(this)">Apagar</span>
-                    <span class="btn btn-info" onclick="customP.addNewOption(this)">Adicionar</span>
+                    <input onblur="customP.handleNewVariation(this)" placeholder="Variation Title" value="" class="form-control" type="text" name="variations_title" data-variation-id="" data-product-id="{{ $productData->id }}">
+                    <span class="btn btn-danger" onclick="customP.removeVariation(this)">Trash</span>
+                    <span class="btn btn-info" onclick="customP.addNewOption(this)">Add</span>
                 </div>
             </div>
         </div>
-        <label class="form-label">Opções</label>
+        <label class="form-label">Options</label>
         <div class="d-flex flex-column new_options_area">
             <div class="col-md-5">
                 {{-- <input onblur="" class="form-control-lg form-control-solid" value="" data-variation-option-id=""/>
@@ -459,7 +459,7 @@
     <div class="d-flex flex-column" id="option_row">
         <div class="col-md-5 mb-5">
             <input onblur="customP.handleNewOption(this)" class="form-control-lg form-control-solid" value="" data-variation-option-id="" />
-            <span class="btn btn-danger" onclick="customP.deleteVariationOption(this)">Apagar</span>
+            <span class="btn btn-danger" onclick="customP.deleteVariationOption(this)">Trash</span>
         </div>
     </div>
 </div>
