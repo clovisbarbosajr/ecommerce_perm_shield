@@ -71,7 +71,7 @@
                                         </div>
                                     @endif --}}
                                     <div class="form-item">
-                                        <label for="address_name">Address identifier <span class="danger">*</span></label>
+                                        <label for="address_name">Name <span class="danger">*</span></label>
                                         <input type="text" name="address_name" id="addressName" required>
                                     </div>
                                     <div class="form-item">
