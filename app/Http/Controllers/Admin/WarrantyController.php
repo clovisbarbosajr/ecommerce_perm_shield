@@ -43,7 +43,7 @@ class WarrantyController extends Controller
     {
 
         $warranty = WarrantyCoverage::find($request->request_id);
-        
+
         if ($warranty && $warranty->certificate_file == null) {
             $hasPermission = PermissionService::checkHasPermission('warranty_issue_certificate');
 
@@ -105,5 +105,14 @@ class WarrantyController extends Controller
 
         return redirect()->back()->withSuccess('The certificate status has been successfully changed!');
 
+    }
+
+    public function delete(Request $request)
+    {
+        $warranty = WarrantyCoverage::find($request->warranty_id);
+
+        $warranty->delete();
+
+        return redirect()->back()->withSuccess('The certificate has benn deleted.');
     }
 }

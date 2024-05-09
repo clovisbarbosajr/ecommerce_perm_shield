@@ -79,6 +79,7 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
         Route::prefix('warranty/')->controller(WarrantyController::class)->name('warranty.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::get('{warranty_id}', 'view')->name('view');
+            Route::get('delete/{warranty_id}', 'delete')->name('trash');
             Route::get('issue-certificate/{request_id}', 'issueCertificate')->name('issue-certificate');
             Route::get('change-status/{request_id}/{new_status}', 'changeStatus')->name('change-status');
         });

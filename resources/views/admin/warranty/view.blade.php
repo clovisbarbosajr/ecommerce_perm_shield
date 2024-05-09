@@ -160,6 +160,9 @@
                         </a>
                         <!-- end::Action-->
                     @endif
+                    {{-- <a target="_blank" onclick="return confirm('Are you sure you want to delete this certificate?')" href="{{route('admin.warranty.trash', [$warranty->id])  }}"class="btn btn-danger my-1">
+                        Delete
+                    </a> --}}
                 </div>
                 <!-- end::Footer-->
             </div>

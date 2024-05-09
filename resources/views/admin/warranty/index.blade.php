@@ -64,6 +64,7 @@
                         <td class="text-center">
                             @if (App\Services\PermissionService::checkHasPermission('warranty_view'))
                                 <a href="{{route('admin.warranty.view', [$warranty->id])  }}"><i class="fa-solid fa-eye"></i></a>
+                                <a onclick="return confirm('Are you sure you want to delete this certificate?')" href="{{route('admin.warranty.trash', [$warranty->id])  }}"><i class="fa-solid fa-trash"></i></a>
                             @endif
                         </td>
                     </tr>
