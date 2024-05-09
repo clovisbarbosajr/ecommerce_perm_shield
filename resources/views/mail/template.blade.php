@@ -10,8 +10,8 @@
             </div>
         </div>
 
-        <div style="text-align: center;">
-            <img width="150px" src="https://permshield.com/template/images/logos/logo-permsite.png" alt="">
+        <div style="text-align: center; margin-top: 50px;">
+            <img width="250px" src="https://permshield.com/template/images/logos/logo-permsite.png" alt="">
         </div>
 
         <div style="padding: 40px;">
