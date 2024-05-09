@@ -10,7 +10,9 @@
             </div>
         </div>
 
-        <img width="150px" src="{{asset('template/images/logos/logo-light.png')}}" alt="">
+        <div style="text-align: center;">
+            <img width="150px" src="https://permshield.com/template/images/logos/logo-permsite.png" alt="">
+        </div>
 
         <div style="padding: 40px;">
             @yield('content')
