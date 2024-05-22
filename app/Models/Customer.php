@@ -3,13 +3,18 @@
 namespace App\Models;
 
 use Exception;
+use App\Notifications\PasswordReset;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Contracts\Auth\CanResetPassword;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Customer extends Authenticatable
+class Customer extends Authenticatable implements CanResetPassword
 {
+    use Notifiable;
+
     protected $fillable = [
         'email',
         'password',
@@ -66,5 +71,10 @@ class Customer extends Authenticatable
         $dbUser->password = Hash::make($data->password);
         $dbUser->save();
         return true;
+    }
+
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new PasswordReset($token));
     }
 }

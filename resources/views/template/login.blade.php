@@ -54,16 +54,16 @@
                                     </li>
 
                                     <!-- LOGIN -->
-                                    <li class="col-md-4">
+                                    <li class="col-md-8">
                                         <button type="submit" class="btn">LOGIN</button>
                                     </li>
 
-                                    <!-- FORGET PASS
+                                    {{-- <!-- FORGET PASS --}}
                                         <li class="col-md-4">
                                             <div class="checkbox margin-0 margin-top-20 text-right">
-                                                <a href="#.">Forget Password</a>
+                                                <a href="{{ route('request.password.reset') }}">Forget Password</a>
                                             </div>
-                                        </li>-->
+                                        </li>
                                 </ul>
                             </form>
                         </div>

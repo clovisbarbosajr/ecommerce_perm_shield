@@ -1,4 +1,5 @@
-<div style="width:100%; min-height:150%; background-color: rgb(243, 243, 243); display: flex; align-items: center; flex-direction:column; font-family: sans-serif; ">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<div style="min-height:150%; background-color: rgb(243, 243, 243); font-family: sans-serif; overflow:scroll;">
 
     {{-- <img style="margin-top: 45px;" width="195" height="95" src="https://permshield.com/wp-content/uploads/2019/08/logo-permsite.png" alt="Permshield" border="0" style="outline:none;text-decoration:none" class="CToWUd"> --}}
 

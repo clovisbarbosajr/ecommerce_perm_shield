@@ -51,10 +51,13 @@
                                 {{-- <a href="{{ route('confirm-shipping') }}">Prosseguir</a> --}}
                                 <button disabled id="finish-button" class="btn">Proceed</button>
                             </form>
-                            <div class="question-area">
+                            <div class="question-area" style="padding-bottom: 30px;">
                                 <h3 class="question-title">Why provide email?</h3>
                                 <p class="answer">To check if you are already registered in our store!</p>
                                 <p class="answer">And speed up filling out your information!</p>
+                                <a href="{{ route('request.password.reset') }}" id="sign-in" class="access_link">
+                                    <b>Lost Password?</b>
+                                </a>
                             </div>
                         </section>
                     </div>
@@ -81,6 +84,7 @@
             <div class="form-item">
                 <label for="email">Password <span class="danger">*</span></label>
                 <input type="password" name="password" id="userPassN">
+
             </div>
             <input type="hidden" value="0">
         </div>

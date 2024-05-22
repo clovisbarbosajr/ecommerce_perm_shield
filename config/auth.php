@@ -15,7 +15,7 @@ return [
 
     'defaults' => [
         'guard' => 'customer',
-        'passwords' => 'users',
+        'passwords' => 'customers',
     ],
 
     /*
@@ -97,6 +97,12 @@ return [
     'passwords' => [
         'users' => [
             'provider' => 'users',
+            'table' => 'password_resets',
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+        'customers' => [
+            'provider' => 'customers',
             'table' => 'password_resets',
             'expire' => 60,
             'throttle' => 60,

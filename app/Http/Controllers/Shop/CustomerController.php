@@ -6,14 +6,24 @@ use Exception;
 use App\Models\Sale;
 use App\Models\Address;
 use App\Models\Customer;
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
-use App\Models\ProductRating;
 use App\Models\SaleProduct;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use App\Models\ProductRating;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Auth\Events\PasswordReset;
 
 class CustomerController extends Controller
 {
+    public function requestRecoveryView (Request $request)
+    {
+
+        return view('template.request-recovery-password');
+
+    }
     public function verifyEmail(Request $request)
     {
         $request->validate([
@@ -109,7 +119,49 @@ class CustomerController extends Controller
 
     public function recovery(Request $request)
     {
-        echo 'recuperar senha';
+        // enviar email de alterar senha
+        $request->validate(['email' => 'required|email']);
+
+        $status = Password::sendResetLink(
+            $request->only('email')
+        );
+
+        return $status;
+    }
+
+    public function recoveryView(Request $request)
+    {
+        $data = [
+            'token' => $request->token
+        ];
+
+        return view('template.customer-area.recovery-password', $data);
+    }
+
+    public function recoveryAction(Request $request)
+    {
+        $request->validate([
+            'token' => 'required',
+            'email' => 'required|email',
+            'password' => 'required|min:8|confirmed',
+        ]);
+
+        $status = Password::reset(
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function ($user, $password) {
+                $user->forceFill([
+                    'password' => Hash::make($password)
+                ])->setRememberToken(Str::random(60));
+
+                $user->save();
+
+                event(new PasswordReset($user));
+            }
+        );
+
+        return $status === Password::PASSWORD_RESET
+                ? redirect()->route('customer.login')->with('status', __($status))
+                : back()->withErrors(['email' => [__($status)]]);
     }
 
     public function index()

@@ -25,6 +25,10 @@ use App\Http\Controllers\Shop\NotificationsController;
 use App\Http\Controllers\Admin\CategoriesController as AdminCategoriesController;
 
 
+Route::any('request-recovery-password', [CustomerController::class, 'requestRecoveryView'])->name('request.password.reset');
+Route::any('recovery-password', [CustomerController::class, 'recoveryView'])->name('password.reset');
+Route::any('recovery-password-action', [CustomerController::class, 'recoveryAction'])->name('password.reset.action');
+
 Route::prefix('crons/')->name('crons.')->controller(CronsController::class)->group(function () {
     Route::prefix('queues/')->name('queues.')->group(function () {
         Route::any('emails', 'sendEmailsJob')->name('emails');
@@ -207,7 +211,7 @@ Route::prefix('/area-cliente')->controller(CustomerController::class)->name('cus
     Route::get('/acessar', 'vLogin')->name('login');
     Route::post('/acessar', 'login')->name('login.action');
     Route::post('/register', 'register')->name('register');
-    Route::get('recuperar', 'recovery')->name('recovery');
+    Route::post('recuperar', 'recovery')->name('recovery');
     Route::middleware(['auth:customer'])->group(function () {
         Route::get('/sair', 'logOut')->name('logout');
         Route::get('/{page?}', 'index')->name('home');
