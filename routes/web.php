@@ -152,6 +152,7 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
         Route::prefix('clientes/')->controller(CustomersController::class)->name('customers.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::get('/ver/{id_customer}', 'viewCustomer')->name('view');
+            Route::post('/alterar-senha/{id_customer}', 'updatePassword')->name('update-password');
         });
 
         Route::get('/logout', [LoginController::class, 'logOut'])->name('logout');

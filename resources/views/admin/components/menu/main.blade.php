@@ -86,6 +86,21 @@
 
                 @endif
 
+                <div class="menu-item">
+                    <div class="menu-content pt-8 pb-2">
+                        <span class="menu-section text-muted text-uppercase fs-8 ls-1">Customers</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <a class="menu-link {{ (Route::is('admin.customers.*'))?'active':'' }}" href="{{ route('admin.customers.index') }}">
+                        <span class="menu-icon">
+                            <i class="bi bi-layers fs-3"></i>
+                        </span>
+                        <span class="menu-title">My Customers</span>
+                    </a>
+                </div>
+
                 @if (App\Services\PermissionService::checkHasPermission('categories_view') || App\Services\PermissionService::checkHasPermission('categories_create'))
                     <div class="menu-item">
                         <div class="menu-content pt-8 pb-2">
