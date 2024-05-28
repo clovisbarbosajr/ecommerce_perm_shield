@@ -13,30 +13,31 @@
                     <div class="shop-sidebar">
 
                         <!-- Category -->
-                        <h5 class="shop-tittle margin-bottom-30">category</h5>
-                        <ul class="shop-cate">
+                        <h5 class="shop-tittle margin-bottom-30" data-toggle="collapse" href="#collapse-category" role="button" aria-expanded="false" aria-controls="collapse-category">category</h5>
+                        <div class="collapse" id="collapse-category">
+                            <ul class="shop-cate">
+                                @foreach ($globalCategories as $categories)
+                                    <li>
+                                        <a href="{{ route('product.all') }}?category={{ $categories->category_slug }}">
+                                            {{ $categories->category_title }} <span></span>
+                                        </a>
+                                    </li>
+                                    @if ($categories->childs)
+                                        @foreach ($categories->childs as $child)
+                                            <li style="margin-left: 15px">
+                                                <a href="{{ route('product.all') }}?category={{ $child->category_slug }}">
+                                                    {{ $child->category_title }}
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    @endif
+                                @endforeach
 
-                            @foreach ($globalCategories as $categories)
-                                <li>
-                                    <a href="{{ route('product.all') }}?category={{ $categories->category_slug }}">
-                                        {{ $categories->category_title }} <span></span>
-                                    </a>
-                                </li>
-                                @if ($categories->childs)
-                                    @foreach ($categories->childs as $child)
-                                        <li style="margin-left: 15px">
-                                            <a href="{{ route('product.all') }}?category={{ $child->category_slug }}">
-                                                {{ $child->category_title }}
-                                            </a>
-                                        </li>
-                                    @endforeach
-                                @endif
-                            @endforeach
-
-                        </ul>
+                            </ul>
+                        </div>
 
                         @foreach ($globalproductAttr as $attr)
-                            <h5 class="shop-tittle margin-top-60 margin-bottom-30">{{ $attr->title }}</h5>
+                            <h5 class="shop-tittle margin-top-60 margin-bottom-30" data-toggle="collapse" href="#collapse-attr-{{Str::slug($attr->title)}}" role="button" aria-expanded="false" aria-controls="collapse-category">{{ $attr->title }}</h5>
                             @switch($attr->type)
                                 @case('color')
                                     {{-- <li><a href="#." style="background:#958170;"></a></li> --}}

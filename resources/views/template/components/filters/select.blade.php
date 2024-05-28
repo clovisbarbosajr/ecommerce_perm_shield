@@ -1,5 +1,5 @@
 {{-- <li><span class="margin-right-20">{{ $variation->title }}</span></li> --}}
-
+<div class="collapse" id="collapse-attr-{{Str::slug($variation->title)}}">
     @foreach ($options as $option)
         {{-- <option value="{{ $option->id_variation }}">{{ $option->variation_option_title }}</option> --}}
         <div class="form-check">
@@ -9,4 +9,4 @@
             </label>
         </div>
     @endforeach
-
+</div>
