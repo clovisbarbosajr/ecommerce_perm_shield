@@ -34,7 +34,7 @@ class MailToAdminJob implements ShouldQueue
      */
     public function handle()
     {
-        Mail::to(env('SAMPLES_EMAIL', 'samples@permshield.com'))
+        Mail::to('samples@permshield.com')
         ->send($this->email);
 
     }
