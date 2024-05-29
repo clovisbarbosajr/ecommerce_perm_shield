@@ -1,6 +1,6 @@
 <!-- Item -->
 
-<div class="col-md-4">
+<div class="col-md-4" style="height: 450px!important;">
     <div class="item">
     <!-- Item img -->
     <div class="item-img">
