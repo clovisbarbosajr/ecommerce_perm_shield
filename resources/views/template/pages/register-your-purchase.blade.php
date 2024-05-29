@@ -91,6 +91,25 @@
             </div>
         </section>
 
+        <section class="contact padding-top-100 padding-bottom-100">
+            <div class="container">
+                <div class="contact-form">
+                    <h5 class="text-center" style="font-size: 2.3em;">CLAIM FORM
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-12">
+
+                            <p>Need to report an issue with your product? We've got you covered. Please fill out the form below and trust us to handle your claim swiftly and professionally, so you can get back to what matters most. Your satisfaction is our priority, and we're here to ensure a smooth and stress-free experience.</p>
+
+                            <div class="row text-center" style="margin-top: 25px;">
+                                <a target="_blank" href="https://form.typeform.com/to/ahddHrJL" class="btn text-center">START A CLAIM</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         {{-- <section class="our-team our-team-small padding-top-150 padding-bottom-80">
             <div class="container">
                 <div class="row">
