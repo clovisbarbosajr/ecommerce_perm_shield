@@ -9,7 +9,7 @@
             <div class="row">
 
                 <!-- Shop SideBar -->
-                <div class="col-sm-3">
+                <div class="col-sm-12 col-md-3 col-lg-3">
                     <div class="shop-sidebar">
 
                         <!-- Category -->
@@ -53,47 +53,19 @@
                                 @default
                             @endswitch
                         @endforeach
-
-
-
                     </div>
                 </div>
 
                 <!-- Item Content -->
-                <div class="col-sm-9">
+                <div class="col-sm-12 col-md-9 col-lg-9">
                     <div class="item-display">
-                        {{-- <div class="row">
-                            <div class="col-xs-6"> <span class="product-num">Showing 1 - 10 of 30 products</span> </div>
 
-                            <!-- Products Select -->
-                            <div class="col-xs-6">
-                                <div class="pull-right">
-
-                                    <!-- Short By -->
-                                    <select class="selectpicker">
-                                        <option>Short By</option>
-                                        <option>Short By</option>
-                                        <option>Short By</option>
-                                    </select>
-                                    <!-- Filter By -->
-                                    <select class="selectpicker">
-                                        <option>Filter By</option>
-                                        <option>Short By</option>
-                                        <option>Short By</option>
-                                    </select>
-
-                                    <!-- GRID & LIST -->
-                                    <a href="#." class="grid-style"><i class="icon-grid"></i></a> <a href="#."
-                                        class="list-style"><i class="icon-list"></i></a>
-                                </div>
-                            </div>
-                        </div> --}}
                     </div>
 
                     <!-- Popular Item Slide -->
-                    <div class="papular-block row">
+                    <div class="papular-block row single-img-demos">
                         @foreach ($products as $key => $product)
-                        <div class="col-md-4" style="height: 400px!important;">
+                        <div class="col-md-4 col-sm-12" style="min-height: 450px!important;">
                             @component('template.components.products.product_loop', ['product' => $product])
                             @endcomponent
                         </div>

@@ -1909,6 +1909,7 @@ header .is-sticky .sticky .user-basket .dropdown-menu {
     font-size: 14px;
     margin: 0px;
     margin-top: 10px;
+    margin-bottom: 10px;
 }
 
 .papular-block .item-name a {
@@ -5204,6 +5205,17 @@ main {
     background-color: #1b1f49;
     width: 100vw;
     height: 15vh;
+}
+
+@media only screen and (max-width: 767px){
+    .custom-hero{
+        display: none;
+    }
+}
+@media only screen and (max-width: 1200px){
+    .custom-hero{
+        height: 17.5vh;
+    }
 }
 
 .custom-title {
