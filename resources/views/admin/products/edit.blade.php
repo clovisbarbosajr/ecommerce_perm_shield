@@ -268,32 +268,7 @@
             <div class="tab-pane fade" id="kt_ecommerce_add_product_advanced" role="tab-panel">
                 <div class="d-flex flex-column gap-7 gap-lg-10">
                     <!--begin::Inventory-->
-                    {{-- <div class="card card-flush py-4">
-                        <!--begin::Card header-->
-                        <div class="card-header">
-                            <div class="card-title">
-                                <h2>Slug</h2>
-                            </div>
-                        </div>
-                        <!--end::Card header-->
-                        <!--begin::Card body-->
-                        <div class="card-body pt-0">
-                            <!--begin::Input group-->
-                            <div class="mb-10 fv-row">
-                                <!--begin::Label-->
-                                <label class="required form-label">Slug</label>
-                                <!--end::Label-->
-                                <!--begin::Input-->
-                                <input type="text" name="slug" readonly class="form-control mb-2" placeholder="slug" value="{{ $productData->product_slug }}" />
-                                <!--end::Input-->
-                                <!--begin::Description-->
-                                <div class="text-muted fs-7">Será utilizado na url amigavel para pesquisa do produto.</div>
-                                <!--end::Description-->
-                            </div>
-                            <!--end::Input group-->
-                        </div>
-                        <!--end::Card header-->
-                    </div> --}}
+
                     <!--end::Inventory-->
                     <!--begin::Variations-->
                     <div class="card card-flush py-4">
@@ -346,6 +321,34 @@
                         <!--end::Card header-->
                     </div>
                     <!--end::Variations-->
+
+                    <div class="card card-flush py-4">
+                        <!--begin::Card header-->
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h2>Slug</h2>
+                            </div>
+                        </div>
+                        <!--end::Card header-->
+                        <!--begin::Card body-->
+                        <div class="card-body pt-0">
+                            <!--begin::Input group-->
+                            <div class="mb-10 fv-row">
+                                <!--begin::Label-->
+                                <label class="required form-label">Slug</label>
+                                <!--end::Label-->
+                                <!--begin::Input-->
+                                <input type="text" name="slug" readonly class="form-control mb-2" placeholder="slug" value="{{ $productData->product_slug }}" />
+                                <!--end::Input-->
+                                <!--begin::Description-->
+                                <div class="text-muted fs-7">It will be used in the friendly url to search for the product.</div>
+                                <!--end::Description-->
+                            </div>
+                            <!--end::Input group-->
+                        </div>
+                        <!--end::Card header-->
+                    </div>
+
                     <!--begin::Shipping-->
                     {{-- <div class="card card-flush py-4">
                         <!--begin::Card header-->

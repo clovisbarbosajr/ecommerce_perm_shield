@@ -37,7 +37,7 @@
                         </div>
 
                         @foreach ($globalproductAttr as $attr)
-                            <h5 class="shop-tittle margin-top-60 margin-bottom-30" data-toggle="collapse" href="#collapse-attr-{{Str::slug($attr->title)}}" role="button" aria-expanded="false" aria-controls="collapse-category">{{ $attr->title }}</h5>
+                            <h5 class="shop-tittle margin-top-20 margin-bottom-30" data-toggle="collapse" href="#collapse-attr-{{Str::slug($attr->title)}}" role="button" aria-expanded="false" aria-controls="collapse-category">{{ $attr->title }}</h5>
                             @switch($attr->type)
                                 @case('color')
                                     {{-- <li><a href="#." style="background:#958170;"></a></li> --}}
@@ -92,11 +92,9 @@
 
                     <!-- Popular Item Slide -->
                     <div class="papular-block row">
-                        @foreach ($products as $product)
-                            <div class="col-md-4">
-                                @component('template.components.products.product_loop', ['product' => $product])
-                                @endcomponent
-                            </div>
+                        @foreach ($products as $key => $product)
+                            @component('template.components.products.product_loop', ['product' => $product])
+                            @endcomponent
                         @endforeach
                         @csrf
                     </div>

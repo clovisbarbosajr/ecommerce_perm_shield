@@ -1,6 +1,7 @@
 <!-- Item -->
 
-<div class="item">
+<div class="col-md-4">
+    <div class="item">
     <!-- Item img -->
     <div class="item-img">
         @if (count($product->images) > 0)
@@ -38,4 +39,5 @@
         </a>
         <p>{{ $product->category->category_title }}</p>
     </div>
+</div>
 </div>
