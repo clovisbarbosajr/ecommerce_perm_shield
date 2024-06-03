@@ -31,54 +31,58 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @forelse ($saleProducts as $item)
-                                        <tr>
-                                            <td>
-                                                <div class="media">
-                                                    <!-- Media Image -->
-                                                    <div class="">
-                                                        <a href="#." class="">
-                                                            @if (count($item->productData->images) > 0)
-                                                                <img class="img-responsive" style=""
-                                                                    src="{{ asset('storage/' . $item->productData->images[0]->file) }}"
-                                                                    alt="">
-                                                            @else
-                                                                <img class="img-responsive" style=""
-                                                                    src="{{ asset('template/images/sem-imagem.png') }}" alt="">
-                                                            @endif
-                                                        </a>
-                                                    </div>
+                                    @forelse ($saleProducts as $key => $item)
+                                        @if (($key + 1) <= env('LIMIT_SAMPLES_TO_ORDER', 2))
 
-                                                    <!-- Item Name -->
-                                                    {{-- <div class="media-body">
-                                                        <div class="position-center-center">
-                                                            <h5>{{ $item->productData->product_title }}</h5>
-                                                            <p>{{ Str::words($item->productData->short_description, 10, '...') }}</p>
+                                            <tr>
+                                                <td>
+                                                    <div class="media">
+                                                        <!-- Media Image -->
+                                                        <div class="">
+                                                            <a href="#." class="">
+                                                                @if (count($item->productData->images) > 0)
+                                                                    <img class="img-responsive" style=""
+                                                                        src="{{ asset('storage/' . $item->productData->images[0]->file) }}"
+                                                                        alt="">
+                                                                @else
+                                                                    <img class="img-responsive" style=""
+                                                                        src="{{ asset('template/images/sem-imagem.png') }}" alt="">
+                                                                @endif
+                                                            </a>
                                                         </div>
-                                                    </div> --}}
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <h6>{{ $item->productData->product_title }}</h6>
-                                                <p>{{ Str::words($item->productData->short_description, 10, '...') }}</p>
-                                            </td>
-                                            <td>
-                                                {{-- <div class="position-center-center"> --}}
-                                                    <span class=""><small>$</small>0.00</span>
-                                                {{-- </div> --}}
-                                            </td>
-                                            <td>
-                                                {{-- <div class="position-center-center"> --}}
-                                                    <div class="quinty">
-                                                       1
+
+                                                        <!-- Item Name -->
+                                                        {{-- <div class="media-body">
+                                                            <div class="position-center-center">
+                                                                <h5>{{ $item->productData->product_title }}</h5>
+                                                                <p>{{ Str::words($item->productData->short_description, 10, '...') }}</p>
+                                                            </div>
+                                                        </div> --}}
                                                     </div>
-                                                {{-- </div> --}}
-                                            </td>
-                                            <td>
-                                                <button type="button" style="background-color:#142d7e; border: 0; color: #fff; padding: 5px;"  data-toggle="modal"
-                                                onclick="openModal('rate-product-{{ $item->productData->product_slug }}')">RATING</button>
-                                            </td>
-                                        </tr>
+                                                </td>
+                                                <td>
+                                                    <h6>{{ $item->productData->product_title }}</h6>
+                                                    <p>{{ Str::words($item->productData->short_description, 10, '...') }}</p>
+                                                </td>
+                                                <td>
+                                                    {{-- <div class="position-center-center"> --}}
+                                                        <span class=""><small>$</small>0.00</span>
+                                                    {{-- </div> --}}
+                                                </td>
+                                                <td>
+                                                    {{-- <div class="position-center-center"> --}}
+                                                        <div class="quinty">
+                                                        1
+                                                        </div>
+                                                    {{-- </div> --}}
+                                                </td>
+                                                <td>
+                                                    <button type="button" style="background-color:#142d7e; border: 0; color: #fff; padding: 5px;"  data-toggle="modal"
+                                                    onclick="openModal('rate-product-{{ $item->productData->product_slug }}')">RATING</button>
+                                                </td>
+                                            </tr>
+
+                                        @endif
                                     @empty
                                         <div class="alert alert-warning"></div>
                                     @endforelse
