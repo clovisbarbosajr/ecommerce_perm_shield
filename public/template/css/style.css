@@ -5276,3 +5276,13 @@ main {
         width: 95%;
     }
 }
+
+@media only screen and (max-width: 767px){
+    .nav-right{
+        margin-top: 25px!important;
+    }
+
+    .navbar-header button{
+        margin-top: 15px!important;
+    }
+}
