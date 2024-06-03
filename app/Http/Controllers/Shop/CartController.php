@@ -16,6 +16,7 @@ use App\Jobs\MailToAdminJob;
 use App\Jobs\MailToCustomerJob;
 use App\Mail\NewOrderToAdminMail;
 use App\Services\ZipCodeBaseService;
+use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 
@@ -50,8 +51,9 @@ class CartController extends Controller
             $variations = new Variation();
             $variationsHandled = $variations->handleVariationsToCart($request->variations);
 
-            if ($cart->count() >= env('LIMIT_SAMPLES_TO_ORDER', 2)) {
+            if (Cart::count() >= env('LIMIT_SAMPLES_TO_ORDER', 2)) {
                 throw new Exception('You can only add '.env('LIMIT_SAMPLES_TO_ORDER_TEXT', 'two').' samples to your request!');
+                return false;
             }
 
             $cartResponse = $cart->addToCart($request->id_product, $request->product_name, $request->product_qty, $request->product_price, $variationsHandled);

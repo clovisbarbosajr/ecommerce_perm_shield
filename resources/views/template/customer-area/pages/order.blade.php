@@ -20,96 +20,70 @@
                     <div class="box-dark">
                         <div class="box-body">
 
-                            <div class="shopping-cart text-center">
-                                <div class="cart-head">
-                                    <ul class="row">
-                                        <!-- PRODUCTS -->
-                                        <li class="col-sm-2 text-left">
-                                            <h6>PRODUCTS</h6>
-                                        </li>
-                                        <!-- NAME -->
-                                        <li class="col-sm-5 text-left">
-                                            <h6>NAME</h6>
-                                        </li>
-                                        <!-- PRICE -->
-                                        <li class="col-sm-2">
-                                            <h6>PRICE</h6>
-                                        </li>
-                                        <!-- QTY -->
-                                        <li class="col-sm-1">
-                                            <h6>QTY</h6>
-                                        </li>
-
-                                        <!-- TOTAL PRICE -->
-                                        <li class="col-sm-2">
-                                            <h6>RATING</h6>
-                                        </li>
-                                        {{-- <li class="col-sm-1"> </li> --}}
-                                    </ul>
-                                </div>
-
-                                @forelse ($saleProducts as $product)
-                                    <!-- Cart Details -->
-                                    <ul class="row cart-details">
-                                        <li class="col-sm-7">
-                                            <div class="media">
-                                                <!-- Media Image -->
-                                                <div class="media-left media-middle">
-                                                    <a href="#." class="item-img">
-                                                        @if (count($product->productData->images) > 0)
-                                                            <img class="media-object"
-                                                                src="{{ asset('storage/' . $product->productData->images[0]->file) }}"
-                                                                alt="">
-                                                        @else
-                                                            <img class="media-object"
-                                                                src="{{ asset('template/images/sem-imagem.png') }}"
-                                                                alt="">
-                                                        @endif
-                                                    </a>
-                                                </div>
-
-                                                <!-- Item Name -->
-                                                <div class="media-body">
-                                                    <div class="position-center-center">
-                                                        <h5>{{ $product->productData->product_title }}</h5>
+                            <table id="cart-table-custom" class="table table-responsive table-striped table-hover" style="margin: 0px 25px 0px 0px; overflow: scroll;">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" width="150px">PRODUCTS</th>
+                                        <th scope="col">NAME</th>
+                                        <th scope="col">PRICE</th>
+                                        <th scope="col">QTY</th>
+                                        <th scope="col">ACTION</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($saleProducts as $item)
+                                        <tr>
+                                            <td>
+                                                <div class="media">
+                                                    <!-- Media Image -->
+                                                    <div class="">
+                                                        <a href="#." class="">
+                                                            @if (count($item->productData->images) > 0)
+                                                                <img class="img-responsive" style=""
+                                                                    src="{{ asset('storage/' . $item->productData->images[0]->file) }}"
+                                                                    alt="">
+                                                            @else
+                                                                <img class="img-responsive" style=""
+                                                                    src="{{ asset('template/images/sem-imagem.png') }}" alt="">
+                                                            @endif
+                                                        </a>
                                                     </div>
+
+                                                    <!-- Item Name -->
+                                                    {{-- <div class="media-body">
+                                                        <div class="position-center-center">
+                                                            <h5>{{ $item->productData->product_title }}</h5>
+                                                            <p>{{ Str::words($item->productData->short_description, 10, '...') }}</p>
+                                                        </div>
+                                                    </div> --}}
                                                 </div>
-                                            </div>
-                                        </li>
-
-                                        <!-- PRICE -->
-                                        <li class="col-sm-2">
-                                            <div class="position-center-center"> <span
-                                                    class="price"><small>$</small>0.00</span> </div>
-                                        </li>
-
-                                        <!-- QTY -->
-                                        <li class="col-sm-1">
-                                            <div class="position-center-center">
-                                                <div class="quinty">
-                                                    <!-- QTY -->
-                                                    <select class="selectpicker" disabled>
-                                                        <option>1</option>
-                                                        <option>2</option>
-                                                        <option>3</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                        </li>
-
-                                        <!-- TOTAL PRICE -->
-                                        <li class="col-sm-2">
-                                            <div class="position-center-center">
-                                                <button type="button" class="btn btn-primary" data-toggle="modal"
-                                                    onclick="openModal('rate-product-{{ $product->productData->product_slug }}')">RATING</button>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                @empty
-                                    <div class="alert alert-danger">This order does not have any items :( <a
-                                            href="{{ route('home') }}">Order Now!</a></div>
-                                @endforelse
-                            </div>
+                                            </td>
+                                            <td>
+                                                <h6>{{ $item->productData->product_title }}</h6>
+                                                <p>{{ Str::words($item->productData->short_description, 10, '...') }}</p>
+                                            </td>
+                                            <td>
+                                                {{-- <div class="position-center-center"> --}}
+                                                    <span class=""><small>$</small>0.00</span>
+                                                {{-- </div> --}}
+                                            </td>
+                                            <td>
+                                                {{-- <div class="position-center-center"> --}}
+                                                    <div class="quinty">
+                                                       1
+                                                    </div>
+                                                {{-- </div> --}}
+                                            </td>
+                                            <td>
+                                                <button type="button" style="background-color:#142d7e; border: 0; color: #fff; padding: 5px;"  data-toggle="modal"
+                                                onclick="openModal('rate-product-{{ $item->productData->product_slug }}')">RATING</button>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <div class="alert alert-warning"></div>
+                                    @endforelse
+                                </tbody>
+                            </table>
 
                         </div>
                     </div>
