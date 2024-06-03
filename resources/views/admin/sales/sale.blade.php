@@ -395,46 +395,48 @@
                                         <tbody class="fw-bold text-gray-600">
                                             <!--begin::Products-->
                                             {{-- {{ dd($saleData) }} --}}
-                                            @foreach ($saleData->productsSale as $product)
-                                                <tr>
-                                                    <!--begin::Product-->
-                                                    <td>
-                                                        <div class="d-flex align-items-center">
-                                                            <!--begin::Thumbnail-->
-                                                            <a href="{{ route('product.single', $product->productData->product_slug) }}" target="_blank" class="symbol symbol-50px">
-                                                                @if (count($product->productData->images) > 0)
-                                                                    <span class="symbol-label" style="background-image:url({{ Storage::url($product->productData->images[0]->file) }});"></span>
-                                                                @else
-                                                                    <span class="symbol-label" style="background-image:url({{ asset('shop/images/products/no-image.png') }});"></span>
-                                                                @endif
-                                                            </a>
-                                                            <!--end::Thumbnail-->
-                                                            <!--begin::Title-->
-                                                            <div class="ms-5">
-                                                                <a href="{{ route('admin.products.edit', $product->productData->id) }}" target="_blank" class="fw-bolder text-gray-600 text-hover-primary">{{ $product->productData->product_title }}</a>
-                                                                @if ($product->product_variations)
-                                                                    @foreach (json_decode($product->product_variations) as $key => $value)
-                                                                    <div class="fs-7 text-muted">+ {!! $value !!}</div>
-                                                                    @endforeach
-                                                                @endif
+                                            @foreach ($saleData->productsSale as $key => $product)
+                                                @if (($key + 1) <= env('LIMIT_SAMPLES_TO_ORDER', 2))
+                                                    <tr>
+                                                        <!--begin::Product-->
+                                                        <td>
+                                                            <div class="d-flex align-items-center">
+                                                                <!--begin::Thumbnail-->
+                                                                <a href="{{ route('product.single', $product->productData->product_slug) }}" target="_blank" class="symbol symbol-50px">
+                                                                    @if (count($product->productData->images) > 0)
+                                                                        <span class="symbol-label" style="background-image:url({{ Storage::url($product->productData->images[0]->file) }});"></span>
+                                                                    @else
+                                                                        <span class="symbol-label" style="background-image:url({{ asset('shop/images/products/no-image.png') }});"></span>
+                                                                    @endif
+                                                                </a>
+                                                                <!--end::Thumbnail-->
+                                                                <!--begin::Title-->
+                                                                <div class="ms-5">
+                                                                    <a href="{{ route('admin.products.edit', $product->productData->id) }}" target="_blank" class="fw-bolder text-gray-600 text-hover-primary">{{ $product->productData->product_title }}</a>
+                                                                    @if ($product->product_variations)
+                                                                        @foreach (json_decode($product->product_variations) as $key => $value)
+                                                                        <div class="fs-7 text-muted">+ {!! $value !!}</div>
+                                                                        @endforeach
+                                                                    @endif
+                                                                </div>
+                                                                <!--end::Title-->
                                                             </div>
-                                                            <!--end::Title-->
-                                                        </div>
-                                                    </td>
-                                                    <!--end::Product-->
-                                                    <!--begin::SKU-->
-                                                    <td class="text-end">{{ $product->productData->id }}</td>
-                                                    <!--end::SKU-->
-                                                    <!--begin::Quantity-->
-                                                    <td class="text-end">{{ $product->product_qt }}</td>
-                                                    <!--end::Quantity-->
-                                                    <!--begin::Price-->
-                                                    <td class="text-end">{{ formatMoney(0, true) }}</td>
-                                                    <!--end::Price-->
-                                                    <!--begin::Total-->
-                                                    <td class="text-end">{{ formatMoney(0, true) }}</td>
-                                                    <!--end::Total-->
-                                                </tr>
+                                                        </td>
+                                                        <!--end::Product-->
+                                                        <!--begin::SKU-->
+                                                        <td class="text-end">{{ $product->productData->id }}</td>
+                                                        <!--end::SKU-->
+                                                        <!--begin::Quantity-->
+                                                        <td class="text-end">{{ $product->product_qt }}</td>
+                                                        <!--end::Quantity-->
+                                                        <!--begin::Price-->
+                                                        <td class="text-end">{{ formatMoney(0, true) }}</td>
+                                                        <!--end::Price-->
+                                                        <!--begin::Total-->
+                                                        <td class="text-end">{{ formatMoney(0, true) }}</td>
+                                                        <!--end::Total-->
+                                                    </tr>
+                                                @endif
                                             @endforeach
                                             <!--begin::Subtotal-->
                                             <tr>

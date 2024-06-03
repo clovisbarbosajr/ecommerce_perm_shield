@@ -33,7 +33,7 @@
                                 <tbody>
                                     @forelse ($saleProducts as $key => $item)
                                         @if (($key + 1) <= env('LIMIT_SAMPLES_TO_ORDER', 2))
-
+                                    
                                             <tr>
                                                 <td>
                                                     <div class="media">
