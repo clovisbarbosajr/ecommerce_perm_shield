@@ -76,7 +76,7 @@
                                     <a target="_blank" href="https://drive.google.com/file/d/1-UewmLU4hJBAkllbmlXh0D09khnk_sw5/view?usp=sharing ">One Plus Testing Results</a>
                                 </div>
                                 <div class="document-item">
-                                    <a target="_blank" href="https://drive.google.com/file/d/1dCkTVweaj_y0dvRTgT4eYWqlv54ybvvg/view?usp=sharing">XL Sell Sheet</a>
+                                    <a target="_blank" href="{{ asset('resources/xl-collection/XL-sellsheet.pdf') }}">XL Sell Sheet</a>
                                 </div>
                                 <div class="document-item">
                                     <a target="_blank" href="https://drive.google.com/file/d/1lcXpD2ivEyqeJrkUygjXnT08xdwZQD60/view?usp=sharing">XL Testing Results</a>
