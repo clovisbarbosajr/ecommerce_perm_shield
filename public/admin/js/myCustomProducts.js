@@ -289,5 +289,54 @@ const customP = {
         let specsArea = document.querySelector('#specs-area')
         let specsRow = document.querySelector('.models #spec-model-row').cloneNode(true)
         specsArea.appendChild(specsRow)
+    },
+    updateResource: async function (obj) {
+        let id = obj.getAttribute('data-resource-id')
+        let title = obj.value
+
+        let req = await fetch('/administrativo/produtos/resources/'+id+'/update', {
+            method:"POST",
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value,
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+            },
+            body: JSON.stringify({
+                title
+            })
+        })
+
+        let response = await req.json()
+
+        if (id == 'null') {
+            obj.setAttribute('data-spec-id', response.id)
+            let otherInput = obj.parentNode.parentNode.querySelectorAll('.col-5')[1].querySelector('input')
+            let trashbutton = obj.parentNode.parentNode.querySelector('.col-2').querySelector('button')
+            otherInput.setAttribute('data-spec-id', response.id)
+            trashbutton.setAttribute('data-spec-id', response.id)
+        }
+
+        toastr.success('The resource has been updated successfully!')
+    },
+    deleteResource: async function (obj) {
+        let id = obj.getAttribute('data-resource-id')
+
+        let req = await fetch('/administrativo/produtos/resources/'+id+'/remove', {
+            method:"POST",
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value,
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+            },
+            // body: JSON.stringify({
+            //     title
+            // })
+        })
+
+        let row = obj.parentNode.parentNode
+        row.remove()
+
+        toastr.success('The resource has been deleted successfully!')
+
     }
 }

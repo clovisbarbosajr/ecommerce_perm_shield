@@ -91,6 +91,9 @@
             <!--end:::Tab item-->
             <!--begin:::Tab item-->
             <li class="nav-item">
+                <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_add_product_resources">Resources</a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_add_product_advanced">Advanced</a>
             </li>
             <!--end:::Tab item-->
@@ -128,7 +131,7 @@
                             <!--begin::Input group-->
                             <div>
                                 <!--begin::Label-->
-                                <label class="form-label">Descrição</label>
+                                <label class="form-label">Description</label>
                                 <!--end::Label-->
                                 <!--begin::Editor-->
                                 <textarea name="description" class="form-control" cols="30" rows="10">{!! $productData->long_description !!}</textarea>
@@ -265,6 +268,66 @@
             <!--end::Tab pane-->
 
             <!--begin::Tab pane-->
+            <div class="tab-pane fade" id="kt_ecommerce_add_product_resources" role="tab-panel">
+                <div class="d-flex flex-column gap-7 gap-lg-10">
+                    <!--begin::Inventory-->
+
+                    <!--end::Inventory-->
+                    <!--begin::Variations-->
+                    <div class="card card-flush py-4">
+                        <!--begin::Card header-->
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h2>Resources</h2>
+                            </div>
+                        </div>
+                        <!--end::Card header-->
+                        <!--begin::Card body-->
+                        <div class="card-body pt-0">
+                            <!--begin::Input group-->
+                            <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
+                                <!--begin::Label-->
+                                <label class="form-label">Resource Files</label>
+                                <!--end::Label-->
+                                <div class="repeater-resource-area">
+
+                                    @foreach ($resources as $resource)
+                                        <div class="row mb-5">
+                                            <div class="col-8">
+                                                <input onblur="customP.updateResource(this)" type="text" value="{{ $resource->title }}" class="form-control" data-resource-id="{{$resource->id}}">
+                                            </div>
+                                            <div class="col-2">
+                                                @if (!$resource->uploaded_file)
+                                                    <a class="btn btn-primary" target="_blank" href="{{ asset('resources/'.$resource->file) }}">View File</a>
+                                                    @else
+                                                    <a class="btn btn-primary" target="_blank" href="{{ asset('storage/'.$resource->file) }}">View File</a>
+                                                @endif
+                                            </div>
+                                            <div class="col-2">
+                                                <button data-resource-id="{{$resource->id}}" onclick="customP.deleteResource(this); return false;" class="btn btn-danger" target="_blank">Remove File</button>
+                                            </div>
+                                        </div>
+                                    @endforeach
+
+                                    <div id="new_resource_area"></div>
+                                </div>
+
+                                {{-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+                                    Add Resource
+                                </button> --}}
+
+                                <a href="#" class="btn btn-primary er fs-6 px-8 py-4" data-bs-toggle="modal" data-bs-target="#kt_modal_bidding">Add Resource</a>
+
+                            </div>
+                            <!--end::Input group-->
+                        </div>
+                        <!--end::Card header-->
+                    </div>
+                    <!--end::Variations-->
+                </div>
+            </div>
+            <!--end::Tab pane-->
+            <!--begin::Tab pane-->
             <div class="tab-pane fade" id="kt_ecommerce_add_product_advanced" role="tab-panel">
                 <div class="d-flex flex-column gap-7 gap-lg-10">
                     <!--begin::Inventory-->
@@ -348,56 +411,6 @@
                         </div>
                         <!--end::Card header-->
                     </div>
-
-                    <!--begin::Shipping-->
-                    {{-- <div class="card card-flush py-4">
-                        <!--begin::Card header-->
-                        <div class="card-header">
-                            <div class="card-title">
-                                <h2>Envio</h2>
-                            </div>
-                        </div>
-                        <!--end::Card header-->
-                        <!--begin::Card body-->
-                        <div class="card-body pt-0">
-                            <!--begin::Shipping form-->
-                            <div id="" class="mt-10">
-                                <!--begin::Input group-->
-                                <div class="mb-10 fv-row">
-                                    <!--begin::Label-->
-                                    <label class="form-label">Peso</label>
-                                    <!--end::Label-->
-                                    <!--begin::Editor-->
-                                    <input type="text" name="weight" class="form-control mb-2" placeholder="Peso do produto" value="{{ $productData->weight }}" />
-                                    <!--end::Editor-->
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">Informe o peso do produto em quilogramas (kg).</div>
-                                    <!--end::Description-->
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Input group-->
-                                <div class="fv-row">
-                                    <!--begin::Label-->
-                                    <label class="form-label">Dimensões</label>
-                                    <!--end::Label-->
-                                    <!--begin::Input-->
-                                    <div class="d-flex flex-wrap flex-sm-nowrap gap-3">
-                                        <input type="number" name="width" class="form-control mb-2" placeholder="Largura (L)" value="{{ $productData->width }}" />
-                                        <input type="number" name="height" class="form-control mb-2" placeholder="Altura (A)" value="{{ $productData->height }}" />
-                                        <input type="number" name="length" class="form-control mb-2" placeholder="Comprimento (C)" value="{{ $productData->diameter }}" />
-                                    </div>
-                                    <!--end::Input-->
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">Informe as dimensões do produto em centimetros (cm).</div>
-                                    <!--end::Description-->
-                                </div>
-                                <!--end::Input group-->
-                            </div>
-                            <!--end::Shipping form-->
-                        </div>
-                        <!--end::Card header-->
-                    </div> --}}
-                    <!--end::Shipping-->
                 </div>
             </div>
             <!--end::Tab pane-->
@@ -418,6 +431,39 @@
     <!--end::Main column-->
 </form>
 
+
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Add Resource</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <form action="POST" action="{{ route('admin.products.resources.add') }}" id="resources_form">
+                @csrf
+                <input type="hidden" name="product_id" value="{{ $productData->id }}">
+                <div class="row">
+                    <div class="col-6">
+                        <label for="">Resource Title</label>
+                        <input type="text" required name="title" class="form-control" required>
+                    </div>
+                    <div class="col-6">
+                        <label for="">Resource File</label>
+                        <input type="file" required name="file" class="form-control" required>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button class="btn btn-info mt-8" onclick="document.querySelector('#resources_form').submit();return false;" >Add Resource</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
 
 <div class="models" style="display: none;">
@@ -467,11 +513,90 @@
     </div>
 </div>
 
+
+<!--begin::Modal - New Target-->
+<div class="modal fade" id="kt_modal_bidding" tabindex="-1" aria-hidden="true" style="height: 90vh; width: 50vw; margin-top: 50px;">
+    <!--begin::Modal dialog-->
+    <div class="modal-dialog modal-dialog-centered mw-650px">
+        <!--begin::Modal content-->
+        <div class="modal-content rounded">
+            <!--begin::Modal header-->
+            <div class="modal-header pb-0 border-0 justify-content-end">
+                <!--begin::Close-->
+                {{-- <div class="btn btn-sm btn-icon btn-active-color-primary" data-kt-modal-action-type="close">
+                    <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                    <span class="svg-icon svg-icon-1">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="currentColor" />
+                            <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="currentColor" />
+                        </svg>
+                    </span>
+                    <!--end::Svg Icon-->
+                </div> --}}
+                <!--end::Close-->
+            </div>
+            <!--begin::Modal header-->
+            <!--begin::Modal body-->
+            <div class="modal-body scroll-y px-10 px-lg-15 pt-0 pb-15">
+                <!--begin:Form-->
+                <form enctype="multipart/form-data" method="POST" action="{{ route('admin.products.resources.add') }}" id="resources_form" class="form" >
+                    <input type="hidden" name="id_product" value="{{ $productData->id }}">
+                    @csrf
+                    <!--begin::Heading-->
+                    <div class="mb-13 text-center">
+                        <!--begin::Title-->
+                        <h1 class="mb-3">New Resource</h1>
+                        <!--end::Title-->
+                        <!--begin::Description-->
+                        {{-- <div class="text-muted fw-semibold fs-5">If you need more info, please check
+                        <a href="#" class="fw-bold link-primary">Bidding Guidelines</a>.</div> --}}
+                        <!--end::Description-->
+                    </div>
+                    <!--end::Heading-->
+                    <!--begin::Input group-->
+
+                    <!--end::Input group-->
+                    <!--begin::Notice-->
+
+                    <div class="row mb-5">
+                        <div class="col-6">
+                            <label for="">Resource Title</label>
+                            <input type="text" required name="title" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label for="">Resource File</label>
+                            <input type="file" required name="file" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <!--end::Notice-->
+                    <!--begin::Actions-->
+                    <div class="text-center">
+
+                        <button type="submit" class="btn btn-primary" data-kt-modal-action-type="submit">
+                            <span class="indicator-label">Submit</span>
+                            <span class="indicator-progress">Please wait...
+                            <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+                        </button>
+                    </div>
+                    <!--end::Actions-->
+                </form>
+                <!--end:Form-->
+            </div>
+            <!--end::Modal body-->
+        </div>
+        <!--end::Modal content-->
+    </div>
+    <!--end::Modal dialog-->
+</div>
+<!--end::Modal - New Target-->
+
 <input type="hidden" id="id_product" name="id_product" value="{{$productData->id}}">
 
 @endsection
 
 @push('js')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-modal/2.2.6/js/bootstrap-modalmanager.min.js" integrity="sha512-/HL24m2nmyI2+ccX+dSHphAHqLw60Oj5sK8jf59VWtFWZi9vx7jzoxbZmcBeeTeCUc7z1mTs3LfyXGuBU32t+w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="{{ asset('admin/plugins/global/plugins.bundle.js') }}"></script>
     <script src="{{ asset('admin/js/scripts.bundle.js') }}"></script>
     <script src="{{ asset('admin/js/custom/apps/ecommerce/catalog/save-product.js') }}"></script>
@@ -483,6 +608,9 @@
 @endpush
 
 @push('css')
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-modal/2.2.6/css/bootstrap-modal-bs3patch.min.css" integrity="sha512-pZqJY6O1CmsoNXFQzpxc+DqTjVjZksnizgykkLSjj2FeM/KzZyVpy4E1FtX90FoU2Ka8X/nlo/7ebheSThd4Qg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link href="{{ asset('admin/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css"/>
     <link href="{{ asset('admin/css/mycss.css') }}" rel="stylesheet" type="text/css"/>
+
+		{{-- <link href="{{ asset('admin/css/style.bundle.css') }}" rel="stylesheet" type="text/css" /> --}}
 @endpush

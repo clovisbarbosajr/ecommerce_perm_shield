@@ -106,6 +106,12 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
                 Route::any('/{spec_id}/delete', 'deleteSpec');
             });
 
+            Route::prefix('resources/')->group(function() {
+                Route::post('{resource_id}/update', 'updateResource');
+                Route::post('{resource_id}/remove', 'removeResource');
+                Route::post('new', 'addResource')->name('resources.add');
+            });
+
             Route::prefix('variacao/')->group(function(){
                 Route::post('nova', 'newVariation');
                 Route::get('remover/{id_variation}', 'removeVariation');

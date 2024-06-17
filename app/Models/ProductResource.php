@@ -9,4 +9,11 @@ class ProductResource extends Model
 {
     use HasFactory;
     protected $table = 'products_resources';
+
+    protected $fillable = [
+        'id_product',
+        'title',
+        'file',
+        'uploaded_file',
+    ];
 }

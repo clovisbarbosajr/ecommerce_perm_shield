@@ -11,7 +11,9 @@ use App\Models\ProductImage;
 use Illuminate\Http\Request;
 use App\Services\PermissionService;
 use App\Http\Controllers\Controller;
+use App\Models\ProductResource;
 use App\Models\ProductSpec;
+use App\Models\Resource;
 use Illuminate\Support\Facades\Storage;
 
 class ProductsController extends Controller
@@ -73,7 +75,8 @@ class ProductsController extends Controller
         $data = [
             'categories' => $category->getAllCategories(),
             'productData' => $product->getProductsById($request->id_product),
-            'variations' => $variation->getVariations($request->id_product)
+            'variations' => $variation->getVariations($request->id_product),
+            'resources' => Resource::where('id_product', $request->id_product)->get()
         ];
 
         return view('admin.products.edit', $data);
@@ -232,4 +235,47 @@ class ProductsController extends Controller
 
         return $spec->delete();
     }
+
+    public function updateResource(Request $request)
+    {
+        $resource = ProductResource::find($request->resource_id);
+
+        if (!$resource) return false;
+
+        $resource->title = $request->title;
+        $resource->save();
+
+        return true;
+    }
+
+    public function removeResource(Request $request)
+    {
+        $resource = ProductResource::find($request->resource_id);
+
+        if (!$resource) return false;
+        $resource->delete();
+
+        return true;
+    }
+
+    public function addResource(Request $request)
+    {
+        $data = $request->only(['id_product', 'title']);
+
+        $upload = new Upload();
+
+        $upload = new Upload();
+// dd($request->file('file'));
+        //  $file = $upload->handleUpload($request->file('file'), 'resources', $request->product_id);
+
+        $file = Storage::disk('public')->put('upload_resources', $request->file('file'), 'public');
+
+        $data['file'] = $file;
+        $data['uploaded_file'] = true;
+
+        ProductResource::create($data);
+
+        return redirect()->back()->with('success', 'The resource has been addeded!');
+    }
 }
+
