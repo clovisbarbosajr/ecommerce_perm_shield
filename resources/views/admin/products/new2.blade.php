@@ -99,7 +99,7 @@
                     <option value="1">Yes</option>
                     <option value="0">Not Allow</option>
                 </select>
-                <div class="text-muted fs-7 mb-7">Add a category to the product.</div>
+                <div class="text-muted fs-7 mb-7">Allow sample to be added to cart</div>
             </div>
             <!--end::Card body-->
         </div>

@@ -95,7 +95,7 @@
                     <option value="1" {{ ($productData->allow_order === 1)?'selected':'' }}>Yes</option>
                     <option value="0" {{ ($productData->allow_order === 0)?'selected':'' }}>Not Allow</option>
                 </select>
-                <div class="text-muted fs-7 mb-7">Add a category to the product.</div>
+                <div class="text-muted fs-7 mb-7">Allow sample to be added to cart</div>
             </div>
             <!--end::Card body-->
         </div>
