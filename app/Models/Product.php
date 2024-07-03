@@ -25,7 +25,8 @@ class Product extends Model
         'width',
         'height',
         'diameter',
-        'weight'
+        'weight',
+        'allow_order'
     ];
 
     protected $with = ['images'];
@@ -43,7 +44,8 @@ class Product extends Model
             'width' => $data->width,
             'height' => $data->height,
             'diameter' => 0,
-            'weight' => $data->weight
+            'weight' => $data->weight,
+            'allow_order' => $data->allow_order
         ]);
     }
     public function updateProduct($productData, $id)
@@ -53,10 +55,11 @@ class Product extends Model
         $product->product_title = $productData->product_name;
         $product->long_description = $productData->description;
         $product->price = $productData->price;
-        $product->width = $productData->width;
-        $product->height = $productData->height;
-        $product->diameter = $productData->length;
-        $product->weight = $productData->weight;
+        // $product->width = $productData->width;
+        // $product->height = $productData->height;
+        // $product->diameter = $productData->length;
+        // $product->weight = $productData->weight;
+        $product->allow_order = $productData->allow_order;
         $product->save();
 
         return true;

@@ -74,6 +74,31 @@
             </div>
             <!--end::Card body-->
         </div>
+        <div class="card card-flush py-4">
+            <!--begin::Card header-->
+            <div class="card-header">
+                <!--begin::Card title-->
+                <div class="card-title">
+                    <h2>Allow Order</h2>
+                </div>
+                <!--end::Card title-->
+            </div>
+            <!--end::Card header-->
+            <!--begin::Card body-->
+            <div class="card-body pt-0">
+                <!--begin::Input group-->
+                <!--begin::Label-->
+                <label class="form-label">Allow add Cart?</label>
+                <!--end::Label-->
+                <!--begin::Select2-->
+                <select class="form-select mb-2" data-control="select2" data-placeholder="allow_order" name="allow_order">
+                    <option value="1" {{ ($productData->allow_order === 1)?'selected':'' }}>Yes</option>
+                    <option value="0" {{ ($productData->allow_order === 0)?'selected':'' }}>Not Allow</option>
+                </select>
+                <div class="text-muted fs-7 mb-7">Add a category to the product.</div>
+            </div>
+            <!--end::Card body-->
+        </div>
         <!--end::Category & tags-->
     </div>
     <!--end::Aside column-->
