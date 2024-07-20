@@ -116,7 +116,7 @@
 
                         <div class="row">
                             <a target="_blank" href="{{ asset('resources/comum/Care-and-Maintenance.pdf') }}"
-                                class="btn margin-top-20">Download Care and Maintenace</a>
+                                class="btn margin-top-20">Download Care and Maintenance</a>
                         </div>
 
                     </div>
