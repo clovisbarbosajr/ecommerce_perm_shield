@@ -48,37 +48,11 @@ class ProductController extends Controller
         $category = null;
         $catIds = [];
 
-        $builder = Product::query();
-
-        if (!empty($filters['category'])) {
-            $slug = Str::slug($filters['category']);
-            
-            $category = Category::with('childs')->where('category_slug', $slug)->first();
-
-            if ($category) {
-                $ids = $category->childs->map(function ($child) {
-                    return $child->id;
-                });
-
-                $ids->add($category->id);
-
-                $builder->whereIn('id_category', $ids->toArray());
-            }
-        }
-
-        unset($filters['category']);
-
-        $this->addFilters($builder, $filters);
-
-        $sql = Str::replaceArray('?', $builder->getBindings(), $builder->toSql());
-        // dd($sql);
-
-        // dd($builder->toSql());
-
+        $product = new Product();
+        $products = $product->getProducts();
         $data = [
-            'products' => $builder->get()
+            'products' => $products
         ];
-
         return view('template.products.all-products', $data);
     }
 

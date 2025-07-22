@@ -2,6 +2,21 @@
 
 @section('main')
 
+<!--begin::Tabs-->
+<ul class="nav nav-tabs mb-5" id="productTabs">
+    <li class="nav-item">
+        <a class="nav-link @if($status === 'published') active @endif" href="{{ route('admin.products.index', ['status' => 'published']) }}">
+            Published <span class="badge bg-success ms-1">{{ $publishedCount }}</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @if($status === 'archived') active @endif" href="{{ route('admin.products.index', ['status' => 'archived']) }}">
+            Archived <span class="badge bg-secondary ms-1">{{ $archivedCount }}</span>
+        </a>
+    </li>
+</ul>
+<!--end::Tabs-->
+
 <!--begin::Products-->
 <div class="card card-flush">
     <!--begin::Card body-->
@@ -17,7 +32,7 @@
                     <th class="text-end min-w-70px">Qty</th>
                     <th class="text-end min-w-100px">Price</th>
                     <th class="text-end min-w-100px">Status</th>
-                    {{-- <th class="text-end min-w-70px"></th> --}}
+                    <th class="text-end min-w-150px">Actions</th>
                 </tr>
                 <!--end::Table row-->
             </thead>
@@ -52,9 +67,12 @@
                         <td class="text-end pe-0" data-order="Published">
                             <div class="badge badge-light-success">Published</div>
                         </td>
-                        {{-- <td class="text-end">
-
-                        </td> --}}
+                        <td class="text-end">
+                            <!-- Actions: Delete only -->
+                            <button class="btn btn-icon btn-danger btn-sm" title="Delete" onclick="confirmDelete({{ $product->id }})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
                     </tr>
                 @empty
 
@@ -82,8 +100,38 @@
 <script src="{{ asset('admin/js/custom/utilities/modals/upgrade-plan.js') }}"></script>
 <script src="{{ asset('admin/js/custom/utilities/modals/create-app.js') }}"></script>
 <script src="{{ asset('admin/js/custom/utilities/modals/users-search.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function getCsrfToken() {
+        return document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+    }
+    function confirmDelete(id) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "This action cannot be undone!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                let form = document.createElement('form');
+                form.method = 'POST';
+                form.action = deleteRoute(id);
+                form.innerHTML = `<input type=\"hidden\" name=\"_token\" value=\"${getCsrfToken()}\">`;
+                document.body.appendChild(form);
+                form.submit();
+            }
+        })
+    }
+    function deleteRoute(id) {
+        // Gera a rota correta usando o helper do Laravel
+        return "{{ route('admin.products.softdelete', ['id' => 'ID_REPLACE']) }}".replace('ID_REPLACE', id);
+    }
+</script>
 @endpush
 
 @push('css')
-
+<meta name="csrf-token" content="{{ csrf_token() }}">
 @endpush

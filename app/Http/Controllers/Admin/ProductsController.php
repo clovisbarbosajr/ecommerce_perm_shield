@@ -26,8 +26,20 @@ class ProductsController extends Controller
 
         $product = new Product();
 
+        $status = $request->query('status', 'published');
+        if ($status === 'archived') {
+            $products = $product->getProducts(null, true)->where('is_archived', true)->values();
+        } else {
+            $products = $product->getProducts(null, false);
+        }
+        $archivedCount = $product->getProducts(null, true)->where('is_archived', true)->count();
+        $publishedCount = $product->getProducts(null, false)->count();
+
         $data = [
-            'products' => $product->getProducts()
+            'products' => $products,
+            'archivedCount' => $archivedCount,
+            'publishedCount' => $publishedCount,
+            'status' => $status
         ];
 
         return view('admin.products.index', $data);
@@ -72,9 +84,14 @@ class ProductsController extends Controller
         $product = new Product();
         $variation = new Variation();
 
+        $productData = $product->getProductsById($request->id_product, true);
+        if (!$productData) {
+            return redirect()->route('admin.products.index')->withErrors('Product not found or has been deleted.');
+        }
+
         $data = [
             'categories' => $category->getAllCategories(),
-            'productData' => $product->getProductsById($request->id_product),
+            'productData' => $productData,
             'variations' => $variation->getVariations($request->id_product),
             'resources' => Resource::where('id_product', $request->id_product)->get()
         ];
@@ -88,6 +105,8 @@ class ProductsController extends Controller
         if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
 
         $product = new Product();
+        // Salvar status de arquivado
+        $request['is_archived'] = ($request->status === 'archived') ? 1 : 0;
         $product->updateProduct($request, $id);
 
         return redirect()->back();
@@ -276,6 +295,36 @@ class ProductsController extends Controller
         ProductResource::create($data);
 
         return redirect()->back()->with('success', 'The resource has been addeded!');
+    }
+
+    // Excluir (soft delete)
+    public function softDeleteProduct(Request $request, $id)
+    {
+        $hasPermission = PermissionService::checkHasPermission('samples_edit');
+        if (!$hasPermission) return redirect()->back()->withErrors('Você não tem permissão para isso.');
+        $product = new Product();
+        $product->softDelete($id);
+        return redirect()->back()->with('success', 'Produto excluído com sucesso!');
+    }
+
+    // Arquivar
+    public function archiveProduct(Request $request, $id)
+    {
+        $hasPermission = PermissionService::checkHasPermission('samples_edit');
+        if (!$hasPermission) return redirect()->back()->withErrors('Você não tem permissão para isso.');
+        $product = new Product();
+        $product->archive($id);
+        return redirect()->back()->with('success', 'Produto arquivado com sucesso!');
+    }
+
+    // Desarquivar
+    public function unarchiveProduct(Request $request, $id)
+    {
+        $hasPermission = PermissionService::checkHasPermission('samples_edit');
+        if (!$hasPermission) return redirect()->back()->withErrors('Você não tem permissão para isso.');
+        $product = new Product();
+        $product->unarchive($id);
+        return redirect()->back()->with('success', 'Produto desarquivado com sucesso!');
     }
 }
 

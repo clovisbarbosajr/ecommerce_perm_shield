@@ -12,15 +12,15 @@ class PagesController extends Controller
     {
         switch ($request->page_slug) {
             case 'warranty-registration':
-                $data = [
-                    'products' => Product::where('id_category', 7)->orWhere('id_category', 8)->orWhere('id_category', 9)->get()
-                ];
+                $product = new \App\Models\Product();
+                $products = $product->getProducts();
+                return view('template.pages.home', ['products' => $products]);
                 break;
             case 'where-to-buy':
                 $data = [
                     'stores' => json_encode(Store::all())
                 ];
-                
+
                 break;
             default:
                 $data = [];

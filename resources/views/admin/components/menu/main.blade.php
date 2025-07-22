@@ -129,6 +129,21 @@
                     @endif
                 @endif
 
+                <div class="menu-item">
+                    <div class="menu-content pt-8 pb-2">
+                        <span class="menu-section text-muted text-uppercase fs-8 ls-1">Website</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <a class="menu-link {{ (Route::is('admin.sliders.*'))?'active':'' }}" href="{{ route('admin.sliders.index') }}">
+                        <span class="menu-icon">
+                            <i class="bi bi-images fs-3"></i>
+                        </span>
+                        <span class="menu-title">Homepage Sliders</span>
+                    </a>
+                </div>
+
                 @if (App\Services\PermissionService::checkHasPermission('samples_requests_view') || App\Services\PermissionService::checkHasPermission('samples_requests_edit'))
                     <div class="menu-item">
                         <div class="menu-content pt-8 pb-2">

@@ -18,7 +18,7 @@
                 <!--end::Card title-->
                 <!--begin::Card toolbar-->
                 <div class="card-toolbar">
-                    <div class="rounded-circle bg-success w-15px h-15px" id="kt_ecommerce_add_product_status"></div>
+                    <div class="rounded-circle @if(!$productData->is_archived) bg-success @else bg-warning @endif w-15px h-15px" id="kt_ecommerce_add_product_status"></div>
                 </div>
                 <!--begin::Card toolbar-->
             </div>
@@ -26,12 +26,10 @@
             <!--begin::Card body-->
             <div class="card-body pt-0">
                 <!--begin::Select2-->
-                <select class="form-select mb-2" data-control="select2" data-hide-search="true" data-placeholder="Select an option" id="kt_ecommerce_add_product_status_select">
+                <select class="form-select mb-2" data-control="select2" data-hide-search="true" data-placeholder="Select an option" id="kt_ecommerce_add_product_status_select" name="status">
                     <option></option>
-                    <option value="published" selected="selected">Published</option>
-                    {{-- <option value="draft">Draft</option>
-                    <option value="scheduled">Scheduled</option>
-                    <option value="inactive">Inactive</option> --}}
+                    <option value="published" {{ !$productData->is_archived ? 'selected' : '' }}>Published</option>
+                    <option value="archived" {{ $productData->is_archived ? 'selected' : '' }}>Archived</option>
                 </select>
                 <!--end::Select2-->
                 <!--begin::Description-->
@@ -100,6 +98,20 @@
             <!--end::Card body-->
         </div>
         <!--end::Category & tags-->
+
+        <!-- Danger Zone -->
+        <div class="danger-zone-container d-flex justify-content-center align-items-center mt-5 mb-5">
+            <div class="danger-zone-box p-6 p-md-10 text-center">
+                <div class="mb-3">
+                    <i class="bi bi-exclamation-triangle-fill text-danger fs-1"></i>
+                </div>
+                <h2 class="fw-bold text-danger mb-2">Danger Zone</h2>
+                <p class="mb-4 fs-5 text-gray-800">Deleting a product is <span class="fw-bold">irreversible</span>.<br>The product will be hidden from all listings and cannot be restored.</p>
+                <button class="btn btn-danger btn-lg px-5 py-3 fw-bold shadow-danger-zone" style="font-size:1.2rem;" onclick="confirmDelete({{ $productData->id }})">
+                    <i class="bi bi-trash me-2"></i>Delete Product
+                </button>
+            </div>
+        </div>
     </div>
     <!--end::Aside column-->
     <!--begin::Main column-->
@@ -541,13 +553,9 @@
 
 <!--begin::Modal - New Target-->
 <div class="modal fade" id="kt_modal_bidding" tabindex="-1" aria-hidden="true" style="height: 90vh; width: 50vw; margin-top: 50px;">
-    <!--begin::Modal dialog-->
     <div class="modal-dialog modal-dialog-centered mw-650px">
-        <!--begin::Modal content-->
         <div class="modal-content rounded">
-            <!--begin::Modal header-->
             <div class="modal-header pb-0 border-0 justify-content-end">
-                <!--begin::Close-->
                 {{-- <div class="btn btn-sm btn-icon btn-active-color-primary" data-kt-modal-action-type="close">
                     <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
                     <span class="svg-icon svg-icon-1">
@@ -558,30 +566,14 @@
                     </span>
                     <!--end::Svg Icon-->
                 </div> --}}
-                <!--end::Close-->
             </div>
-            <!--begin::Modal header-->
-            <!--begin::Modal body-->
             <div class="modal-body scroll-y px-10 px-lg-15 pt-0 pb-15">
-                <!--begin:Form-->
                 <form enctype="multipart/form-data" method="POST" action="{{ route('admin.products.resources.add') }}" id="resources_form" class="form" >
                     <input type="hidden" name="id_product" value="{{ $productData->id }}">
                     @csrf
-                    <!--begin::Heading-->
                     <div class="mb-13 text-center">
-                        <!--begin::Title-->
                         <h1 class="mb-3">New Resource</h1>
-                        <!--end::Title-->
-                        <!--begin::Description-->
-                        {{-- <div class="text-muted fw-semibold fs-5">If you need more info, please check
-                        <a href="#" class="fw-bold link-primary">Bidding Guidelines</a>.</div> --}}
-                        <!--end::Description-->
                     </div>
-                    <!--end::Heading-->
-                    <!--begin::Input group-->
-
-                    <!--end::Input group-->
-                    <!--begin::Notice-->
 
                     <div class="row mb-5">
                         <div class="col-6">
@@ -594,8 +586,6 @@
                         </div>
                     </div>
 
-                    <!--end::Notice-->
-                    <!--begin::Actions-->
                     <div class="text-center">
 
                         <button type="submit" class="btn btn-primary" data-kt-modal-action-type="submit">
@@ -604,15 +594,10 @@
                             <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
                         </button>
                     </div>
-                    <!--end::Actions-->
                 </form>
-                <!--end:Form-->
             </div>
-            <!--end::Modal body-->
         </div>
-        <!--end::Modal content-->
     </div>
-    <!--end::Modal dialog-->
 </div>
 <!--end::Modal - New Target-->
 
@@ -621,21 +606,80 @@
 @endsection
 
 @push('js')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-modal/2.2.6/js/bootstrap-modalmanager.min.js" integrity="sha512-/HL24m2nmyI2+ccX+dSHphAHqLw60Oj5sK8jf59VWtFWZi9vx7jzoxbZmcBeeTeCUc7z1mTs3LfyXGuBU32t+w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="{{ asset('admin/plugins/global/plugins.bundle.js') }}"></script>
-    <script src="{{ asset('admin/js/scripts.bundle.js') }}"></script>
-    <script src="{{ asset('admin/js/custom/apps/ecommerce/catalog/save-product.js') }}"></script>
-    <script src="{{ asset('admin/js/widgets.bundle.js') }}"></script>
-    <script src="{{ asset('admin/js/myCustomProducts.js') }}"></script>
-    <script>
-        customP.init()
-    </script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirmDelete(id) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "This action cannot be undone!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                let form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/admin/produtos/excluir/' + id;
+                form.innerHTML = `@csrf`;
+                document.body.appendChild(form);
+                form.submit();
+            }
+        })
+    }
+    // Status select confirmation
+    document.addEventListener('DOMContentLoaded', function() {
+        const statusSelect = document.getElementById('kt_ecommerce_add_product_status_select');
+        if(statusSelect) {
+            statusSelect.addEventListener('change', function(e) {
+                if (e.target.value === 'archived') {
+                    e.preventDefault();
+                    Swal.fire({
+                        title: 'Archive Product?',
+                        text: 'This product will be hidden from all listings.',
+                        icon: 'question',
+                        showCancelButton: true,
+                        confirmButtonColor: '#6c757d',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Yes, archive!'
+                    }).then((result) => {
+                        if (!result.isConfirmed) {
+                            // Revert to published
+                            statusSelect.value = 'published';
+                        }
+                    });
+                }
+            });
+        }
+    });
+</script>
 @endpush
 
 @push('css')
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-modal/2.2.6/css/bootstrap-modal-bs3patch.min.css" integrity="sha512-pZqJY6O1CmsoNXFQzpxc+DqTjVjZksnizgykkLSjj2FeM/KzZyVpy4E1FtX90FoU2Ka8X/nlo/7ebheSThd4Qg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="{{ asset('admin/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css"/>
-    <link href="{{ asset('admin/css/mycss.css') }}" rel="stylesheet" type="text/css"/>
-
-		{{-- <link href="{{ asset('admin/css/style.bundle.css') }}" rel="stylesheet" type="text/css" /> --}}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<style>
+.danger-zone-container {
+    min-height: 220px;
+}
+.danger-zone-box {
+    background: #fff5f5;
+    border: 2px solid #dc3545;
+    border-radius: 1rem;
+    box-shadow: 0 4px 24px 0 rgba(220,53,69,0.10);
+    max-width: 480px;
+    width: 100%;
+}
+.shadow-danger-zone {
+    box-shadow: 0 2px 12px 0 rgba(220,53,69,0.25) !important;
+    transition: box-shadow 0.2s;
+}
+.shadow-danger-zone:hover {
+    box-shadow: 0 4px 32px 0 rgba(220,53,69,0.35) !important;
+}
+@media (max-width: 600px) {
+    .danger-zone-box { padding: 2rem 0.5rem; }
+    .btn-danger { width: 100%; }
+}
+</style>
 @endpush

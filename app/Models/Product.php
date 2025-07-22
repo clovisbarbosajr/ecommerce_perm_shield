@@ -60,6 +60,9 @@ class Product extends Model
         // $product->diameter = $productData->length;
         // $product->weight = $productData->weight;
         $product->allow_order = $productData->allow_order;
+        if (isset($productData->is_archived)) {
+            $product->is_archived = $productData->is_archived;
+        }
         $product->save();
 
         return true;
@@ -81,42 +84,44 @@ class Product extends Model
             ->get();
     }
 
-    public function getProducts($id_category = null)
+    public function getProducts($id_category = null, $includeArchived = false)
     {
-        if ($id_category == null) {
-            $products = $this::all();
-        } elseif ($id_category > 0) {
-            $products = $this::where('id_category', $id_category)
-                ->get();
+        $query = $this::where('is_deleted', false);
+        if (!$includeArchived) {
+            $query = $query->where('is_archived', false);
         }
-
+        if ($id_category !== null) {
+            $query = $query->where('id_category', $id_category);
+        }
+        $products = $query->get();
         for ($q=0;$q<count($products);$q++) {
             $products[$q]->images = $this->getProductImages($products[$q]->id);
         }
-
         return $products;
     }
 
-    public function getProductBySlug($slug)
+    public function getProductBySlug($slug, $includeArchived = false)
     {
         $variation = new Variation();
-
-        $product = $this::where('product_slug', $slug)
-            ->first();
-        $product->images = $this->getProductImages($product->id);
-        $product->variations = $variation->getVariations($product->id);
-
+        $query = $this::where('product_slug', $slug)->where('is_deleted', false);
+        if (!$includeArchived) {
+            $query = $query->where('is_archived', false);
+        }
+        $product = $query->first();
+        if ($product) {
+            $product->images = $this->getProductImages($product->id);
+            $product->variations = $variation->getVariations($product->id);
+        }
         return $product;
-
     }
 
-    public function getProductsById($id_product)
+    public function getProductsById($id_product, $includeArchived = false)
     {
-        $variation = new Variation();
-
-        $product = $this::find($id_product);
-        // $product->images = $this->getProductImages($product->id);
-
+        $query = $this::where('id', $id_product)->where('is_deleted', false);
+        if (!$includeArchived) {
+            $query = $query->where('is_archived', false);
+        }
+        $product = $query->first();
         return $product;
     }
 
@@ -172,5 +177,41 @@ class Product extends Model
     public function ratings(): HasMany
     {
         return $this->hasMany(ProductRating::class, 'id_product', 'id');
+    }
+
+    // Soft delete
+    public function softDelete($id)
+    {
+        $product = $this::find($id);
+        if ($product) {
+            $product->is_deleted = true;
+            $product->save();
+            return true;
+        }
+        return false;
+    }
+
+    // Arquivar
+    public function archive($id)
+    {
+        $product = $this::find($id);
+        if ($product) {
+            $product->is_archived = true;
+            $product->save();
+            return true;
+        }
+        return false;
+    }
+
+    // Desarquivar
+    public function unarchive($id)
+    {
+        $product = $this::find($id);
+        if ($product) {
+            $product->is_archived = false;
+            $product->save();
+            return true;
+        }
+        return false;
     }
 }

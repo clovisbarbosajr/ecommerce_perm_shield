@@ -135,34 +135,35 @@
                 </div>
                 <!--end::Body-->
                 <!-- begin::Footer-->
-                <div class="d-flex flex-stack flex-wrap mt-lg-20 pt-13">
-                    @if (App\Services\PermissionService::checkHasPermission('warranty_change_status'))
-                        <!-- begin::Actions-->
-                        <div class="my-1 me-5">
-                            <a href="{{ route('admin.warranty.change-status', ['new_status' => 'in-proccess', 'request_id' => $warranty->id]) }}" type="button" class="btn btn-warning my-1 me-12">Mark to In Proccess</a>
-                            <a href="{{ route('admin.warranty.change-status', ['new_status' => 'finished', 'request_id' => $warranty->id]) }}" type="button" class="btn btn-success my-1 me-12">Mark to Finished</a>
-                            <a href="{{ route('admin.warranty.change-status', ['new_status' => 'rejected', 'request_id' => $warranty->id]) }}" type="button" class="btn btn-danger my-1 me-12">Mark to rejected</a>
-                        </div>
-                        <!-- end::Actions-->
-                    @endif
-                    @if ($warranty->status == 'finished' && App\Services\PermissionService::checkHasPermission('warranty_view_certificate'))
-                        <!-- begin::Action-->
-                        <a target="_blank" href="{{ route('admin.warranty.issue-certificate', $warranty->id) }}" class="btn btn-primary my-1">
-                            View Certificate
-                        </a>
-                        <!-- end::Action-->
-                    @endif
-
-                    @if ($warranty->status !== 'finished' && App\Services\PermissionService::checkHasPermission('warranty_issue_certificate'))
-                        <!-- begin::Action-->
-                        <a target="_blank" href="{{ route('admin.warranty.issue-certificate', $warranty->id) }}" class="btn btn-primary my-1">
-                            Issue Certificate
-                        </a>
-                        <!-- end::Action-->
-                    @endif
-                    {{-- <a target="_blank" onclick="return confirm('Are you sure you want to delete this certificate?')" href="{{route('admin.warranty.trash', [$warranty->id])  }}"class="btn btn-danger my-1">
-                        Delete
-                    </a> --}}
+                <div class="d-flex flex-stack flex-wrap mt-lg-20 pt-13 justify-content-center">
+                    <div class="btn-group flex-wrap gap-2" role="group" aria-label="Warranty Actions">
+                        @if (App\Services\PermissionService::checkHasPermission('warranty_view'))
+                            <a href="{{ route('admin.warranty.edit', $warranty->id) }}" class="btn btn-primary">
+                                <i class="fa fa-edit me-1"></i> Edit
+                            </a>
+                        @endif
+                        @if (App\Services\PermissionService::checkHasPermission('warranty_change_status'))
+                            <a href="{{ route('admin.warranty.change-status', ['new_status' => 'in-proccess', 'request_id' => $warranty->id]) }}" class="btn btn-warning">
+                                <i class="fa fa-hourglass-half me-1"></i> In Process
+                            </a>
+                            <a href="{{ route('admin.warranty.change-status', ['new_status' => 'finished', 'request_id' => $warranty->id]) }}" class="btn btn-success">
+                                <i class="fa fa-check me-1"></i> Finished
+                            </a>
+                            <a href="{{ route('admin.warranty.change-status', ['new_status' => 'rejected', 'request_id' => $warranty->id]) }}" class="btn btn-danger">
+                                <i class="fa fa-times me-1"></i> Rejected
+                            </a>
+                        @endif
+                        @if ($warranty->status == 'finished' && App\Services\PermissionService::checkHasPermission('warranty_view_certificate'))
+                            <a target="_blank" href="{{ route('admin.warranty.issue-certificate', $warranty->id) }}" class="btn btn-info">
+                                <i class="fa fa-file-pdf me-1"></i> View Certificate
+                            </a>
+                        @endif
+                        @if ($warranty->status !== 'finished' && App\Services\PermissionService::checkHasPermission('warranty_issue_certificate'))
+                            <a target="_blank" href="{{ route('admin.warranty.issue-certificate', $warranty->id) }}" class="btn btn-secondary">
+                                <i class="fa fa-certificate me-1"></i> Issue Certificate
+                            </a>
+                        @endif
+                    </div>
                 </div>
                 <!-- end::Footer-->
             </div>
@@ -170,9 +171,179 @@
         </div>
     </div>
     <!--end::Products-->
-@endsection
+
+    <!--begin::Warranty Notes Sidebar-->
+    <style>
+        #warranty-notes-sidebar {
+            position: fixed; top: 80px; right: 0; width: 370px; max-width: 100vw;
+            height: calc(100vh - 100px); background: #fff; z-index: 1000;
+            display: flex; flex-direction: column;
+            box-shadow: -2px 0 16px rgba(0,0,0,0.12); border-radius: 12px 0 0 12px;
+            transition: right 0.3s, visibility 0.3s, opacity 0.3s;
+        }
+        #warranty-notes-sidebar.closed {
+            right: -370px; visibility: hidden; opacity: 0;
+        }
+        #notes-list {background: #f8f9fa; min-height: 120px;}
+        .note-bubble {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 10px 16px;
+            margin-bottom: 2px;
+            max-width: 85%;
+            word-break: break-word;
+            position: relative;
+        }
+        .note-row {display: flex; align-items: flex-end; margin-bottom: 18px;}
+        .note-avatar {
+            width: 36px; height: 36px; border-radius: 50%; background: #e3e6ef; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #6c757d; margin-right: 10px;
+        }
+        .note-meta {font-size: 11px; color: #b0b8c9; margin-top: 2px;}
+        .note-attachment {
+            display: inline-flex; align-items: center; margin-top: 6px;
+        }
+        .note-attachment img {max-width: 80px; max-height: 60px; border-radius: 6px; margin-right: 6px;}
+        .note-attachment i {font-size: 15px; margin-right: 4px;}
+        #note-form textarea {resize: none; min-height: 48px;}
+        #note-form .btn-primary {border-radius: 8px; font-weight: 600; padding: 7px 18px;}
+        #warranty-notes-sidebar .border-bottom {border-bottom: 2px solid #e3e6ef!important;}
+        #notes-fab {
+            position: fixed; bottom: 24px; right: 24px; z-index: 1100;
+            width: 56px; height: 56px; border-radius: 50%; background: #0d6efd; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.18); font-size: 28px; cursor: pointer; border: none;
+            transition: background 0.2s;
+        }
+        #notes-fab:hover {background: #0b5ed7;}
+        @media (max-width: 500px) {
+            #warranty-notes-sidebar, #warranty-notes-sidebar.closed {width: 100vw; right: -100vw;}
+        }
+    </style>
+    <button id="notes-fab" title="Show Notes" style="display:none;"><i class="fa fa-comments"></i></button>
+    <div id="warranty-notes-sidebar">
+        <div class="border-bottom px-4 py-3 bg-light d-flex align-items-center justify-content-between" style="border-radius:12px 0 0 0;">
+            <span class="fw-bold text-primary"><i class="fa fa-comments me-2"></i>Notes</span>
+            <button type="button" id="close-notes-sidebar" class="btn btn-sm btn-light ms-auto" style="border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;"><i class="fa fa-times"></i></button>
+        </div>
+        <div id="notes-list" class="flex-grow-1 overflow-auto px-4 py-3">
+            <div class="text-center text-muted mt-5">Loading notes...</div>
+        </div>
+        <form id="note-form" class="border-top p-3 bg-white" enctype="multipart/form-data" autocomplete="off">
+            <div class="mb-2">
+                <textarea name="text" class="form-control" rows="2" placeholder="Add a note..." maxlength="1000"></textarea>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <input type="file" name="attachment" class="form-control form-control-sm" style="max-width:180px;" accept=".pdf,.jpg,.jpeg,.png,.gif,.doc,.docx,.xls,.xlsx">
+                <button type="submit" class="btn btn-primary btn-sm ms-auto shadow">
+                    <i class="fa fa-paper-plane"></i> Send
+                </button>
+            </div>
+        </form>
+    </div>
+    <!--end::Warranty Notes Sidebar-->
 
 @push('js')
+<script>
+const warrantyId = {{ $warranty->id }};
+const notesList = document.getElementById('notes-list');
+const noteForm = document.getElementById('note-form');
+const notesSidebar = document.getElementById('warranty-notes-sidebar');
+const notesFab = document.getElementById('notes-fab');
+const closeNotesSidebar = document.getElementById('close-notes-sidebar');
+
+function isImage(filename) {
+    return (/(jpg|jpeg|png|gif)$/i).test(filename);
+}
+
+function formatUSDateTime(dateStr) {
+    const d = new Date(dateStr);
+    const pad = n => n.toString().padStart(2, '0');
+    return `${pad(d.getMonth()+1)}/${pad(d.getDate())}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function renderNotes(notes) {
+    if (!notes.length) {
+        notesList.innerHTML = '<div class="text-center text-muted mt-5">No notes yet.</div>';
+        return;
+    }
+    notesList.innerHTML = notes.map(note => {
+        let attachmentHtml = '';
+        if (note.attachment) {
+            if (isImage(note.attachment)) {
+                attachmentHtml = `<div class='note-attachment'><img src='/storage/${note.attachment}' alt='attachment' /><a href='/storage/${note.attachment}' target='_blank'><i class='fa fa-paperclip'></i>View</a></div>`;
+            } else {
+                attachmentHtml = `<div class='note-attachment'><i class='fa fa-paperclip'></i><a href='/storage/${note.attachment}' target='_blank'>Download</a></div>`;
+            }
+        }
+        return `
+        <div class="note-row">
+            <div class="note-avatar"><i class="fa fa-user"></i></div>
+            <div class="note-bubble">
+                ${note.text ? note.text.replace(/</g, '&lt;').replace(/>/g, '&gt;') : ''}
+                ${attachmentHtml ? `<div class='mt-2'>${attachmentHtml}</div>` : ''}
+                <div class="note-meta">${formatUSDateTime(note.created_at)}</div>
+            </div>
+        </div>
+        `;
+    }).join('');
+    notesList.scrollTop = notesList.scrollHeight;
+}
+
+function fetchNotes() {
+    fetch(`/admin/warranty/${warrantyId}/notes`)
+        .then(r => r.json())
+        .then(renderNotes)
+        .catch(() => { notesList.innerHTML = '<div class="text-danger text-center mt-5">Failed to load notes.</div>'; });
+}
+
+noteForm.addEventListener('submit', function(e) {
+    const fileInput = noteForm.querySelector('input[type=file]');
+    if (fileInput && fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const allowed = [
+            'application/pdf',
+            'image/jpeg', 'image/png', 'image/gif',
+            'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        ];
+        if (!allowed.includes(file.type)) {
+            alert('Only PDF, JPG, PNG, GIF, Word, Excel files are allowed.');
+            e.preventDefault();
+            return;
+        }
+    }
+    e.preventDefault();
+    const formData = new FormData(noteForm);
+    fetch(`/admin/warranty/${warrantyId}/notes`, {
+        method: 'POST',
+        body: formData,
+        headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content }
+    })
+    .then(r => r.json())
+    .then(note => {
+        noteForm.reset();
+        fetchNotes();
+    });
+});
+
+function showSidebar() {
+    notesSidebar.classList.remove('closed');
+    notesFab.style.display = 'none';
+}
+function hideSidebar() {
+    notesSidebar.classList.add('closed');
+    notesFab.style.display = 'flex';
+}
+
+if (notesFab) {
+    notesFab.addEventListener('click', showSidebar);
+}
+if (closeNotesSidebar) {
+    closeNotesSidebar.addEventListener('click', hideSidebar);
+}
+
+fetchNotes();
+setInterval(fetchNotes, 10000); // Atualiza a cada 10s
+</script>
 @endpush
 
 @push('css')

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Shop;
 
 use App\Models\Product;
 use App\Models\Category;
+use App\Models\Slider;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\TestsController;
@@ -14,16 +15,14 @@ class HomeController extends Controller
     public function index(Request $request)
     {
 
+        $productModel = new Product();
         if ($request->product_slug && !in_array($request->product_slug, ['produto', 'pages'])) {
-
-            $product = Product::where('product_slug', $request->product_slug)->first();
-
+            $product = $productModel->getProductBySlug($request->product_slug);
             if ($product) {
                 $data = [
                     'product' => $product,
-                    'mainProducts' => $product->getProductsRelateds($product->id_category, 4) // Products relateds
+                    'mainProducts' => $productModel->getProductsRelateds($product->id_category, 4)
                 ];
-
                 return view('template.products.single', $data);
             }
         }
@@ -46,20 +45,12 @@ class HomeController extends Controller
             return $areaCliente->index();
         }
 
-        $builder = Product::query();
-
-        $category = Category::with('childs')->where('category_slug', 'luxury-pinyl-planks')->first();
-
-        $ids = $category->childs->map(function ($child) {
-            return $child->id;
-        });
-
-        $ids->add($category->id);
-
-        $builder->whereIn('id_category', $ids->toArray());
+        $products = $productModel->getProducts();
+        $sliders = Slider::orderBy('position')->get();
 
         $data = [
-            'products' => $builder->get()
+            'products' => $products,
+            'sliders' => $sliders
         ];
 
         return view('template.home', $data);

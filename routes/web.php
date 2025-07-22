@@ -83,6 +83,8 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
         Route::prefix('warranty/')->controller(WarrantyController::class)->name('warranty.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::get('{warranty_id}', 'view')->name('view');
+            Route::get('edit/{warranty_id}', 'edit')->name('edit');
+            Route::post('update/{warranty_id}', 'update')->name('update');
             Route::get('delete/{warranty_id}', 'delete')->name('trash');
             Route::get('issue-certificate/{request_id}', 'issueCertificate')->name('issue-certificate');
             Route::get('change-status/{request_id}/{new_status}', 'changeStatus')->name('change-status');
@@ -123,6 +125,11 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
                 Route::post('editar/{id_option}', 'editOption');
                 Route::post('remover/', 'removeOption');
             });
+
+            // Rotas para soft delete, arquivar e desarquivar
+            Route::post('/excluir/{id}', 'softDeleteProduct')->name('softdelete');
+            Route::post('/arquivar/{id}', 'archiveProduct')->name('archive');
+            Route::post('/desarquivar/{id}', 'unarchiveProduct')->name('unarchive');
         });
 
         Route::prefix('categorias/')->controller(AdminCategoriesController::class)->name('categories.')->group(function() {
@@ -159,6 +166,15 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::get('/ver/{id_customer}', 'viewCustomer')->name('view');
             Route::post('/alterar-senha/{id_customer}', 'updatePassword')->name('update-password');
+        });
+
+        Route::prefix('sliders/')->controller(\App\Http\Controllers\Admin\SlidersController::class)->name('sliders.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->name('store');
+            Route::post('/reorder', 'reorder')->name('reorder');
+            Route::get('/{slider}', 'show')->name('show');
+            Route::post('/{slider}/update', 'update')->name('update');
+            Route::post('/{slider}/delete', 'destroy')->name('destroy');
         });
 
         Route::get('/logout', [LoginController::class, 'logOut'])->name('logout');
@@ -267,3 +283,11 @@ Route::fallback(function () {
 });
 
 Route::any('/email-test', [TestsController::class, 'emailTest']);
+
+// Warranty Notes (AJAX)
+Route::prefix('admin/warranty/{warranty_id}/notes')->controller(\App\Http\Controllers\Admin\WarrantyNoteController::class)->group(function() {
+    Route::get('/', 'list');
+    Route::post('/', 'store');
+});
+
+
