@@ -288,6 +288,7 @@ Route::any('/email-test', [TestsController::class, 'emailTest']);
 Route::prefix('admin/warranty/{warranty_id}/notes')->controller(\App\Http\Controllers\Admin\WarrantyNoteController::class)->group(function() {
     Route::get('/', 'list');
     Route::post('/', 'store');
+    Route::delete('/{note_id}', 'destroy'); // Adicionada rota para deletar nota
 });
 
 

@@ -214,8 +214,33 @@
             transition: background 0.2s;
         }
         #notes-fab:hover {background: #0b5ed7;}
+        #notes-fab i {
+            color: #fff !important;
+        }
         @media (max-width: 500px) {
             #warranty-notes-sidebar, #warranty-notes-sidebar.closed {width: 100vw; right: -100vw;}
+        }
+        /* Context menu customizado para notas */
+        #warranty-notes-context-menu {
+            position: fixed;
+            z-index: 2000;
+            display: none;
+            min-width: 140px;
+            background: #fff;
+            border: 1px solid #e3e6ef;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            padding: 6px 0;
+        }
+        #warranty-notes-context-menu .context-menu-item {
+            padding: 8px 18px;
+            cursor: pointer;
+            font-size: 15px;
+            color: #333;
+            transition: background 0.15s;
+        }
+        #warranty-notes-context-menu .context-menu-item:hover {
+            background: #f1f3f9;
         }
     </style>
     <button id="notes-fab" title="Show Notes" style="display:none;"><i class="fa fa-comments"></i></button>
@@ -239,9 +264,13 @@
             </div>
         </form>
     </div>
+    <div id="warranty-notes-context-menu">
+        <div class="context-menu-item" id="context-menu-delete">Delete note</div>
+    </div>
     <!--end::Warranty Notes Sidebar-->
 
 @push('js')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 const warrantyId = {{ $warranty->id }};
 const notesList = document.getElementById('notes-list');
@@ -257,8 +286,15 @@ function isImage(filename) {
 function formatUSDateTime(dateStr) {
     const d = new Date(dateStr);
     const pad = n => n.toString().padStart(2, '0');
-    return `${pad(d.getMonth()+1)}/${pad(d.getDate())}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    let hours = d.getHours();
+    const minutes = pad(d.getMinutes());
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12; // 0 => 12
+    return `${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(hours)}:${minutes} ${ampm}`;
 }
+
+let contextMenuNoteId = null;
 
 function renderNotes(notes) {
     if (!notes.length) {
@@ -274,8 +310,9 @@ function renderNotes(notes) {
                 attachmentHtml = `<div class='note-attachment'><i class='fa fa-paperclip'></i><a href='/storage/${note.attachment}' target='_blank'>Download</a></div>`;
             }
         }
+        // Adiciona data-note-id para cada nota
         return `
-        <div class="note-row">
+        <div class="note-row" data-note-id="${note.id}">
             <div class="note-avatar"><i class="fa fa-user"></i></div>
             <div class="note-bubble">
                 ${note.text ? note.text.replace(/</g, '&lt;').replace(/>/g, '&gt;') : ''}
@@ -286,6 +323,15 @@ function renderNotes(notes) {
         `;
     }).join('');
     notesList.scrollTop = notesList.scrollHeight;
+
+    // Adiciona listener para context menu em cada nota
+    notesList.querySelectorAll('.note-row').forEach(row => {
+        row.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            contextMenuNoteId = this.getAttribute('data-note-id');
+            showContextMenu(e.pageX, e.pageY);
+        });
+    });
 }
 
 function fetchNotes() {
@@ -340,6 +386,62 @@ if (notesFab) {
 if (closeNotesSidebar) {
     closeNotesSidebar.addEventListener('click', hideSidebar);
 }
+
+// Context menu
+const contextMenu = document.getElementById('warranty-notes-context-menu');
+const contextMenuDelete = document.getElementById('context-menu-delete');
+
+document.addEventListener('click', function(e) {
+    if (contextMenu.style.display === 'block') {
+        contextMenu.style.display = 'none';
+    }
+});
+
+document.addEventListener('scroll', function() {
+    if (contextMenu.style.display === 'block') {
+        contextMenu.style.display = 'none';
+    }
+}, true);
+
+function showContextMenu(x, y) {
+    contextMenu.style.display = 'block';
+    contextMenu.style.left = x + 'px';
+    contextMenu.style.top = y + 'px';
+}
+
+contextMenuDelete.addEventListener('click', function() {
+    if (!contextMenuNoteId) return;
+    Swal.fire({
+        title: 'Delete note',
+        text: 'Are you sure you want to delete this note?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Delete',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+    }).then((result) => {
+        if (result.isConfirmed) {
+            fetch(`/admin/warranty/${warrantyId}/notes/${contextMenuNoteId}`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content
+                }
+            })
+            .then(r => r.json())
+            .then(resp => {
+                if (resp.success) {
+                    fetchNotes();
+                    Swal.fire('Deleted!', 'The note has been deleted.', 'success');
+                } else {
+                    Swal.fire('Error', resp.error || 'Error deleting note.', 'error');
+                }
+            });
+        }
+        contextMenu.style.display = 'none';
+        contextMenuNoteId = null;
+    });
+});
 
 fetchNotes();
 setInterval(fetchNotes, 10000); // Atualiza a cada 10s

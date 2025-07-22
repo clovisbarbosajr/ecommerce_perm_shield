@@ -28,4 +28,18 @@ class WarrantyNoteController extends Controller
         $note = WarrantyNote::create($data);
         return response()->json($note);
     }
+
+    public function destroy($warranty_id, $note_id)
+    {
+        $note = WarrantyNote::where('warranty_id', $warranty_id)->where('id', $note_id)->first();
+        if (!$note) {
+            return response()->json(['error' => 'Nota não encontrada.'], 404);
+        }
+        // Remove o arquivo de anexo se existir
+        if ($note->attachment) {
+            \Storage::disk('public')->delete($note->attachment);
+        }
+        $note->delete();
+        return response()->json(['success' => true]);
+    }
 }
