@@ -115,9 +115,12 @@ class Product extends Model
         return $product;
     }
 
-    public function getProductsById($id_product, $includeArchived = false)
+    public function getProductsById($id_product, $includeArchived = false, $allowDeleted = false)
     {
-        $query = $this::where('id', $id_product)->where('is_deleted', false);
+        $query = $this::where('id', $id_product);
+        if (!$allowDeleted) {
+            $query = $query->where('is_deleted', false);
+        }
         if (!$includeArchived) {
             $query = $query->where('is_archived', false);
         }

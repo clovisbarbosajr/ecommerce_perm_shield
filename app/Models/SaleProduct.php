@@ -37,7 +37,8 @@ class SaleProduct extends Model
             ->get();
 
         for ($q=0;$q<count($saleProducts);$q++) {
-            $saleProducts[$q]['productData'] = $product->getProductsById($saleProducts[$q]->product_id);
+            // Permite buscar produtos mesmo excluídos ou arquivados
+            $saleProducts[$q]['productData'] = $product->getProductsById($saleProducts[$q]->product_id, true, true);
         }
 
         return $saleProducts;
