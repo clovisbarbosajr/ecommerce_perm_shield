@@ -65,7 +65,11 @@
                             <span class="fw-bolder text-dark">{{ formatMoney($product->price, true) }}</span>
                         </td>
                         <td class="text-end pe-0" data-order="Published">
-                            <div class="badge badge-light-success">Published</div>
+                            @if(isset($product->is_archived) && $product->is_archived)
+                                <div class="badge badge-light-warning">Archived</div>
+                            @else
+                                <div class="badge badge-light-success">Published</div>
+                            @endif
                         </td>
                         <td class="text-end">
                             <!-- Actions: Delete only -->
