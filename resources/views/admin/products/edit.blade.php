@@ -107,9 +107,9 @@
                 </div>
                 <h2 class="fw-bold text-danger mb-2">Danger Zone</h2>
                 <p class="mb-4 fs-5 text-gray-800">Deleting a product is <span class="fw-bold">irreversible</span>.<br>The product will be hidden from all listings and cannot be restored.</p>
-                <button class="btn btn-danger btn-lg px-5 py-3 fw-bold shadow-danger-zone" style="font-size:1.2rem;" onclick="confirmDelete({{ $productData->id }})">
+                <a href="#" onclick="confirmDelete({{ $productData->id }}); return false;" class="btn btn-danger btn-lg px-5 py-3 fw-bold shadow-danger-zone" style="font-size:1.2rem;">
                     <i class="bi bi-trash me-2"></i>Delete Product
-                </button>
+                </a>
             </div>
         </div>
     </div>
@@ -610,23 +610,19 @@
 <script>
     function confirmDelete(id) {
         Swal.fire({
-            title: 'Are you sure?',
-            text: "This action cannot be undone!",
+            title: 'Tem certeza?',
+            text: "Esta ação não pode ser desfeita!",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#d33',
             cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Yes, delete it!'
+            confirmButtonText: 'Sim, excluir!',
+            cancelButtonText: 'Cancelar'
         }).then((result) => {
             if (result.isConfirmed) {
-                let form = document.createElement('form');
-                form.method = 'POST';
-                form.action = '/admin/produtos/excluir/' + id;
-                form.innerHTML = `@csrf`;
-                document.body.appendChild(form);
-                form.submit();
+                window.location.href = '/administrativo/produtos/excluir/' + id;
             }
-        })
+        });
     }
     // Status select confirmation
     document.addEventListener('DOMContentLoaded', function() {
@@ -635,20 +631,9 @@
             statusSelect.addEventListener('change', function(e) {
                 if (e.target.value === 'archived') {
                     e.preventDefault();
-                    Swal.fire({
-                        title: 'Archive Product?',
-                        text: 'This product will be hidden from all listings.',
-                        icon: 'question',
-                        showCancelButton: true,
-                        confirmButtonColor: '#6c757d',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes, archive!'
-                    }).then((result) => {
-                        if (!result.isConfirmed) {
-                            // Revert to published
-                            statusSelect.value = 'published';
-                        }
-                    });
+                    alert('Este produto será arquivado e ficará oculto das listagens.');
+                    // Reverte para published caso o usuário cancele
+                    statusSelect.value = 'published';
                 }
             });
         }

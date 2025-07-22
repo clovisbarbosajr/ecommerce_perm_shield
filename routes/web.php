@@ -127,7 +127,7 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
             });
 
             // Rotas para soft delete, arquivar e desarquivar
-            Route::post('/excluir/{id}', 'softDeleteProduct')->name('softdelete');
+            Route::get('/excluir/{id}', 'softDeleteProduct')->name('softdelete');
             Route::post('/arquivar/{id}', 'archiveProduct')->name('archive');
             Route::post('/desarquivar/{id}', 'unarchiveProduct')->name('unarchive');
         });
