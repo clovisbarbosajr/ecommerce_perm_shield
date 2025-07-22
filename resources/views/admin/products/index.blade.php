@@ -102,9 +102,6 @@
 <script src="{{ asset('admin/js/custom/utilities/modals/users-search.js') }}"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-    function getCsrfToken() {
-        return document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-    }
     function confirmDelete(id) {
         Swal.fire({
             title: 'Are you sure?',
@@ -113,21 +110,13 @@
             showCancelButton: true,
             confirmButtonColor: '#d33',
             cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Yes, delete it!'
+            confirmButtonText: 'Yes, delete!',
+            cancelButtonText: 'Cancel'
         }).then((result) => {
             if (result.isConfirmed) {
-                let form = document.createElement('form');
-                form.method = 'POST';
-                form.action = deleteRoute(id);
-                form.innerHTML = `<input type=\"hidden\" name=\"_token\" value=\"${getCsrfToken()}\">`;
-                document.body.appendChild(form);
-                form.submit();
+                window.location.href = '/administrativo/produtos/excluir/' + id;
             }
-        })
-    }
-    function deleteRoute(id) {
-        // Gera a rota correta usando o helper do Laravel
-        return "{{ route('admin.products.softdelete', ['id' => 'ID_REPLACE']) }}".replace('ID_REPLACE', id);
+        });
     }
 </script>
 @endpush
