@@ -13,7 +13,7 @@
                         <li data-transition="random" data-slotamount="7" data-masterspeed="300" data-saveperformance="off">
                             <!-- MAIN IMAGE -->
                             <img src="{{ asset('storage/' . $slider->image) }}" alt="slider"
-                                data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat">
+                                data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat" loading="lazy">
                             <!-- LAYERS -->
 
                             <!-- LAYER NR. 1 - Small Text -->
@@ -56,7 +56,7 @@
                         <li data-transition="random" data-slotamount="7" data-masterspeed="300" data-saveperformance="off">
                             <!-- MAIN IMAGE -->
                             <img src="{{ asset('template/images/banners/pismo-banner.png') }}" alt="slider"
-                                data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat">
+                                data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat" loading="lazy">
                             <!-- LAYERS -->
 
                             <!-- LAYER NR. 1 -->
@@ -92,9 +92,9 @@
 
         <section class="cultur-block" style="margin-bottom: 50px;">
             <ul>
-                <li> <img src="{{ asset('template/images/subslider/subslider-1.png') }}" alt=""> </li>
-                <li> <img src="{{ asset('template/images/subslider/subslider-2.png') }}" alt=""> </li>
-                <li> <img src="{{ asset('template/images/subslider/subslider-3.jpg') }}" alt=""> </li>
+                <li> <img src="{{ asset('template/images/subslider/subslider-1-red.jpg') }}" alt="" loading="lazy"> </li>
+                <li> <img src="{{ asset('template/images/subslider/subslider-2-red.jpg') }}" alt="" loading="lazy"> </li>
+                <li> <img src="{{ asset('template/images/subslider/subslider-3-red.jpg') }}" alt="" loading="lazy"> </li>
             </ul>
 
             <!-- Culture Text -->
@@ -124,7 +124,7 @@
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <a href="{{ route('product.all') }}?category=lite-collection">
                                 <img src="{{ asset('template/images/collections/lite.jpg') }}" style="width: 100%;"
-                                    alt="">
+                                    alt="" loading="lazy">
                             </a>
                             <h5><a href="{{ route('product.all') }}?category=lite-collection">LITE COLLECTION</a></h5>
                         </div>
@@ -133,7 +133,7 @@
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <a href="{{ route('product.all') }}?category=one-plus-collection">
                                 <img src="{{ asset('template/images/collections/one-plus.jpg') }}" style="width: 100%;"
-                                    alt="">
+                                    alt="" loading="lazy">
                             </a>
                             <h5><a href="{{ route('product.all') }}?category=one-plus-collection">ONE PLUS COLLECTION</a>
                             </h5>
@@ -143,7 +143,7 @@
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <a href="{{ route('product.all') }}?category=xl-collection">
                                 <img src="{{ asset('template/images/collections/xl.jpg') }}" style="width: 100%;"
-                                    alt="">
+                                    alt="" loading="lazy">
                             </a>
                             <h5><a href="{{ route('product.all') }}?category=xl-collection">XL COLLECTION</a></h5>
                         </div>
@@ -167,8 +167,8 @@
                 <!-- Popular Item Slide -->
                 <div class="arrival-block">
                     <div class="item">
-                        <img class="img-1" src="{{ asset('template/images/store-images/White.jpg') }}" alt="">
-                        <img class="img-2" src="{{ asset('template/images/store-images/White.jpg') }}" alt="">
+                        <img class="img-1" src="{{ asset('template/images/store-images/White-red.jpg') }}" alt="" loading="lazy">
+                        <img class="img-2" src="{{ asset('template/images/store-images/White-red.jpg') }}" alt="" loading="lazy">
                         <div class="overlay">
 
                         </div>
@@ -178,8 +178,8 @@
                     </div>
 
                     <div class="item">
-                        <img class="img-1" src="{{ asset('template/images/store-images/Tan.jpg') }}" alt="">
-                        <img class="img-2" src="{{ asset('template/images/store-images/Tan.jpg') }}" alt="">
+                        <img class="img-1" src="{{ asset('template/images/store-images/Tan-red.jpg') }}" alt="" loading="lazy">
+                        <img class="img-2" src="{{ asset('template/images/store-images/Tan-red.jpg') }}" alt="" loading="lazy">
                         <div class="overlay">
 
                         </div>
@@ -189,8 +189,8 @@
                     </div>
 
                     <div class="item">
-                        <img class="img-1" src="{{ asset('template/images/store-images/Grey.jpg') }}" alt="">
-                        <img class="img-2" src="{{ asset('template/images/store-images/Grey.jpg') }}" alt="">
+                        <img class="img-1" src="{{ asset('template/images/store-images/Grey-red.jpg') }}" alt="" loading="lazy">
+                        <img class="img-2" src="{{ asset('template/images/store-images/Grey-red.jpg') }}" alt="" loading="lazy">
                         <div class="overlay">
 
                         </div>
@@ -200,8 +200,8 @@
                     </div>
 
                     <div class="item">
-                        <img class="img-1" src="{{ asset('template/images/store-images/Brown.jpg') }}" alt="">
-                        <img class="img-2" src="{{ asset('template/images/store-images/Brown.jpg') }}" alt="">
+                        <img class="img-1" src="{{ asset('template/images/store-images/Brown-red.jpg') }}" alt="" loading="lazy">
+                        <img class="img-2" src="{{ asset('template/images/store-images/Brown-red.jpg') }}" alt="" loading="lazy">
                         <div class="overlay">
 
                         </div>
@@ -211,8 +211,8 @@
                     </div>
 
                     <div class="item">
-                        <img class="img-1" src="{{ asset('template/images/store-images/Black.jpg') }}" alt="">
-                        <img class="img-2" src="{{ asset('template/images/store-images/Black.jpg') }}" alt="">
+                        <img class="img-1" src="{{ asset('template/images/store-images/Black-red.jpg') }}" alt="" loading="lazy">
+                        <img class="img-2" src="{{ asset('template/images/store-images/Black-red.jpg') }}" alt="" loading="lazy">
                         <div class="overlay">
 
                         </div>
@@ -271,8 +271,8 @@
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <a target="_blank" href="{{ route('pages.all', 'visualizer') }}">
-                                <img src="{{ asset('template/images/view-in-my-room.jpg') }}" style="width: 100%;"
-                                    alt="">
+                                <img src="{{ asset('template/images/view-in-my-room-red.jpg') }}" style="width: 100%;"
+                                    alt="" loading="lazy">
                             </a>
                             <h5><a target="_blank" href="{{ route('pages.all', 'visualizer') }}">View In My Room</a></h5>
                         </div>
@@ -280,7 +280,7 @@
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <a href="{{ route('product.all') }}">
-                                <img src="{{ asset('template/images/order-my-samples.jpg') }}" style="width: 100%;"
+                                <img src="{{ asset('template/images/order-my-samples-red.jpg') }}" style="width: 100%;"
                                     alt="">
                             </a>
                             <h5><a href="{{ route('product.all') }}">Order My Samples</a></h5>
@@ -289,7 +289,7 @@
                     <div class="col-sm-4">
                         <div style="display: flex; flex-direction: column; align-items: center;">
                             <a href="{{ route('product.all') }}?category=stairs">
-                                <img src="{{ asset('template/images/stair-renewal.jpg') }}" style="width: 100%;"
+                                <img src="{{ asset('template/images/stair-renewal-red.jpg') }}" style="width: 100%;"
                                     alt="">
                             </a>
                             <h5><a href="{{ route('product.all') }}?category=stairs">Stair Renewal</a></h5>

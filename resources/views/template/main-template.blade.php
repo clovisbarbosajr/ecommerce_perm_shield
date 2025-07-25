@@ -10,20 +10,9 @@
     <title>Permshield - Luxury Flooring</title>
 
     <!-- SLIDER REVOLUTION 4.x CSS SETTINGS -->
-    <link rel="stylesheet" type="text/css" href="{{ asset('template/rs-plugin/css/settings.css') }}" media="screen" />
-
-    <!-- Bootstrap Core CSS -->
-    <link href="{{ asset('template/css/bootstrap.min.css') }}" rel="stylesheet">
 
     <!-- Custom CSS -->
-    <link href="{{ asset('template/css/font-awesome.min.css') }}" rel="stylesheet" type="text/css">
-    <link href="{{ asset('template/css/ionicons.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('template/css/main.css') }}" rel="stylesheet">
-    <link href="{{ asset('template/css/style.css') }}" rel="stylesheet">
-    <link href="{{ asset('template/css/responsive.css') }}" rel="stylesheet">
-
-    <!-- JavaScripts -->
-    <script src="{{ asset('template/js/modernizr.js') }}"></script>
+    <link href="{{ mix('css/template.css') }}" rel="stylesheet">
 
     <!-- Online Fonts -->
     <link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
@@ -66,6 +55,11 @@
             }
         }
     </style>
+
+    <link rel="preload" as="style" href="{{ mix('css/app.css') }}">
+    <link rel="stylesheet" href="{{ mix('css/app.css') }}">
+    <link rel="preload" as="style" href="{{ mix('css/template.css') }}">
+    <link rel="stylesheet" href="{{ mix('css/template.css') }}">
 
     @stack('css')
 
@@ -215,19 +209,18 @@
         const cart_url = '{{ URL::to('/carrinho') }}'
         let base_site_storage = '{{ URL::to('/') }}/storage/'
     </script>
-    <script src="{{ asset('template/js/jquery-1.11.3.min.js') }}"></script>
-    <script src="{{ asset('template/js/bootstrap.min.js') }}"></script>
-    <script src="{{ asset('template/js/own-menu.js') }}"></script>
-    <script src="{{ asset('template/js/jquery.lighter.js') }}"></script>
-    <script src="{{ asset('template/js/owl.carousel.min.js') }}"></script>
-
-    <!-- SLIDER REVOLUTION 4.x SCRIPTS  -->
-    <script type="text/javascript" src="{{ asset('template/rs-plugin/js/jquery.tp.t.min.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('template/rs-plugin/js/jquery.tp.min.js') }}"></script>
-    <script src="{{ asset('template/js/main.js') }}"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"
-        integrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="{{ mix('js/manifest.js') }}" defer></script>
+    <script src="{{ mix('js/app.js') }}" defer></script>
+    <script src="{{ mix('js/template.js') }}" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('img').forEach(img => {
+                if (!img.hasAttribute('loading')) {
+                    img.setAttribute('loading', 'lazy');
+                }
+            });
+        });
+    </script>
     {{-- <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
     <div class="elfsight-app-08d7cebc-b5f9-47d8-be84-e72de24ac035" data-elfsight-app-lazy></div> --}}
 
