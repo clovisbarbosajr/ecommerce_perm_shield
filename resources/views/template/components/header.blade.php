@@ -5,7 +5,7 @@
 
             <!-- Logo -->
             <div class="logo"> <a href="{{ route('home') }}"><img class="img-responsive"
-                        src="{{ asset('template/images/logos/logo-light.png') }}" alt="" style="width:180px;"></a>
+                        src="{{ asset('template/images/logos/logo-reduzida.png') }}" alt="" style="width:180px;"></a>
             </div>
             <nav class="navbar ownmenu">
                 <div class="navbar-header">

@@ -46,7 +46,7 @@
                                     style="z-index: 8;">
                                     <a href="{{ $slider->action }}" class="btn" target="{{ $slider->target }}"
                                         style="background-color: #1b1f49;">
-                                        See More
+                                        {{ $slider->button_text ?: 'See More' }}
                                     </a>
                                 </div>
                             @endif

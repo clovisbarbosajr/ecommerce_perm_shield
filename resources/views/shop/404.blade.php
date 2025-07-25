@@ -43,7 +43,7 @@
 <body>
     <div class="header">
         <a href="{{ route('home') }}">
-            <img class="logo" src="{{ asset('template/images/logos/logo-light.png') }}" alt="">
+            <img class="logo" src="{{ asset('template/images/logos/logo-reduzida.png') }}" alt="">
         </a>
     </div>
     <div class="cont">

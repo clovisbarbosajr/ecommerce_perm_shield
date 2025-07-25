@@ -58,6 +58,11 @@
                             {{ $slider->target === '_blank' ? 'New Tab' : 'Same Tab' }}
                         </span>
                     </div>
+
+                    <div class="mb-2">
+                        <strong>Button Text:</strong>
+                        <p class="text-muted mb-1">{{ Str::limit($slider->button_text, 50) }}</p>
+                    </div>
                 </div>
                 <div class="card-footer">
                     <div class="btn-group w-100" role="group">
@@ -120,6 +125,11 @@
                 <option value="_self">Same tab</option>
                 <option value="_blank">New tab</option>
               </select>
+              <div class="invalid-feedback">This field is required</div>
+            </div>
+            <div class="col-md-12">
+              <label class="form-label">Button Text <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" name="button_text" placeholder="Enter button text (e.g., Shop Now)" required>
               <div class="invalid-feedback">This field is required</div>
             </div>
             <div class="col-md-12" id="campoImagem">
@@ -331,6 +341,7 @@ window.editarSlider = function(sliderId) {
             $('#formSlider [name="big_text"]').val(data.big_text);
             $('#formSlider [name="action"]').val(data.action);
             $('#formSlider [name="target"]').val(data.target);
+            $('#formSlider [name="button_text"]').val(data.button_text); // Add this line
 
             // Image preview
             if (data.image) {

@@ -4,7 +4,7 @@
     <div class="aside-logo flex-column-auto" id="kt_aside_logo">
         <!--begin::Logo-->
         <a href="{{ route('admin.dashboard') }}">
-            <img alt="Logo" src="{{ asset('template/images/logos/logo-light.png') }}" class="h-30px logo" />
+            <img alt="Logo" src="{{ asset('template/images/logos/logo-reduzida.png') }}" class="h-30px logo" />
         </a>
         <!--end::Logo-->
         <!--begin::Aside toggler-->

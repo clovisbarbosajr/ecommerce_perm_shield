@@ -46,6 +46,7 @@ class SlidersController extends Controller
                 'big_text' => 'required|max:255',
                 'action' => 'required',
                 'target' => 'required|in:_self,_blank',
+                'button_text' => 'required|max:255',
                 'image' => 'nullable|image|max:2048',
             ]);
 
@@ -88,6 +89,7 @@ class SlidersController extends Controller
                 'big_text' => 'required|max:255',
                 'action' => 'required',
                 'target' => 'required|in:_self,_blank',
+                'button_text' => 'required|max:255',
                 'image' => 'nullable|image|max:2048',
             ]);
 

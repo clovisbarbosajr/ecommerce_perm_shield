@@ -125,7 +125,7 @@
             <div class="col-md-3">
                 <div class="about-footer">
                     <a href="{{ route('home') }}">
-                        <img class="margin-bottom-30" src="{{ asset('template/images/logos/logo-light.png') }}"
+                        <img class="margin-bottom-30" src="{{ asset('template/images/logos/logo-reduzida.png') }}"
                             style="width: 180px;" alt="">
                     </a>
                     <p><i class="icon-pointer"></i> 1800 N Powerline Rd #5, <br>
