@@ -31,10 +31,13 @@ class WarrantyMail extends Mailable
      */
     public function build()
     {
-        return $this->view('mail.warranty-request-notification',[
-            $this->warranty
-        ])
-        ->from('admin@permshield.com', "Permshield")
-        ->subject('A new warranty certificate was requested via the website form!');
+        $html = view('mail.warranty-request-notification', [
+            'warranty' => $this->warranty
+        ])->render();
+
+        return $this
+            ->from('admin@permshield.com', 'Permshield')
+            ->subject('A new warranty certificate was requested via the website form!')
+            ->html($html);
     }
 }

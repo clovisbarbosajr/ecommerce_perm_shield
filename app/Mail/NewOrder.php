@@ -34,14 +34,16 @@ class NewOrder extends Mailable
      */
     public function build()
     {
-        return $this->view('mail.order-received')
-            ->with([
-                'address' => $this->address,
-                'customer' => $this->customer,
-                'sale' => $this->sale
-            ])
+        $html = view('mail.order-received', [
+            'address' => $this->address,
+            'customer' => $this->customer,
+            'sale' => $this->sale
+        ])->render();
+
+        return $this
             ->from(env('SAMPLES_EMAIL', 'noreply@permshield.com'), 'PermShield')
             ->subject('PermShield - Hello, '.PrimeiroNome($this->customer->customer_name).'! We received your order sample  #'.$this->sale->id.'!!')
-            ->tag('PermShield');
+            ->tag('PermShield')
+            ->html($html);
     }
 }

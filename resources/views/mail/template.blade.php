@@ -1,3 +1,11 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ $subject ?? '' }}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f3f3;font-family:sans-serif;">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <div style="min-height:150%; background-color: rgb(243, 243, 243); font-family: sans-serif; overflow:scroll;">
 
@@ -21,6 +29,8 @@
 
     </div>
 </div>
+</body>
+</html>
 
 
 

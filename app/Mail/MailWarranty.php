@@ -37,9 +37,14 @@ class MailWarranty extends Mailable
 
     public function build()
     {
-        return $this->view('mail.warranty-certificate')
+        $html = view('mail.warranty-certificate', [
+            'warranty' => $this->warranty
+        ])->render();
+
+        return $this
             ->from(env('WARRANTY_EMAIL', 'noreply@permshield.com'), 'PermShield')
             ->subject('PermShield - Hello, '.PrimeiroNome($this->warranty->first_name).'! Your warranty certificate has been issued!')
-            ->tag('PermShield');
+            ->tag('PermShield')
+            ->html($html);
     }
 }

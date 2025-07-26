@@ -35,12 +35,15 @@ class NewOrderToAdminMail extends Mailable
      */
     public function build()
     {
-        return $this->view('mail.new-order-notification-admin', [
+        $html = view('mail.new-order-notification-admin', [
             'addressData' => $this->addressData,
-            'saleData' =>  $this->saleData,
+            'saleData' => $this->saleData,
             'customerData' => $this->customerData
-        ])
-        ->from('admin@permshield.com', "Permshield")
-        ->subject('A new sample request has been created by the website');
+        ])->render();
+
+        return $this
+            ->from('admin@permshield.com', 'Permshield')
+            ->subject('A new sample request has been created by the website')
+            ->html($html);
     }
 }

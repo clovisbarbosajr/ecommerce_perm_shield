@@ -31,8 +31,11 @@ class ContactForm extends Mailable
      */
     public function build()
     {
-        return $this->view('mail.contact-form', $this->data)
+        $html = view('mail.contact-form', $this->data)->render();
+
+        return $this
             ->from('noreply@permshield.com')
-            ->subject('New Submission From Contact Form Website PermShield');
+            ->subject('New Submission From Contact Form Website PermShield')
+            ->html($html);
     }
 }
