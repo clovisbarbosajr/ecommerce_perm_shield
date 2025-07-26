@@ -24,25 +24,27 @@ class ProductsController extends Controller
 
         if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
 
-        $product = new Product();
-
+        // Server-side query with status and name filter
         $status = $request->query('status', 'published');
-        if ($status === 'archived') {
-            $products = $product->getProducts(null, true)->where('is_archived', true)->values();
-        } else {
-            $products = $product->getProducts(null, false);
+        $query = Product::where('is_deleted', false)
+                         ->when($status === 'archived', fn($q) => $q->where('is_archived', true), fn($q) => $q->where('is_archived', false));
+        // Filter by product name
+        if ($request->filled('name')) {
+            $query->where('product_title', 'like', '%'.$request->query('name').'%');
         }
-        $archivedCount = $product->getProducts(null, true)->where('is_archived', true)->count();
-        $publishedCount = $product->getProducts(null, false)->count();
-
-        $data = [
+        // Paginate and preserve filters
+        $products = $query->orderBy('id', 'desc')
+                          ->paginate(10)
+                          ->appends($request->only(['status','name']));
+        // Counts for tabs
+        $archivedCount = Product::where('is_deleted', false)->where('is_archived', true)->count();
+        $publishedCount = Product::where('is_deleted', false)->where('is_archived', false)->count();
+        return view('admin.products.index', [
             'products' => $products,
             'archivedCount' => $archivedCount,
             'publishedCount' => $publishedCount,
             'status' => $status
-        ];
-
-        return view('admin.products.index', $data);
+        ]);
     }
     public function newProduct(Request $request)
     {

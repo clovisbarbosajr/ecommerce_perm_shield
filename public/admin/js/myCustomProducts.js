@@ -340,3 +340,8 @@ const customP = {
 
     }
 }
+
+// Inicializar funcionalidades customizadas após carregamento do DOM
+document.addEventListener('DOMContentLoaded', function() {
+    customP.init();
+});

@@ -21,8 +21,21 @@
 <div class="card card-flush">
     <!--begin::Card body-->
     <div class="card-body pt-0">
+        <!-- Filters -->
+        <form method="GET" action="{{ route('admin.products.index', ['status' => $status]) }}">
+            <div class="d-flex flex-wrap align-items-end gap-4 mt-6 mb-6">
+                <div class="w-300px">
+                    <label for="filter_name" class="form-label fs-7 fw-bold text-muted">Product Name</label>
+                    <input id="filter_name" type="text" name="name" value="{{ request('name') }}" class="form-control form-control-solid form-control-sm" placeholder="Product Name">
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-primary btn-sm me-2">Filter</button>
+                    <a href="{{ route('admin.products.index', ['status' => $status]) }}" class="btn btn-light btn-sm">Reset</a>
+                </div>
+            </div>
+        </form>
         <!--begin::Table-->
-        <table class="table align-middle table-row-dashed fs-6 gy-5" id="kt_ecommerce_products_table">
+        <table class="table align-middle table-row-dashed fs-6 gy-5">
             <!--begin::Table head-->
             <thead>
                 <!--begin::Table row-->
@@ -86,6 +99,28 @@
             <!--end::Table body-->
         </table>
         <!--end::Table-->
+        <!-- Custom pagination -->
+        @if ($products->hasPages())
+            <div class="d-flex justify-content-center mt-4">
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item {{ $products->onFirstPage() ? 'disabled' : '' }}">
+                        <a class="page-link" href="{{ $products->previousPageUrl() }}" rel="prev">&lsaquo;</a>
+                    </li>
+                    @for ($page = 1; $page <= $products->lastPage(); $page++)
+                        <li class="page-item {{ $products->currentPage() == $page ? 'active' : '' }}">
+                            <a class="page-link" href="{{ $products->url($page) }}">{{ $page }}</a>
+                        </li>
+                    @endfor
+                    <li class="page-item {{ $products->hasMorePages() ? '' : 'disabled' }}">
+                        <a class="page-link" href="{{ $products->nextPageUrl() }}" rel="next">&rsaquo;</a>
+                    </li>
+                </ul>
+            </div>
+        @endif
+        <!-- Summary text -->
+        <div class="d-flex justify-content-center mt-2">
+            <small class="text-muted">Showing {{ $products->firstItem() }} to {{ $products->lastItem() }} of {{ $products->total() }} results</small>
+        </div>
     </div>
     <!--end::Card body-->
 </div>
@@ -96,8 +131,6 @@
 @push('js')
 <script src="{{ asset('admin/plugins/global/plugins.bundle.js') }}"></script>
 <script src="{{ asset('admin/js/scripts.bundle.js') }}"></script>
-<script src="{{ asset('admin/plugins/custom/datatables/datatables.bundle.js') }}"></script>
-<script src="{{ asset('admin/js/custom/apps/ecommerce/catalog/products.js') }}"></script>
 <script src="{{ asset('admin/js/widgets.bundle.js') }}"></script>
 <script src="{{ asset('admin/js/custom/widgets.js') }}"></script>
 <script src="{{ asset('admin/js/custom/apps/chat/chat.js') }}"></script>

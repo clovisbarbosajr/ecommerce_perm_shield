@@ -20,13 +20,30 @@ class SalesController extends Controller
 
         if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
 
-        $sale = new Sale();
-
-        $data = [
-            'sales' => $sale->getAllSales()
-        ];
-
-        return view('admin.sales.index', $data);
+        // Paginação de solicitações de amostras
+        // Monta query com relacionamento e filtros
+        $query = Sale::with('customer')->orderBy('id', 'desc');
+        // Filtro por ID
+        if ($request->filled('id')) {
+            $query->where('id', $request->query('id'));
+        }
+        // Filtro por nome do cliente
+        if ($request->filled('customer')) {
+            $query->whereHas('customer', function ($q) use ($request) {
+                $q->where('customer_name', 'like', '%'.$request->query('customer').'%');
+            });
+        }
+        // Filtro por status
+        if ($request->filled('status')) {
+            $query->where('sale_status', $request->query('status'));
+        }
+        // Pagina mantendo filtros
+        $sales = $query->paginate(10)->appends($request->only(['id','customer','status']));
+        // Atribui customerData para compatibilidade com a view
+        foreach ($sales as $saleItem) {
+            $saleItem->customerData = $saleItem->customer;
+        }
+        return view('admin.sales.index', ['sales' => $sales]);
     }
     public function viewSale(Request $request)
     {

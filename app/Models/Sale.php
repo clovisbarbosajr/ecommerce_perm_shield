@@ -5,6 +5,7 @@ namespace App\Models;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Customer;
 
 class Sale extends Model
 {
@@ -25,6 +26,14 @@ class Sale extends Model
         'details',
         'payment_confirmed_at'
     ];
+
+    /**
+     * Eloquent relationship: Sale belongs to a Customer.
+     */
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class, 'customer_id');
+    }
 
     public function newSale($request)
     {

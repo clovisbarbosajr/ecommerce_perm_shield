@@ -254,7 +254,8 @@ a:focus {
 }
 
 .font-extra-bold {
-    font-family: 'montserratbold';
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
 }
 
 .white-bg {

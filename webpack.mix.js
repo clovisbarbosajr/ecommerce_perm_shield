@@ -41,3 +41,6 @@ mix.js('resources/js/app.js', 'public/js')
         extensions: ['html','js','php','vue']
     })
     .version();
+
+// Copiar diretório de fontes do template para public/fonts
+mix.copyDirectory('public/template/fonts', 'public/fonts');
