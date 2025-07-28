@@ -84,7 +84,7 @@ class Product extends Model
             ->get();
     }
 
-    public function getProducts($id_category = null, $includeArchived = false)
+    public function getProducts($id_category = null, $includeArchived = false, $limit = null)
     {
         $query = $this::where('is_deleted', false);
         if (!$includeArchived) {
@@ -92,6 +92,9 @@ class Product extends Model
         }
         if ($id_category !== null) {
             $query = $query->where('id_category', $id_category);
+        }
+        if ($limit !== null) {
+            $query = $query->limit($limit);
         }
         $products = $query->get();
         for ($q=0;$q<count($products);$q++) {

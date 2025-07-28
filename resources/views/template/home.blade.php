@@ -235,7 +235,6 @@
 
                 <!-- Popular Item Slide -->
                 <div class="papular-block block-slide">
-
                     @foreach ($products as $product)
                         @component('template.components.products.product_loop', ['product' => $product, 'size'])
                         @endcomponent

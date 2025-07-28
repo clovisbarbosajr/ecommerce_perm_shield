@@ -45,7 +45,7 @@ class HomeController extends Controller
             return $areaCliente->index();
         }
 
-        $products = $productModel->getProducts();
+        $products = $productModel->getProducts(null, false, 10);
         $sliders = Slider::orderBy('position')->get();
 
         $data = [
