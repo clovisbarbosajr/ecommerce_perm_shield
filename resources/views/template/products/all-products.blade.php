@@ -74,6 +74,30 @@
                     </div>
                 </div>
             </div>
+            {{-- Paginação manual sem Bootstrap --}}
+            @if ($products->lastPage() > 1)
+                <div class="pagination-container" style="text-align:center; margin-top:20px;">
+                    <ul class="pagination-list" style="list-style:none; display:inline-flex; padding:0; margin:0;">
+                        <li style="margin:0 5px;">
+                            <a href="{{ $products->url(1) }}" style="padding:5px 10px; text-decoration:none;{{ $products->currentPage() == 1 ? ' color:#ccc; pointer-events:none;' : '' }}">«</a>
+                        </li>
+                        <li style="margin:0 5px;">
+                            <a href="{{ $products->previousPageUrl() }}" style="padding:5px 10px; text-decoration:none;{{ !$products->previousPageUrl() ? ' color:#ccc; pointer-events:none;' : '' }}">‹</a>
+                        </li>
+                        @for ($page = 1; $page <= $products->lastPage(); $page++)
+                            <li style="margin:0 5px;">
+                                <a href="{{ $products->url($page) }}" style="padding:5px 10px; text-decoration:none;{{ $products->currentPage() == $page ? ' font-weight:bold; text-decoration:underline;' : '' }}">{{ $page }}</a>
+                            </li>
+                        @endfor
+                        <li style="margin:0 5px;">
+                            <a href="{{ $products->nextPageUrl() }}" style="padding:5px 10px; text-decoration:none;{{ !$products->nextPageUrl() ? ' color:#ccc; pointer-events:none;' : '' }}">›</a>
+                        </li>
+                        <li style="margin:0 5px;">
+                            <a href="{{ $products->url($products->lastPage()) }}" style="padding:5px 10px; text-decoration:none;{{ $products->currentPage() == $products->lastPage() ? ' color:#ccc; pointer-events:none;' : '' }}">»</a>
+                        </li>
+                    </ul>
+                </div>
+            @endif
         </div>
     </section>
 @endsection

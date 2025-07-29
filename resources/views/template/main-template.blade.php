@@ -209,6 +209,8 @@
         const cart_url = '{{ URL::to('/carrinho') }}'
         let base_site_storage = '{{ URL::to('/') }}/storage/'
     </script>
+    <!-- Incluir jQuery antes dos scripts compilados -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="{{ mix('js/manifest.js') }}" defer></script>
     <script src="{{ mix('js/app.js') }}" defer></script>
     <script src="{{ mix('js/template.js') }}" defer></script>

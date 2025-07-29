@@ -45,15 +45,15 @@ class ProductController extends Controller
     public function allProducts(Request $request)
     {
         $filters = $request->query();
-        $category = null;
-        $catIds = [];
-
-        $product = new Product();
-        $products = $product->getProducts();
-        $data = [
-            'products' => $products
-        ];
-        return view('template.products.all-products', $data);
+        unset($filters['page']);
+        $query = Product::where('is_deleted', false);
+        if (!$request->get('includeArchived', false)) {
+            $query->where('is_archived', false);
+        }
+        $this->addFilters($query, $filters);
+        $perPage = 12;
+        $products = $query->paginate($perPage)->appends($filters);
+        return view('template.products.all-products', ['products' => $products]);
     }
 
     private function addFilters(Builder $builder, ?array $filters)
