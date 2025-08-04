@@ -12,10 +12,9 @@ class PagesController extends Controller
     {
         switch ($request->page_slug) {
             case 'warranty-registration':
-                $product = new \App\Models\Product();
+                $product = new Product();
                 $products = $product->getProducts();
-                return view('template.pages.home', ['products' => $products]);
-                break;
+                return view('template.pages.warranty-registration', ['products' => $products]);
             case 'where-to-buy':
                 $data = [
                     'stores' => json_encode(Store::all())
