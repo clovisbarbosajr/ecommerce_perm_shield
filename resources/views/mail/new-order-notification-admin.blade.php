@@ -1,35 +1,57 @@
 @extends('mail.template')
 
+@section('title', 'New Sample Request')
+@section('subtitle', 'A new sample request has been created by the website')
+
 @section('content')
-<pre>
-    {{-- {{print_r($sale)}} --}}
-</pre>
-    <h1 style="font-size: 19px; text-align:center;">New sample request</h1>
-    <p style="margin-top: 15px; text-align: justify;">Hello, admin!</p>
-    <p style="margin-top: 15px; text-align: justify;">A new sample request has been created by the website</p>
+<div class="info-card">
+    <h2 class="card-title">
+        <i class="fas fa-shopping-bag"></i>
+        Sample Request Details
+    </h2>
 
-    <p>
-        <strong>Request ID: {{ $saleData->id }}</strong>
-    </p>
-    <p>
-        <strong>Customer Name:</strong> {{ $customerData->customer_name }}
-    </p>
-    <p>
-        <strong>Customer Email:</strong> {{ $customerData->email }}
-    </p>
-
-
-    <div style="display: flex; flex-direction: column; align-items: flex-end;">
-        {{-- <div>Frete: <strong>{{ formatMoney($sale->value_shipping, true) }}</strong></div> --}}
-        {{-- <div>Valor Total: <strong>{{ formatMoney($sale->value_total, true) }}</strong></div> --}}
+    <div class="text-center mb-20">
+        <h1 style="font-size: 19px; color: #495057;">New sample request</h1>
+        <p class="text-justify mt-15">Hello, admin!</p>
+        <p class="text-justify mt-15">A new sample request has been created by the website</p>
     </div>
 
-    <hr style="margin-bottom: 35px;">
-
-    <div style="display: flex; width: 100%;">
-        <div style="flex: 1; align-items: center; justify-content: center;">
-            <a href="{{ route('admin.sales.view', $saleData->id) }}" style="background-color: #1b1f49; color: #fff; padding: 25px; margin-bottom: 25px;">View Full Request</a>
+    <div class="field">
+        <div class="field-icon">
+            <i class="fas fa-hashtag"></i>
         </div>
-
+        <div class="field-content">
+            <div class="field-label">Request ID</div>
+            <div class="field-value">{{ $saleData->id }}</div>
+        </div>
     </div>
+
+    <div class="field">
+        <div class="field-icon">
+            <i class="fas fa-user"></i>
+        </div>
+        <div class="field-content">
+            <div class="field-label">Customer Name</div>
+            <div class="field-value">{{ $customerData->customer_name }}</div>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="field-icon">
+            <i class="fas fa-envelope"></i>
+        </div>
+        <div class="field-content">
+            <div class="field-label">Customer Email</div>
+            <div class="field-value">{{ $customerData->email }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-35">
+    <a href="{{ route('admin.sales.view', $saleData->id) }}" class="btn">
+        <i class="fas fa-eye"></i> View Full Request
+    </a>
+</div>
 @endsection
+
+@section('footer-text', 'This sample request notification was sent by PermShield. Please review the request details above.')

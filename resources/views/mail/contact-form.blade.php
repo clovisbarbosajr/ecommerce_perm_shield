@@ -1,33 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <style>
-        *{
-            font-family: sans-serif;
-        }
-    </style>
-</head>
-<body style="padding: 20px; display: flex; align-items: center; justify-content: center; background-color: #1b1f49;">
-    <div style="width: 50%;background-color: #fff; border-radius: 15px; padding: 15px;">
-        <div style="margin: 15px; display: flex; align-items: center; justify-content: center;">
-            <img src="{{ asset('template/images/logos/logo-permsite.png') }}" style="width: 250px;"/>
-        </div>
+@extends('mail.template')
 
-        <div style="margin: 15px; display: flex; align-items: center; justify-content: center;">
-            <h1 style="color:#1b1f49;">Contact Form</h1>
-        </div>
+@section('title', 'New Contact Form Message')
+@section('subtitle', 'We received a new request through the contact form')
 
-        <div style="background-color: rgba(0,0,0,.05); padding: 25px; margin-bottom: 15px; border-radius: 15px;">
-            <b>Name</b>: {{$name}} <br><br>
-            <b>E-mail</b>: {{$email}} <br><br>
-            <b>Phone</b>: {{$phone}} <br><br>
-            <b>Subject</b>: {{$subject}} <br><br>
-            <b>Message</b>: {{$msg}} <br><br>
-        </div>
+@section('content')
+<div class="info-card">
+    <h2 class="card-title">
+        <i class="fas fa-user"></i>
+        Customer Information
+    </h2>
 
+    <div class="field">
+        <div class="field-icon">
+            <i class="fas fa-user"></i>
+        </div>
+        <div class="field-content">
+            <div class="field-label">Full Name</div>
+            <div class="field-value">{{$name ?? 'Not provided'}}</div>
+        </div>
     </div>
-</body>
-</html>
+
+    <div class="field">
+        <div class="field-icon">
+            <i class="fas fa-envelope"></i>
+        </div>
+        <div class="field-content">
+            <div class="field-label">Email</div>
+            <div class="field-value">{{$email ?? 'Not provided'}}</div>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="field-icon">
+            <i class="fas fa-phone"></i>
+        </div>
+        <div class="field-content">
+            <div class="field-label">Phone</div>
+            <div class="field-value">{{$phone ?? 'Not provided'}}</div>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="field-icon">
+            <i class="fas fa-tag"></i>
+        </div>
+        <div class="field-content">
+            <div class="field-label">Subject</div>
+            <div class="field-value">{{$subject ?? 'Not provided'}}</div>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="field-icon">
+            <i class="fas fa-comment"></i>
+        </div>
+        <div class="field-content">
+            <div class="field-label">Message</div>
+            <div class="field-value">{{$msg ?? 'Not provided'}}</div>
+        </div>
+    </div>
+</div>
+@endsection
+
+@section('footer-text', 'This message was sent through the PermShield website contact form. To reply, please use the email provided by the customer.')

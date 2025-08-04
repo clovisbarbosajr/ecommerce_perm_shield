@@ -16,6 +16,11 @@ class ActionsController extends Controller
     {
         $data = $request->only(['name', 'email', 'phone', 'subject', 'msg']);
 
+        // Se o parâmetro preview estiver presente, retorna o template do email
+        if ($request->has('preview') || $request->get('preview') === 'true') {
+            return view('mail.contact-form', $data);
+        }
+
         $registerEmail = new ContactForm($data);
 
         Mail::to(env('CONTACT_FORM_EMAIL', 'sales@permshield.com'))

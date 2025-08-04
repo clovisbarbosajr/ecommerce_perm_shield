@@ -60,6 +60,9 @@
                                     <li class="col-sm-12">
                                         <button type="submit" value="submit" class="btn" id="btn_submit"
                                             onClick="proceed();">SEND</button>
+                                        {{-- <button type="submit" value="preview" class="btn btn-secondary"
+                                            style="margin-left: 10px; background-color: #6c757d;"
+                                            formaction="{{ route('actions.sendContactForm') }}?preview=true">PREVIEW EMAIL</button> --}}
                                     </li>
                                 </ul>
                             </form>

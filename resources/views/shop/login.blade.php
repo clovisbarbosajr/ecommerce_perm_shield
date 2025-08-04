@@ -96,8 +96,5 @@
     <link rel="stylesheet" href="{{ asset('shop/css/finish-order.css') }}">
 @endpush
 @push('js')
-    <script src="{{ asset('shop/js/finish-order.js') }}"></script>
-    <script>
-
-    </script>
+    {{-- Script removido pois não é necessário nesta página --}}
 @endpush
