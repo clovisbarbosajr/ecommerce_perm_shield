@@ -119,6 +119,7 @@ class MailWarranty extends Mailable
     {
         $firstName = explode(' ', $this->warranty->first_name)[0];
         $downloadUrl = asset('storage/' . $this->warranty->certificate_file);
+        $logoUrl = asset('template/images/logos/logo-permsite.png');
 
         return '<!DOCTYPE html>
         <html>
@@ -128,7 +129,10 @@ class MailWarranty extends Mailable
         </head>
         <body style="font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f5f5f5;">
             <div style="max-width: 600px; margin: 0 auto; background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-                <h1 style="color: #333; text-align: center;">Warranty Certificate Issued</h1>
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <img src="'.$logoUrl.'" alt="PermShield" style="max-width: 200px; height: auto; margin-bottom: 20px;">
+                    <h1 style="color: #333; text-align: center;">Warranty Certificate Issued</h1>
+                </div>
                 <p style="color: #666; font-size: 16px;">Hello, '.$firstName.'!</p>
                 <p style="color: #666; font-size: 16px;">Your warranty certificate has been issued!</p>
                 <p style="color: #666; font-size: 16px; margin-bottom: 25px;">Click the button below to download your certificate.</p>
@@ -155,6 +159,7 @@ class MailWarranty extends Mailable
     {
         $firstName = explode(' ', $this->warranty->first_name)[0];
         $downloadUrl = asset('storage/' . $this->warranty->certificate_file);
+        $logoUrl = asset('template/images/logos/logo-permsite.png');
 
         return '<!DOCTYPE html>
         <html>
@@ -165,7 +170,7 @@ class MailWarranty extends Mailable
         <body style="font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f5f5f5;">
             <div style="max-width: 600px; margin: 0 auto; background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
                 <div style="text-align: center; margin-bottom: 30px;">
-                    <h1 style="color: #333; margin-bottom: 10px;">PermShield</h1>
+                    <img src="'.$logoUrl.'" alt="PermShield" style="max-width: 200px; height: auto; margin-bottom: 20px;">
                     <h2 style="color: #667eea; margin-bottom: 20px;">Warranty Certificate Issued</h2>
                 </div>
 
