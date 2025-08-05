@@ -11,12 +11,30 @@ class CustomersController extends Controller
 {
     public function index(Request $request)
     {
-        $data = [
-            'customers' => Customer::where('id', '>', 0)->orderBy('id', 'desc')->get()
-        ];
+        // Monta query com filtros
+        $query = Customer::where('id', '>', 0)->orderBy('id', 'desc');
 
-        return view('admin.customers.index', $data);
+        // Filtro por ID
+        if ($request->filled('id')) {
+            $query->where('id', $request->query('id'));
+        }
+
+        // Filtro por nome do cliente
+        if ($request->filled('customer')) {
+            $query->where('customer_name', 'like', '%'.$request->query('customer').'%');
+        }
+
+        // Filtro por email
+        if ($request->filled('email')) {
+            $query->where('email', 'like', '%'.$request->query('email').'%');
+        }
+
+        // Pagina mantendo filtros
+        $customers = $query->paginate(10)->appends($request->only(['id', 'customer', 'email']));
+
+        return view('admin.customers.index', ['customers' => $customers]);
     }
+
     public function viewCustomer(Request $request)
     {
         $data = [

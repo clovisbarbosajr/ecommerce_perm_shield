@@ -259,15 +259,38 @@ if (!function_exists('getDiscountType')) {
 
 if (!function_exists('convertVariationsInString')) {
     function convertVariationsInString ($variations, $separator = ','){
-
-        $string = '';
-
-        foreach ($variations as $variation) {
-            $string .= $variation->variation_option_title.$separator.' ';
+        if (empty($variations)) {
+            return '';
         }
 
-        return $string;
+        $result = [];
+        foreach ($variations as $variation) {
+            $result[] = $variation->name . ': ' . $variation->value;
+        }
 
+        return implode($separator, $result);
+    }
+}
+
+if (!function_exists('asset_url')) {
+    /**
+     * Gera uma URL absoluta para assets que funciona corretamente em filas
+     *
+     * @param string $path
+     * @return string
+     */
+    function asset_url($path)
+    {
+        // Remove barra inicial se existir
+        $path = ltrim($path, '/');
+
+        // Obtém a URL base da aplicação
+        $baseUrl = config('app.url');
+
+        // Garante que a URL base não termine com barra
+        $baseUrl = rtrim($baseUrl, '/');
+
+        return $baseUrl . '/' . $path;
     }
 }
 

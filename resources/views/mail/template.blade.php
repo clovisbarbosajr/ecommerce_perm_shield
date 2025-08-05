@@ -260,7 +260,7 @@
     <div class="email-container">
         <div class="header">
             <div class="logo-container">
-                <img src="{{ asset('template/images/logos/logo-permsite.png') }}" class="logo" alt="PermShield Logo"/>
+                <img src="{{ config('app.url') }}/template/images/logos/logo-branca.png" class="logo" alt="PermShield Logo"/>
             </div>
             <h1 class="title">@yield('title', 'PermShield')</h1>
             <p class="subtitle">@yield('subtitle', '')</p>
