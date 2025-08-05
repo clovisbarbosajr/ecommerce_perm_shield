@@ -12,15 +12,9 @@
 
     <div class="text-center mb-20">
         <h1 style="font-size: 19px; color: #495057;">Your warranty certificate has been issued!</h1>
-        <p class="text-justify mt-15">Hello, {{ $warranty->first_name }}! Your warranty certificate has been issued</p>
-        <p class="text-justify mt-15">Click the button below or see the email attachments to access your certificate!</p>
+        <p class="text-justify mt-15">Hello, {{ $warranty->first_name ?? 'Customer' }}! Your warranty certificate has been issued</p>
+        <p class="text-justify mt-15">Please check the attached PDF file for your certificate.</p>
     </div>
-</div>
-
-<div class="text-center mt-35">
-    <a href="{{ asset('storage/'.$warranty->certificate_file) }}" class="btn">
-        <i class="fas fa-file-pdf"></i> View Certificate
-    </a>
 </div>
 
 <div class="text-center mt-35">

@@ -44,50 +44,128 @@ class WarrantyController extends Controller
 
     public function issueCertificate(Request $request)
     {
+        try {
+            Log::info('Starting issueCertificate for request_id: ' . $request->request_id);
 
-        $warranty = WarrantyCoverage::find($request->request_id);
+            $warranty = WarrantyCoverage::find($request->request_id);
 
-        if ($warranty && $warranty->certificate_file == null) {
-            $hasPermission = PermissionService::checkHasPermission('warranty_issue_certificate');
+            if (!$warranty) {
+                Log::error('Warranty not found for ID: ' . $request->request_id);
+                return redirect()->back()->withErrors('Warranty not found.');
+            }
 
-        if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+            Log::info('Warranty found: ' . $warranty->id . ' - Customer: ' . $warranty->first_name);
 
-            $directory = Storage::makeDirectory('public/WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name), '775');
+            if ($warranty && $warranty->certificate_file == null) {
+                $hasPermission = PermissionService::checkHasPermission('warranty_issue_certificate');
 
-            $uuid = Str::uuid();
+                if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
 
-            $fullPath = Storage::path('public/WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name) . '/warranty-' . Str::slug($warranty->products[0]->product_title) . $uuid . '.pdf');
+                Log::info('Creating certificate for warranty ID: ' . $warranty->id);
 
-            $pathToSave = 'WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name).'/warranty-' . Str::slug($warranty->products[0]->product_title) . $uuid . '.pdf';
+                $directory = Storage::makeDirectory('public/WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name), '775');
 
-            $pdf = new \FPDF('L', 'mm', 'A4');
-            $pdf->AddPage('L');
-            $pdf->Image('https://sites.bckcode.com.br/warranty-model.png', 0, 0, 300, 210, 'png');
-            $pdf->SetFont('helvetica');
-            $pdf->SetFontSize(13);
-            $pdf->Text(100, 138.5, Str::upper(mb_convert_encoding($warranty->store_name, 'UTF-8', null)));
-            $pdf->Text(122, 146.5, $warranty->date);
-            $pdf->Text(134, 155, $warranty->first_name . ' ' . $warranty->last_name);
-            $pdf->Text(146, 162.5, $warranty->address_line_1 . ', ');
-            $pdf->Text(146, 167.5, $warranty->city . ', ' . $warranty->state . ', ');
-            $pdf->Text(146, 172.5, $warranty->zipcode);
-            $pdf->Output('F', $fullPath, true);
-            $pdf->Close();
+                $uuid = Str::uuid();
 
-            $warranty->certificate_file = $pathToSave;
-            $warranty->status = 'finished';
-            $warranty->save();
+                $fullPath = Storage::path('public/WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name) . '/warranty-' . Str::slug($warranty->products[0]->product_title) . $uuid . '.pdf');
 
-            Mail::to($warranty->email)
-                ->send(new MailWarranty($warranty));
+                $pathToSave = 'WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name).'/warranty-' . Str::slug($warranty->products[0]->product_title) . $uuid . '.pdf';
 
-            return redirect(asset('storage/'.$pathToSave));
-        } else {
-            $hasPermission = PermissionService::checkHasPermission('warranty_view_certificate');
+                Log::info('PDF path: ' . $pathToSave);
 
-            if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+                $pdf = new \FPDF('L', 'mm', 'A4');
+                $pdf->AddPage('L');
+                $pdf->Image('https://sites.bckcode.com.br/warranty-model.png', 0, 0, 300, 210, 'png');
+                $pdf->SetFont('helvetica');
+                $pdf->SetFontSize(13);
+                $pdf->Text(100, 138.5, Str::upper(mb_convert_encoding($warranty->store_name, 'UTF-8', null)));
+                $pdf->Text(122, 146.5, $warranty->date);
+                $pdf->Text(134, 155, $warranty->first_name . ' ' . $warranty->last_name);
+                $pdf->Text(146, 162.5, $warranty->address_line_1 . ', ');
+                $pdf->Text(146, 167.5, $warranty->city . ', ' . $warranty->state . ', ');
+                $pdf->Text(146, 172.5, $warranty->zipcode);
+                $pdf->Output('F', $fullPath, true);
+                $pdf->Close();
 
-            return redirect(asset('storage/'.$warranty->certificate_file));
+                $warranty->certificate_file = $pathToSave;
+                $warranty->status = 'finished';
+                $warranty->save();
+
+                Log::info('Certificate created successfully. Sending email to: ' . $warranty->email);
+
+                // Tentar enviar o email
+                try {
+                    // Verificar se o warranty tem todos os dados necessários
+                    if (!$warranty->email) {
+                        Log::error('Warranty email is null for warranty ID: ' . $warranty->id);
+                        throw new \Exception('Warranty email is null');
+                    }
+
+                    if (!$warranty->certificate_file) {
+                        Log::error('Certificate file is null for warranty ID: ' . $warranty->id);
+                        throw new \Exception('Certificate file is null');
+                    }
+
+                    // Verificar se o arquivo existe no storage
+                    if (!Storage::exists('public/' . $warranty->certificate_file)) {
+                        Log::error('Certificate file does not exist in storage: ' . $warranty->certificate_file);
+                        throw new \Exception('Certificate file does not exist in storage');
+                    }
+
+                    Log::info('All validations passed, sending email...');
+
+                    // Verificar se o warranty tem dados válidos antes de enviar
+                    Log::info('Warranty data before email:');
+                    Log::info('- ID: ' . $warranty->id);
+                    Log::info('- Email: ' . $warranty->email);
+                    Log::info('- First Name: ' . $warranty->first_name);
+                    Log::info('- Certificate File: ' . $warranty->certificate_file);
+
+                    // Testar a criação do email antes de enviar
+                    try {
+                        $mailWarranty = new MailWarranty($warranty);
+                        Log::info('MailWarranty object created successfully');
+
+                        // Testar o build do email
+                        $builtEmail = $mailWarranty->build();
+                        Log::info('Email built successfully');
+
+                        // Verificar se o email tem conteúdo
+                        if (method_exists($builtEmail, 'getHtmlBody')) {
+                            $htmlBody = $builtEmail->getHtmlBody();
+                            Log::info('Email HTML body length: ' . (is_string($htmlBody) ? strlen($htmlBody) : 'not a string'));
+                        }
+
+                    } catch (\Exception $buildError) {
+                        Log::error('Error building email: ' . $buildError->getMessage());
+                        Log::error('Build error stack trace: ' . $buildError->getTraceAsString());
+                        throw $buildError;
+                    }
+
+                    Mail::to($warranty->email)
+                        ->send(new MailWarranty($warranty));
+
+                    Log::info('Email sent successfully');
+                } catch (\Exception $emailError) {
+                    Log::error('Error sending email: ' . $emailError->getMessage());
+                    Log::error('Email error stack trace: ' . $emailError->getTraceAsString());
+
+                    // Não interromper o fluxo, apenas logar o erro
+                    // O certificado já foi criado, então o usuário pode baixá-lo
+                }
+
+                return redirect(asset('storage/'.$pathToSave));
+            } else {
+                $hasPermission = PermissionService::checkHasPermission('warranty_view_certificate');
+
+                if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
+
+                return redirect(asset('storage/'.$warranty->certificate_file));
+            }
+        } catch (\Exception $e) {
+            Log::error('Error issuing warranty certificate: ' . $e->getMessage());
+            Log::error('Stack trace: ' . $e->getTraceAsString());
+            return redirect()->back()->withErrors('Error issuing certificate: ' . $e->getMessage());
         }
     }
 
