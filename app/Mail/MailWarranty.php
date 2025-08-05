@@ -30,37 +30,8 @@ class MailWarranty extends Mailable
 
     public function attachments(): array
     {
-        try {
-            Log::info('Adding attachment for warranty ID: ' . $this->warranty->id);
-
-            if (!$this->warranty->certificate_file) {
-                Log::error('Certificate file is null, skipping attachment');
-                return [];
-            }
-
-            // Verificar se o arquivo existe
-            if (!Storage::exists('public/' . $this->warranty->certificate_file)) {
-                Log::error('Certificate file does not exist: ' . $this->warranty->certificate_file);
-                return [];
-            }
-
-            Log::info('Certificate file exists, adding attachment');
-
-            // Temporariamente desabilitar anexos para teste
-            Log::info('Attachments temporarily disabled for testing');
-            return [];
-
-            /*
-            return [
-                Attachment::fromStorage($this->warranty->certificate_file)
-                    ->as('Warranty-certificate.pdf')
-                    ->withMime('application/pdf')
-            ];
-            */
-        } catch (\Exception $e) {
-            Log::error('Error adding attachment: ' . $e->getMessage());
-            return [];
-        }
+        // Não usar anexos, apenas botão de download
+        return [];
     }
 
     public function build()
@@ -96,6 +67,7 @@ class MailWarranty extends Mailable
 
             Log::info('Final HTML length: ' . strlen($html));
 
+            // Construir o email sem anexos primeiro
             $email = $this
                 ->from(env('WARRANTY_EMAIL', 'noreply@permshield.com'), 'PermShield')
                 ->subject('PermShield - Hello, '.$firstName.'! Your warranty certificate has been issued!')
@@ -146,6 +118,7 @@ class MailWarranty extends Mailable
     private function getFallbackHtml()
     {
         $firstName = explode(' ', $this->warranty->first_name)[0];
+        $downloadUrl = asset('storage/' . $this->warranty->certificate_file);
 
         return '<!DOCTYPE html>
         <html>
@@ -158,7 +131,20 @@ class MailWarranty extends Mailable
                 <h1 style="color: #333; text-align: center;">Warranty Certificate Issued</h1>
                 <p style="color: #666; font-size: 16px;">Hello, '.$firstName.'!</p>
                 <p style="color: #666; font-size: 16px;">Your warranty certificate has been issued!</p>
-                <p style="color: #666; font-size: 16px;">Please check the attached PDF file for your certificate.</p>
+                <p style="color: #666; font-size: 16px; margin-bottom: 25px;">Click the button below to download your certificate.</p>
+
+                <!-- Botão de Download -->
+                <div style="text-align: center; margin: 30px 0;">
+                    <a href="'.$downloadUrl.'" style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 30px; text-decoration: none; border-radius: 25px; font-weight: bold; font-size: 16px; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);">
+                        📄 Download Certificate
+                    </a>
+                </div>
+
+                <p style="color: #6c757d; font-size: 14px; margin-top: 20px;">
+                    <strong>Note:</strong> If the button doesn\'t work, copy and paste this link into your browser:<br>
+                    <a href="'.$downloadUrl.'" style="color: #667eea; word-break: break-all;">'.$downloadUrl.'</a>
+                </p>
+
                 <p style="color: #666; font-size: 16px; text-align: center; margin-top: 30px;">Thank you for your preference!</p>
             </div>
         </body>
@@ -168,6 +154,7 @@ class MailWarranty extends Mailable
     private function getSimpleHtml()
     {
         $firstName = explode(' ', $this->warranty->first_name)[0];
+        $downloadUrl = asset('storage/' . $this->warranty->certificate_file);
 
         return '<!DOCTYPE html>
         <html>
@@ -190,7 +177,19 @@ class MailWarranty extends Mailable
                     <div style="text-align: center; margin-bottom: 20px;">
                         <h4 style="font-size: 19px; color: #495057; margin-bottom: 15px;">Your warranty certificate has been issued!</h4>
                         <p style="color: #666; font-size: 16px; margin-bottom: 10px;">Hello, '.$firstName.'! Your warranty certificate has been issued</p>
-                        <p style="color: #666; font-size: 16px;">Please check the attached PDF file for your certificate.</p>
+                        <p style="color: #666; font-size: 16px; margin-bottom: 25px;">Click the button below to download your certificate.</p>
+
+                        <!-- Botão de Download -->
+                        <div style="text-align: center; margin: 30px 0;">
+                            <a href="'.$downloadUrl.'" style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 30px; text-decoration: none; border-radius: 25px; font-weight: bold; font-size: 16px; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4); transition: all 0.3s ease;">
+                                📄 Download Certificate
+                            </a>
+                        </div>
+
+                        <p style="color: #6c757d; font-size: 14px; margin-top: 20px;">
+                            <strong>Note:</strong> If the button doesn\'t work, copy and paste this link into your browser:<br>
+                            <a href="'.$downloadUrl.'" style="color: #667eea; word-break: break-all;">'.$downloadUrl.'</a>
+                        </p>
                     </div>
                 </div>
 
