@@ -150,7 +150,7 @@
                 <img id="imagemAtual" src="#" alt="Current image" class="img-thumbnail" style="max-height: 200px; max-width: 100%;">
               </div>
               <div class="mt-3">
-                <button type="button" class="btn btn-outline-warning btn-sm" id="btnReplaceImage" onclick="openReplaceImageModal({{ $slider->id }})">
+                <button type="button" class="btn btn-outline-warning btn-sm" id="btnReplaceImage" onclick="openReplaceImageModal()">
                   <i class="fas fa-image"></i> Replace Image
                 </button>
               </div>
@@ -368,6 +368,8 @@ window.editarSlider = function(sliderId) {
 
     isEditMode = true;
     currentSliderId = sliderId;
+    console.log('editarSlider: currentSliderId definido como:', currentSliderId);
+    console.log('editarSlider: tipo de currentSliderId:', typeof currentSliderId);
 
     $.get(`/administrativo/sliders/${sliderId}`)
         .done(function(resp) {
@@ -384,11 +386,20 @@ window.editarSlider = function(sliderId) {
 
                 // Configurar campos de imagem
                 if (slider.image) {
-                    $('#imagemAtual').attr('src', `/storage/${slider.image}`);
+                    // Forçar recarregamento da imagem no modal
+                    $('#imagemAtual').attr('src', `/storage/${slider.image}` + '?t=' + new Date().getTime());
                     $('#exibicaoImagemAtual').show();
                     $('#campoImagemNovo').hide();
                     // Remover required do campo de imagem em modo de edição
                     $('#inputImageSlider').prop('required', false).removeAttr('required');
+
+                    // Atualizar também a imagem no card principal para garantir sincronização
+                    const cardImage = $(`.slider-card[data-id="${sliderId}"] .card-body img`);
+                    if (cardImage.length > 0) {
+                        // Forçar recarregamento da imagem
+                        cardImage.attr('src', `/storage/${slider.image}` + '?t=' + new Date().getTime());
+                        console.log('Imagem do card sincronizada ao abrir modal de edição:', `/storage/${slider.image}`);
+                    }
                 } else {
                     $('#exibicaoImagemAtual').hide();
                     $('#campoImagemNovo').show();
@@ -814,22 +825,43 @@ $(document).ready(function() {
     }
 
     // Definir função para abrir modal de replace image
-    window.openReplaceImageModal = function(sliderId) {
-        // Debug: verificar parâmetro recebido
-        console.log('openReplaceImageModal called with sliderId:', sliderId);
+    window.openReplaceImageModal = function() {
+        // Debug: verificar se temos um slider selecionado
+        console.log('openReplaceImageModal called, currentSliderId:', currentSliderId);
 
-        // Definir o ID do slider atual para o modal
-        currentSliderId = sliderId;
-        console.log('currentSliderId set to:', currentSliderId);
+        // Verificar se temos um slider selecionado
+        if (!currentSliderId) {
+            Swal.fire({
+                title: 'Error!',
+                text: 'No slider selected. Please edit a slider first.',
+                icon: 'error'
+            });
+            return;
+        }
 
         // Buscar dados do slider para exibir a imagem atual
-        $.get(`/administrativo/sliders/${sliderId}`)
+        const url = `/administrativo/sliders/${currentSliderId}`;
+        console.log('Buscando dados do slider na URL:', url);
+
+        $.get(url)
             .done(function(resp) {
+                console.log('Resposta da busca do slider:', resp);
                 if (resp.success) {
                     const slider = resp.slider;
+                    console.log('Slider encontrado:', slider);
+                    console.log('Imagem do slider:', slider.image);
+
                     if (slider.image) {
-                        $('#currentImagePreview').attr('src', `/storage/${slider.image}`);
+                        const imageUrl = `/storage/${slider.image}`;
+                        console.log('URL da imagem:', imageUrl);
+                        console.log('Elemento da imagem antes de definir src:', $('#currentImagePreview').length > 0);
+
+                        // Forçar recarregamento da imagem
+                        $('#currentImagePreview').attr('src', imageUrl + '?t=' + new Date().getTime());
+                        console.log('Imagem definida no modal');
+                        console.log('Src da imagem após definir:', $('#currentImagePreview').attr('src'));
                     } else {
+                        console.log('Slider não possui imagem');
                         $('#currentImagePreview').attr('src', '#');
                     }
 
@@ -837,9 +869,28 @@ $(document).ready(function() {
                     $('#previewReplaceImage').addClass('d-none').attr('src', '#');
                     $('#inputReplaceImage').val('');
 
+                    // Verificar se os elementos do modal existem
+                    console.log('Elementos do modal encontrados:');
+                    console.log('- currentImagePreview:', $('#currentImagePreview').length > 0);
+                    console.log('- previewReplaceImage:', $('#previewReplaceImage').length > 0);
+                    console.log('- inputReplaceImage:', $('#inputReplaceImage').length > 0);
+
+                    // Verificar se a imagem foi definida corretamente
+                    console.log('Imagem atual no modal após definir src:', $('#currentImagePreview').attr('src'));
+
                     // Abrir modal
+                    console.log('Tentando abrir modal de replace image');
                     $('#modalReplaceImage').modal('show');
+                    console.log('Modal de replace image aberto');
+
+                    // Verificar se o modal foi aberto
+                    setTimeout(() => {
+                        console.log('Modal visível:', $('#modalReplaceImage').hasClass('show'));
+                        console.log('Imagem atual no modal:', $('#currentImagePreview').attr('src'));
+                        console.log('Elemento da imagem encontrado:', $('#currentImagePreview').length > 0);
+                    }, 100);
                 } else {
+                    console.error('Erro na resposta:', resp);
                     Swal.fire({
                         title: 'Error!',
                         text: 'Error loading slider data',
@@ -848,6 +899,7 @@ $(document).ready(function() {
                 }
             })
             .fail(function(xhr, status, error) {
+                console.error('Erro na requisição:', xhr, status, error);
                 Swal.fire({
                     title: 'Error!',
                     text: 'Error loading slider data: ' + xhr.status,
@@ -857,6 +909,149 @@ $(document).ready(function() {
     };
 
     console.log('Função openReplaceImageModal definida:', typeof window.openReplaceImageModal);
+
+    // Verificar se o modal de replace image existe
+    console.log('Modal de replace image encontrado:', $('#modalReplaceImage').length > 0);
+    console.log('Botão de confirmar replace image encontrado:', $('#btnConfirmReplaceImage').length > 0);
+
+    // Adicionar evento de clique para o botão de confirmar replace image
+    $('#btnConfirmReplaceImage').on('click', function() {
+        console.log('Botão de confirmar replace image clicado');
+        console.log('currentSliderId:', currentSliderId);
+
+        const fileInput = $('#inputReplaceImage')[0];
+        console.log('File input:', fileInput);
+        console.log('Files:', fileInput.files);
+
+        if (!fileInput.files || fileInput.files.length === 0) {
+            Swal.fire({
+                title: 'Error!',
+                text: 'Please select a new image file.',
+                icon: 'error'
+            });
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('replace_image', fileInput.files[0]);
+        console.log('FormData criado:', formData);
+
+        const url = `/administrativo/sliders/${currentSliderId}/replace-image`;
+        console.log('URL da requisição:', url);
+
+        $.ajax({
+            url: url,
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(resp) {
+                console.log('Resposta de sucesso:', resp);
+                console.log('Dados do slider recebidos:', resp.slider);
+                console.log('Imagem do slider:', resp.slider.image);
+                console.log('Debug info:', resp.debug_info);
+
+                if (resp.success) {
+                    Swal.fire({
+                        title: 'Success!',
+                        text: 'Image replaced successfully!',
+                        icon: 'success',
+                        timer: 2000,
+                        showConfirmButton: false
+                    }).then(() => {
+                                            $('#modalReplaceImage').modal('hide');
+                    // Atualizar a imagem atual no modal de edição
+                    if (resp.slider && resp.slider.image) {
+                        // Forçar recarregamento da imagem no modal
+                        const newImageUrl = `/storage/${resp.slider.image}`;
+                        $('#imagemAtual').attr('src', newImageUrl + '?t=' + new Date().getTime());
+                        console.log('Imagem do modal de edição atualizada:', newImageUrl);
+
+                        // Atualizar também a imagem no card principal do slider
+                        console.log('Procurando card do slider com ID:', currentSliderId);
+                        console.log('Tipo de currentSliderId:', typeof currentSliderId);
+                        console.log('Valor de currentSliderId:', currentSliderId);
+
+                        const cardSelector = `.slider-card[data-id="${currentSliderId}"] .card-body img`;
+                        console.log('Seletor usado:', cardSelector);
+
+                        const cardImage = $(cardSelector);
+                        console.log('Card encontrado:', cardImage.length > 0);
+                        console.log('Card element:', cardImage[0]);
+
+                        if (cardImage.length > 0) {
+                            // Forçar recarregamento da imagem
+                            console.log('Atualizando imagem do card para:', newImageUrl);
+
+                            cardImage.attr('src', newImageUrl + '?t=' + new Date().getTime());
+                            console.log('Imagem do card atualizada:', newImageUrl);
+
+                            // Verificar se a imagem foi carregada corretamente
+                            setTimeout(() => {
+                                console.log('Verificando se a imagem do card foi carregada:', cardImage.attr('src'));
+                                console.log('Card ainda existe:', cardImage.length > 0);
+                            }, 500);
+                        } else {
+                            console.log('Card do slider não encontrado para atualizar');
+                            console.log('Todos os cards encontrados:', $('.slider-card').length);
+                            console.log('Cards com data-id:', $('.slider-card[data-id]').length);
+                            $('.slider-card[data-id]').each(function() {
+                                console.log('Card ID:', $(this).data('id'), 'Tipo:', typeof $(this).data('id'));
+                            });
+                        }
+                    }
+                    });
+                } else {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: 'Error replacing image: ' + (resp.error || 'Unknown error'),
+                        icon: 'error'
+                    });
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Erro na requisição AJAX:', xhr, status, error);
+
+                // Em caso de erro, restaurar a imagem original no card
+                if (currentSliderId) {
+                    const cardImage = $(`.slider-card[data-id="${currentSliderId}"] .card-body img`);
+                    if (cardImage.length > 0) {
+                        // Buscar a imagem original do slider
+                        $.get(`/administrativo/sliders/${currentSliderId}`)
+                            .done(function(resp) {
+                                if (resp.success && resp.slider.image) {
+                                    cardImage.attr('src', `/storage/${resp.slider.image}`);
+                                    console.log('Imagem do card restaurada após erro:', `/storage/${resp.slider.image}`);
+                                }
+                            });
+                    }
+                }
+
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'Error replacing image: ' + xhr.status + ' - ' + error,
+                    icon: 'error'
+                });
+            }
+        });
+    });
+
+    // Adicionar preview da nova imagem
+    $('#inputReplaceImage').on('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                $('#previewReplaceImage').attr('src', e.target.result).removeClass('d-none');
+            };
+            reader.readAsDataURL(file);
+        } else {
+            $('#previewReplaceImage').addClass('d-none').attr('src', '#');
+        }
+    });
 });
 </script>
 @endpush

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Slider;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Cache;
 
 class SlidersController extends Controller
 {
@@ -23,8 +24,24 @@ class SlidersController extends Controller
         try {
             $slider = Slider::findOrFail($slider);
             Log::info('Slider encontrado: ' . json_encode($slider->toArray()));
+            Log::info('Imagem do slider: ' . $slider->image);
+            Log::info('URL completa da imagem: /storage/' . $slider->image);
 
-            return response()->json(['success' => true, 'slider' => $slider]);
+            // Criar array com dados do slider para garantir consistência
+            $sliderData = [
+                'id' => $slider->id,
+                'small_text' => $slider->small_text,
+                'big_text' => $slider->big_text,
+                'action' => $slider->action,
+                'target' => $slider->target,
+                'button_text' => $slider->button_text,
+                'image' => $slider->image,
+                'position' => $slider->position,
+                'created_at' => $slider->created_at,
+                'updated_at' => $slider->updated_at
+            ];
+
+            return response()->json(['success' => true, 'slider' => $sliderData]);
         } catch (\Exception $e) {
             Log::error('Erro ao buscar slider: ' . $e->getMessage());
             return response()->json(['success' => false, 'error' => 'Slider not found'], 404);
@@ -118,6 +135,7 @@ class SlidersController extends Controller
 
         try {
             $slider = Slider::findOrFail($slider);
+            Log::info('Slider encontrado antes da substituição: ' . json_encode($slider->toArray()));
 
             // Validar a imagem
             $request->validate([
@@ -126,24 +144,96 @@ class SlidersController extends Controller
 
             // Verifica se o slider já possui uma imagem
             if ($slider->image) {
+                Log::info('Imagem antiga encontrada: ' . $slider->image);
                 // Remove a imagem antiga
                 Storage::disk('public')->delete($slider->image);
                 Log::info('Imagem antiga removida: ' . $slider->image);
+            } else {
+                Log::info('Slider não possuía imagem anterior');
             }
 
             // Salva a nova imagem
             $newImagePath = $request->file('replace_image')->store('sliders', 'public');
             Log::info('Nova imagem salva: ' . $newImagePath);
 
+            // Verificar se a imagem foi salva corretamente
+            if (Storage::disk('public')->exists($newImagePath)) {
+                Log::info('Nova imagem confirmada no storage: ' . $newImagePath);
+
+                // Verificar tamanho do arquivo
+                $fileSize = Storage::disk('public')->size($newImagePath);
+                Log::info('Tamanho do arquivo: ' . $fileSize . ' bytes');
+            } else {
+                Log::error('ERRO: Nova imagem não encontrada no storage após salvar!');
+            }
+
             // Atualiza apenas o campo da imagem
-            $slider->update(['image' => $newImagePath]);
+            Log::info('Tentando atualizar slider com nova imagem: ' . $newImagePath);
+
+            // Usar save() em vez de update() para garantir que os eventos sejam disparados
+            $slider->image = $newImagePath;
+            $saveResult = $slider->save();
+            Log::info('Resultado do save: ' . ($saveResult ? 'true' : 'false'));
+
+            // Verificar se o campo foi realmente atualizado
+            Log::info('Campo image após save: ' . $slider->image);
 
             Log::info('Imagem do slider substituída com sucesso');
+
+            // Forçar recarregamento do slider do banco para garantir dados atualizados
+            $slider->refresh();
+
+            // Log para debug
+            Log::info('Slider após refresh: ' . json_encode($slider->toArray()));
+            Log::info('Nova imagem no slider: ' . $slider->image);
+
+            // Verificar se a imagem foi realmente atualizada no banco
+            $sliderFromDB = Slider::find($slider->id);
+            Log::info('Slider buscado diretamente do banco: ' . json_encode($sliderFromDB->toArray()));
+            Log::info('Imagem no slider do banco: ' . $sliderFromDB->image);
+
+            // Usar o slider do banco para a resposta final
+            $finalSlider = $sliderFromDB;
+
+            // Limpar cache relacionado ao slider
+            Cache::forget('slider_' . $slider->id);
+            Log::info('Cache do slider limpo');
+
+            // Forçar flush do cache se necessário
+            Cache::flush();
+            Log::info('Cache geral limpo');
+
+            // Log final para debug
+            Log::info('=== RESPOSTA FINAL ===');
+            Log::info('Slider retornado: ' . json_encode($finalSlider->toArray()));
+            Log::info('Imagem final: ' . $finalSlider->image);
+            Log::info('URL da imagem: /storage/' . $finalSlider->image);
+
+            // Criar array com dados do slider para garantir que não há problemas de serialização
+            $sliderData = [
+                'id' => $finalSlider->id,
+                'small_text' => $finalSlider->small_text,
+                'big_text' => $finalSlider->big_text,
+                'action' => $finalSlider->action,
+                'target' => $finalSlider->target,
+                'button_text' => $finalSlider->button_text,
+                'image' => $finalSlider->image,
+                'position' => $finalSlider->position,
+                'created_at' => $finalSlider->created_at,
+                'updated_at' => $finalSlider->updated_at
+            ];
+
+            Log::info('Dados do slider para resposta: ' . json_encode($sliderData));
 
             return response()->json([
                 'success' => true,
                 'message' => 'Image replaced successfully',
-                'slider' => $slider->fresh()
+                'slider' => $sliderData,
+                'debug_info' => [
+                    'new_image_path' => $newImagePath,
+                    'slider_image_field' => $finalSlider->image,
+                    'full_image_url' => '/storage/' . $finalSlider->image
+                ]
             ]);
 
         } catch (\Illuminate\Validation\ValidationException $e) {
