@@ -24,10 +24,10 @@ class SlidersController extends Controller
             $slider = Slider::findOrFail($slider);
             Log::info('Slider encontrado: ' . json_encode($slider->toArray()));
 
-            return response()->json($slider);
+            return response()->json(['success' => true, 'slider' => $slider]);
         } catch (\Exception $e) {
             Log::error('Erro ao buscar slider: ' . $e->getMessage());
-            return response()->json(['error' => 'Slider not found'], 404);
+            return response()->json(['success' => false, 'error' => 'Slider not found'], 404);
         }
     }
 
@@ -47,7 +47,7 @@ class SlidersController extends Controller
                 'action' => 'required',
                 'target' => 'required|in:_self,_blank',
                 'button_text' => 'required|max:255',
-                'image' => 'nullable|image|max:2048',
+                'image' => 'required|image|max:2048',
             ]);
 
             Log::info('Validação passou');
