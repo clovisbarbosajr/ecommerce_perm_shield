@@ -132,7 +132,9 @@
               <input type="text" class="form-control" name="button_text" placeholder="Enter button text (e.g., Shop Now)" required>
               <div class="invalid-feedback">This field is required</div>
             </div>
-            <div class="col-md-12" id="campoImagem">
+
+            <!-- Campo de imagem para novo slider -->
+            <div class="col-md-12" id="campoImagemNovo">
               <label class="form-label">Slider Image <span class="text-danger">*</span></label>
               <input type="file" class="form-control" name="image" id="inputImageSlider" accept="image/*" required>
               <div class="form-text">Accepted formats: JPG, PNG, GIF. Max size: 2MB</div>
@@ -141,11 +143,34 @@
               </div>
             </div>
 
-            <!-- Field for displaying current image in edit mode -->
-            <div class="col-md-12" id="exibicaoImagem" style="display: none;">
+            <!-- Campo para exibir imagem atual em modo de edição -->
+            <div class="col-md-12" id="exibicaoImagemAtual" style="display: none;">
               <label class="form-label">Current Image</label>
               <div class="mt-2">
                 <img id="imagemAtual" src="#" alt="Current image" class="img-thumbnail" style="max-height: 200px; max-width: 100%;">
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-warning btn-sm" id="btnReplaceImage">
+                  <i class="fas fa-image"></i> Replace Image
+                </button>
+              </div>
+            </div>
+
+            <!-- Campo para substituir imagem em modo de edição -->
+            <div class="col-md-12" id="campoSubstituirImagem" style="display: none;">
+              <label class="form-label">New Image <span class="text-danger">*</span></label>
+              <input type="file" class="form-control" name="replace_image" id="inputReplaceImage" accept="image/*" required>
+              <div class="form-text">Accepted formats: JPG, PNG, GIF. Max size: 2MB</div>
+              <div class="mt-2">
+                <img id="previewReplaceImage" src="#" alt="Preview" class="img-thumbnail d-none" style="max-height: 180px; max-width: 100%;">
+              </div>
+              <div class="mt-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnCancelReplaceImage">
+                  <i class="fas fa-times"></i> Cancel
+                </button>
+                <button type="button" class="btn btn-outline-success btn-sm" id="btnConfirmReplaceImage">
+                  <i class="fas fa-check"></i> Replace Image
+                </button>
               </div>
             </div>
           </div>
@@ -177,6 +202,7 @@
     </div>
   </div>
 </div>
+
 @endsection
 
 @push('js')
@@ -186,194 +212,62 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <!-- Scripts para Sliders -->
 <script>
-// ALL GLOBAL FUNCTIONS
-window.testeBotao = function() {
-    Swal.fire({
-        title: 'JavaScript working!',
-        text: 'The system is operational',
-        icon: 'success',
-        timer: 2000,
-        showConfirmButton: false
-    });
-    console.log('Button test executed');
-};
+// Variáveis globais
+let currentSliderId = null;
+let isEditMode = false;
 
-window.testeRota = function() {
-    console.log('Testing delete route...');
-    $.ajax({
-        url: '/administrativo/sliders/1/delete',
-        method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },
-        data: {},
-        success: function(resp) {
-            console.log('Success:', resp);
-            Swal.fire({
-                title: 'Success!',
-                text: 'Route working! Response: ' + JSON.stringify(resp),
-                icon: 'success'
-            });
-        },
-        error: function(xhr, status, error) {
-            console.error('Error:', xhr.status, error);
-            Swal.fire({
-                title: 'Error!',
-                text: 'Route error: ' + xhr.status + ' - ' + error,
-                icon: 'error'
-            });
-        }
-    });
-};
-
-window.testeShow = function() {
-    console.log('Testing show route...');
-    $.get('/administrativo/sliders/1')
-        .done(function(data) {
-            console.log('Show success:', data);
-            Swal.fire({
-                title: 'Success!',
-                text: 'Show route working! Data: ' + JSON.stringify(data),
-                icon: 'success'
-            });
-        })
-        .fail(function(xhr, status, error) {
-            console.error('Show error:', xhr.status, error);
-            Swal.fire({
-                title: 'Error!',
-                text: 'Show route error: ' + xhr.status,
-                icon: 'error'
-            });
-        });
-};
-
-window.testeFormulario = function() {
-    console.log('Testing form submission...');
-
-    const formData = new FormData();
-    formData.append('small_text', 'Test small');
-    formData.append('big_text', 'Test big');
-    formData.append('action', 'https://example.com');
-    formData.append('target', '_self');
-
-    // Create a test file
-    const blob = new Blob(['test'], { type: 'image/jpeg' });
-    formData.append('image', blob, 'test.jpg');
-
-    $.ajax({
-        url: '/administrativo/sliders',
-        method: 'POST',
-        data: formData,
-        processData: false,
-        contentType: false,
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },
-        success: function(resp) {
-            console.log('Success:', resp);
-            Swal.fire({
-                title: 'Success!',
-                text: 'Form working! Response: ' + JSON.stringify(resp),
-                icon: 'success'
-            });
-        },
-        error: function(xhr, status, error) {
-            console.error('Error:', xhr.status, error);
-            console.error('Response:', xhr.responseText);
-            Swal.fire({
-                title: 'Error!',
-                text: 'Form error: ' + xhr.status + ' - ' + error,
-                icon: 'error'
-            });
-        }
-    });
-};
-
-window.testeCriarSlider = function() {
-    console.log('Testing slider creation...');
-
-    const formData = new FormData();
-    formData.append('small_text', 'Test Slider');
-    formData.append('big_text', 'Test Title');
-    formData.append('action', 'https://test.com');
-    formData.append('target', '_self');
-
-    $.ajax({
-        url: '/administrativo/sliders',
-        method: 'POST',
-        data: formData,
-        processData: false,
-        contentType: false,
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },
-        success: function(resp) {
-            console.log('Slider created:', resp);
-            Swal.fire({
-                title: 'Success!',
-                text: 'Slider created successfully!',
-                icon: 'success'
-            }).then(() => {
-                window.location.reload();
-            });
-        },
-        error: function(xhr, status, error) {
-            console.error('Error creating slider:', xhr.status, error);
-            console.error('Response:', xhr.responseText);
-            Swal.fire({
-                title: 'Error!',
-                text: 'Error creating slider: ' + xhr.status,
-                icon: 'error'
-            });
-        }
-    });
-};
-
-window.editarSlider = function(sliderId) {
+// Função para editar slider
+function editarSlider(sliderId) {
     console.log('Editing slider:', sliderId);
+    currentSliderId = sliderId;
+    isEditMode = true;
 
     $.get(`/administrativo/sliders/${sliderId}`)
         .done(function(data) {
-            console.log('Data received:', data);
+            console.log('Slider data received:', data);
 
-            // Fill form fields
+            // Preencher campos do formulário
             $('#formSlider [name="small_text"]').val(data.small_text);
             $('#formSlider [name="big_text"]').val(data.big_text);
             $('#formSlider [name="action"]').val(data.action);
             $('#formSlider [name="target"]').val(data.target);
-            $('#formSlider [name="button_text"]').val(data.button_text); // Add this line
+            $('#formSlider [name="button_text"]').val(data.button_text);
 
-            // Image preview
+            // Configurar visualização da imagem
             if (data.image) {
+                $('#imagemAtual').attr('src', `/storage/${data.image}`);
                 $('#previewImageSlider').attr('src', `/storage/${data.image}`).removeClass('d-none');
-                $('#imagemAtual').attr('src', `/storage/${data.image}`); // Set image for display
-                console.log('Image loaded:', `/storage/${data.image}`);
             } else {
+                $('#imagemAtual').attr('src', '#');
                 $('#previewImageSlider').addClass('d-none').attr('src', '#');
-                $('#imagemAtual').attr('src', '#'); // Clear image display
             }
 
-            window.sliderEditId = sliderId;
+            // Configurar interface para edição
             $('#modalSliderLabel').text('Edit Slider');
+            $('#campoImagemNovo').hide();
+            $('#exibicaoImagemAtual').show();
+            $('#campoSubstituirImagem').hide();
+            $('#inputImageSlider').prop('required', false);
 
-            // Open modal
+            // Limpar campos de substituição
+            $('#inputReplaceImage').val('');
+            $('#previewReplaceImage').addClass('d-none').attr('src', '#');
+
+            // Abrir modal
             $('#modalSlider').modal('show');
-            console.log('Modal opened for editing');
         })
         .fail(function(xhr, status, error) {
-            console.error('Error loading data:', xhr.status, error);
-            console.error('Response:', xhr.responseText);
+            console.error('Error loading slider data:', xhr.status, error);
             Swal.fire({
                 title: 'Error!',
                 text: 'Error loading slider data: ' + xhr.status,
                 icon: 'error'
             });
         });
-};
+}
 
-window.excluirSlider = function(sliderId) {
-    console.log('Deleting slider:', sliderId);
-
+// Função para excluir slider
+function excluirSlider(sliderId) {
     Swal.fire({
         title: 'Are you sure?',
         text: "You won't be able to revert this!",
@@ -384,8 +278,6 @@ window.excluirSlider = function(sliderId) {
         confirmButtonText: 'Yes, delete it!'
     }).then((result) => {
         if (result.isConfirmed) {
-            console.log('Deletion confirmed');
-
             $.ajax({
                 url: `/administrativo/sliders/${sliderId}/delete`,
                 method: 'POST',
@@ -393,71 +285,87 @@ window.excluirSlider = function(sliderId) {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function(resp) {
-                    console.log('Delete success:', resp);
-                    Swal.fire({
-                        title: 'Deleted!',
-                        text: 'Slider has been deleted.',
-                        icon: 'success',
-                        timer: 2000,
-                        showConfirmButton: false
-                    }).then(() => {
-                        window.location.reload();
-                    });
+                    if (resp.success) {
+                        Swal.fire({
+                            title: 'Deleted!',
+                            text: 'Slider has been deleted.',
+                            icon: 'success',
+                            timer: 2000,
+                            showConfirmButton: false
+                        }).then(() => {
+                            window.location.reload();
+                        });
+                    } else {
+                        Swal.fire({
+                            title: 'Error!',
+                            text: 'Error deleting slider: ' + (resp.error || 'Unknown error'),
+                            icon: 'error'
+                        });
+                    }
                 },
                 error: function(xhr, status, error) {
                     console.error('Delete error:', xhr.status, error);
-                    console.error('Response:', xhr.responseText);
                     Swal.fire({
                         title: 'Error!',
-                        text: 'Error deleting slider: ' + xhr.status,
+                        text: 'Error deleting slider: ' + xhr.status + ' - ' + error,
                         icon: 'error'
                     });
                 }
             });
         }
     });
-};
+}
 
-// Await DOM to be fully loaded
-$(function() {
-        console.log('DOM ready - initializing sliders');
+// Função para substituir imagem
+function replaceSliderImage(sliderId, imageFile) {
+    const formData = new FormData();
+    formData.append('replace_image', imageFile);
 
-    // 1. NEW SLIDER BUTTON - WORKS DIRECTLY WITH HTML ATTRIBUTES
-    // No need for JavaScript, uses data-bs-toggle="modal" data-bs-target="#modalSlider"
+    return $.ajax({
+        url: `/administrativo/sliders/${sliderId}/replace-image`,
+        method: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+}
 
-        // 2. RESET FORM WHEN MODAL OPENS (only for new slider)
+// Event handlers
+$(document).ready(function() {
+    console.log('DOM ready - initializing sliders');
+
+    // Reset do formulário quando modal abre para novo slider
     $('#modalSlider').on('show.bs.modal', function() {
-        console.log('Modal opening');
-
-        // Only reset if not editing
-        if (!window.sliderEditId) {
+        if (!isEditMode) {
             console.log('Resetting form for new slider');
             $('#formSlider')[0].reset();
             $('#previewImageSlider').addClass('d-none').attr('src', '#');
             $('#modalSliderLabel').text('New Slider');
             $('.is-invalid').removeClass('is-invalid');
 
-                        // Show image field for new slider
-            $('#campoImagem').show();
-            $('#exibicaoImagem').hide();
+            // Mostrar campo de imagem para novo slider
+            $('#campoImagemNovo').show();
+            $('#exibicaoImagemAtual').hide();
+            $('#campoSubstituirImagem').hide();
             $('#inputImageSlider').prop('required', true);
-        } else {
-            console.log('Modal opened for editing - not resetting');
-
-            // Hide image field for editing
-            $('#campoImagem').hide();
-            $('#exibicaoImagem').show();
-            $('#inputImageSlider').prop('required', false);
         }
     });
 
-    // Clear edit ID when modal closes
+    // Limpar estado quando modal fecha
     $('#modalSlider').on('hidden.bs.modal', function() {
-        console.log('Modal closed - clearing edit ID');
-        window.sliderEditId = null;
+        console.log('Modal closed - clearing state');
+        currentSliderId = null;
+        isEditMode = false;
+        $('#formSlider')[0].reset();
+        $('#previewImageSlider').addClass('d-none').attr('src', '#');
+        $('#previewReplaceImage').addClass('d-none').attr('src', '#');
+        $('.is-invalid').removeClass('is-invalid');
     });
 
-    // 3. IMAGE PREVIEW
+    // Preview da imagem para novo slider
     $('#inputImageSlider').on('change', function() {
         const file = this.files[0];
         if (file) {
@@ -471,59 +379,129 @@ $(function() {
         }
     });
 
-    // 4. FORM SUBMISSION
-    $('#formSlider').on('submit', function(e) {
-        e.preventDefault();
-        console.log('=== FORM SUBMITTED ===');
-        console.log('Form:', this);
-        console.log('Slider Edit ID:', window.sliderEditId);
+    // Preview da imagem de substituição
+    $('#inputReplaceImage').on('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                $('#previewReplaceImage').attr('src', e.target.result).removeClass('d-none');
+            };
+            reader.readAsDataURL(file);
+        } else {
+            $('#previewReplaceImage').addClass('d-none').attr('src', '#');
+        }
+    });
 
-        const formData = new FormData(this);
-        console.log('FormData created');
+    // Botão para mostrar campo de substituição de imagem
+    $('#btnReplaceImage').on('click', function() {
+        $('#exibicaoImagemAtual').hide();
+        $('#campoSubstituirImagem').show();
+        $('#inputReplaceImage').prop('required', true);
+    });
 
-        // Log form data
-        for (let [key, value] of formData.entries()) {
-            console.log(key + ': ' + value);
+    // Botão para cancelar substituição de imagem
+    $('#btnCancelReplaceImage').on('click', function() {
+        $('#campoSubstituirImagem').hide();
+        $('#exibicaoImagemAtual').show();
+        $('#inputReplaceImage').val('');
+        $('#previewReplaceImage').addClass('d-none').attr('src', '#');
+        $('#inputReplaceImage').prop('required', false);
+    });
+
+    // Botão para confirmar substituição de imagem
+    $('#btnConfirmReplaceImage').on('click', function() {
+        const file = $('#inputReplaceImage')[0].files[0];
+
+        if (!file) {
+            Swal.fire({
+                title: 'Image Required',
+                text: 'Please select a new image',
+                icon: 'warning'
+            });
+            return;
         }
 
+        // Loading
+        const $btn = $(this);
+        const originalText = $btn.html();
+        $btn.html('<i class="fas fa-spinner fa-spin"></i> Replacing...').prop('disabled', true);
+
+        // Substituir imagem
+        replaceSliderImage(currentSliderId, file)
+            .done(function(resp) {
+                if (resp.success) {
+                    // Atualizar interface
+                    if (resp.slider && resp.slider.image) {
+                        $('#imagemAtual').attr('src', `/storage/${resp.slider.image}`);
+
+                        // Atualizar imagem no card de listagem
+                        const cardImage = $(`.slider-card[data-id="${currentSliderId}"] .text-center.mb-3 img`);
+                        if (cardImage.length) {
+                            cardImage.attr('src', `/storage/${resp.slider.image}`);
+                        }
+                    }
+
+                    // Voltar para exibição da imagem atual
+                    $('#campoSubstituirImagem').hide();
+                    $('#exibicaoImagemAtual').show();
+                    $('#inputReplaceImage').val('');
+                    $('#previewReplaceImage').addClass('d-none').attr('src', '#');
+                    $('#inputReplaceImage').prop('required', false);
+
+                    Swal.fire({
+                        title: 'Success!',
+                        text: 'Image replaced successfully!',
+                        icon: 'success',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                } else {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: resp.error || 'Failed to replace image',
+                        icon: 'error'
+                    });
+                }
+            })
+            .fail(function(xhr, status, error) {
+                console.error('Image replacement error:', xhr.status, error);
+                let errorMessage = 'Error replacing image';
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    errorMessage = xhr.responseJSON.error;
+                }
+                Swal.fire({
+                    title: 'Error!',
+                    text: errorMessage,
+                    icon: 'error'
+                });
+            })
+            .always(function() {
+                $btn.html(originalText).prop('disabled', false);
+            });
+    });
+
+    // Submissão do formulário
+    $('#formSlider').on('submit', function(e) {
+        e.preventDefault();
+        console.log('Form submitted');
+
+        const formData = new FormData(this);
         const $form = $(this);
         const $submitBtn = $form.find('button[type="submit"]');
-        console.log('Submit button found:', $submitBtn.length);
 
-        // Validation
+        // Validação
         let isValid = true;
-        console.log('Starting validation...');
-
         $form.find('[required]').each(function() {
-            console.log('Validating field:', $(this).attr('name'), 'Value:', $(this).val());
             if (!$(this).val().trim()) {
                 $(this).addClass('is-invalid');
                 isValid = false;
-                console.log('Invalid field:', $(this).attr('name'));
             } else {
                 $(this).removeClass('is-invalid');
             }
         });
 
-        // Specific validation for image (only for new slider)
-        if (!window.sliderEditId) {
-            console.log('Validating image for new slider...');
-            const $imageInput = $form.find('[name="image"]');
-            console.log('Image field found:', $imageInput.length);
-            if ($imageInput.length && !$imageInput[0].files[0]) {
-                $imageInput.addClass('is-invalid');
-                isValid = false;
-                console.log('Image required but not provided');
-            } else if ($imageInput.length) {
-                $imageInput.removeClass('is-invalid');
-                console.log('Image valid');
-            }
-        }
-
-        console.log('Final validation:', isValid);
-
         if (!isValid) {
-            console.log('Invalid form - displaying error');
             Swal.fire({
                 title: 'Required fields',
                 text: 'Please fill in all required fields',
@@ -532,21 +510,18 @@ $(function() {
             return;
         }
 
-        console.log('Valid form - sending...');
-
         // Loading
         const originalText = $submitBtn.html();
         $submitBtn.html('<i class="fas fa-spinner fa-spin"></i> Saving...').prop('disabled', true);
 
-        // Submission
-        const url = window.sliderEditId ? `/administrativo/sliders/${window.sliderEditId}/update` : '/administrativo/sliders';
-        console.log('Request URL:', url);
-        console.log('Method:', 'POST');
-        console.log('CSRF Token:', $('meta[name="csrf-token"]').attr('content'));
+        // Determinar URL e método
+        const url = isEditMode ? `/administrativo/sliders/${currentSliderId}/update` : '/administrativo/sliders';
+        const method = 'POST';
 
+        // Submissão do formulário
         $.ajax({
             url: url,
-            method: 'POST',
+            method: method,
             data: formData,
             processData: false,
             contentType: false,
@@ -554,10 +529,7 @@ $(function() {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(resp) {
-                console.log('=== SUCCESS RESPONSE ===');
-                console.log('Full response:', resp);
                 if (resp.success) {
-                    console.log('Slider saved successfully');
                     Swal.fire({
                         title: 'Success!',
                         text: 'Slider saved successfully!',
@@ -565,12 +537,10 @@ $(function() {
                         timer: 2000,
                         showConfirmButton: false
                     }).then(() => {
-                        console.log('Closing modal and reloading...');
                         $('#modalSlider').modal('hide');
                         setTimeout(() => window.location.reload(), 500);
                     });
                 } else {
-                    console.log('Error in response:', resp);
                     Swal.fire({
                         title: 'Error!',
                         text: 'Error saving slider: ' + (resp.error || 'Unknown error'),
@@ -579,13 +549,7 @@ $(function() {
                 }
             },
             error: function(xhr, status, error) {
-                console.log('=== AJAX ERROR ===');
-                console.error('Status:', xhr.status);
-                console.error('Status Text:', xhr.statusText);
-                console.error('Error:', error);
-                console.error('Response Text:', xhr.responseText);
-                console.error('Response JSON:', xhr.responseJSON);
-
+                console.error('Form submission error:', xhr.status, error);
                 Swal.fire({
                     title: 'Error!',
                     text: 'Error saving slider: ' + xhr.status + ' - ' + error,
@@ -593,13 +557,12 @@ $(function() {
                 });
             },
             complete: function() {
-                console.log('Request complete - restoring button');
                 $submitBtn.html(originalText).prop('disabled', false);
             }
         });
     });
 
-    // 7. REORDERING (SortableJS)
+    // Reordenação com SortableJS
     const grid = document.getElementById('slidersGrid');
     if (grid) {
         new Sortable(grid, {
@@ -621,7 +584,7 @@ $(function() {
                     data: JSON.stringify({order: order}),
                     success: function(resp) {
                         if (resp.success) {
-                            console.log('Order updated');
+                            console.log('Order updated successfully');
                         }
                     }
                 });

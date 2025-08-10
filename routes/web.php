@@ -174,6 +174,7 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
             Route::post('/reorder', 'reorder')->name('reorder');
             Route::get('/{slider}', 'show')->name('show');
             Route::post('/{slider}/update', 'update')->name('update');
+            Route::post('/{slider}/replace-image', 'replaceImage')->name('replace-image');
             Route::post('/{slider}/delete', 'destroy')->name('destroy');
         });
 

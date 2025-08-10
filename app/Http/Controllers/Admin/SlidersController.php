@@ -27,7 +27,7 @@ class SlidersController extends Controller
             return response()->json($slider);
         } catch (\Exception $e) {
             Log::error('Erro ao buscar slider: ' . $e->getMessage());
-            return response()->json(['error' => 'Slider não encontrado'], 404);
+            return response()->json(['error' => 'Slider not found'], 404);
         }
     }
 
@@ -79,7 +79,6 @@ class SlidersController extends Controller
     {
         Log::info('=== UPDATE SLIDER ===');
         Log::info('ID do slider: ' . $slider);
-        Log::info('Dados recebidos: ' . json_encode($request->all()));
 
         try {
             $slider = Slider::findOrFail($slider);
@@ -90,28 +89,81 @@ class SlidersController extends Controller
                 'action' => 'required',
                 'target' => 'required|in:_self,_blank',
                 'button_text' => 'required|max:255',
-                'image' => 'nullable|image|max:2048',
             ]);
 
             Log::info('Validação passou');
 
-            if ($request->hasFile('image')) {
-                Storage::disk('public')->delete($slider->image);
-                $data['image'] = $request->file('image')->store('sliders', 'public');
-                Log::info('Nova imagem salva: ' . $data['image']);
-            }
-
             $slider->update($data);
             Log::info('Slider atualizado com sucesso');
 
-            return response()->json(['success' => true, 'slider' => $slider]);
+            return response()->json([
+                'success' => true,
+                'slider' => $slider->fresh(),
+                'message' => 'Slider updated successfully'
+            ]);
         } catch (\Exception $e) {
             Log::error('Erro ao atualizar slider: ' . $e->getMessage());
+            Log::error('Stack trace: ' . $e->getTraceAsString());
             return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
         }
     }
 
-            public function destroy($slider)
+    /**
+     * Substitui apenas a imagem do slider
+     */
+    public function replaceImage(Request $request, $slider)
+    {
+        Log::info('=== REPLACE IMAGE SLIDER ===');
+        Log::info('ID do slider: ' . $slider);
+
+        try {
+            $slider = Slider::findOrFail($slider);
+
+            // Validar a imagem
+            $request->validate([
+                'replace_image' => 'required|image|max:2048',
+            ]);
+
+            // Verifica se o slider já possui uma imagem
+            if ($slider->image) {
+                // Remove a imagem antiga
+                Storage::disk('public')->delete($slider->image);
+                Log::info('Imagem antiga removida: ' . $slider->image);
+            }
+
+            // Salva a nova imagem
+            $newImagePath = $request->file('replace_image')->store('sliders', 'public');
+            Log::info('Nova imagem salva: ' . $newImagePath);
+
+            // Atualiza apenas o campo da imagem
+            $slider->update(['image' => $newImagePath]);
+
+            Log::info('Imagem do slider substituída com sucesso');
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Image replaced successfully',
+                'slider' => $slider->fresh()
+            ]);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            Log::error('Erro de validação: ' . json_encode($e->errors()));
+            return response()->json([
+                'success' => false,
+                'error' => 'Invalid file. Please make sure it is a valid image with maximum size of 2MB.'
+            ], 422);
+        } catch (\Exception $e) {
+            Log::error('Erro ao substituir imagem do slider: ' . $e->getMessage());
+            Log::error('Stack trace: ' . $e->getTraceAsString());
+
+            return response()->json([
+                'success' => false,
+                'error' => 'Internal server error. Please try again.'
+            ], 500);
+        }
+    }
+
+    public function destroy($slider)
     {
         Log::info('=== DESTROY SLIDER ===');
         Log::info('ID do slider: ' . $slider);
