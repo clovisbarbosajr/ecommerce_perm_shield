@@ -16,6 +16,7 @@ mix.js('resources/js/app.js', 'public/js')
     .postCss('resources/css/app.css', 'public/css', [])
     .styles([
         'public/template/rs-plugin/css/settings.css',
+        'public/template/css/slider-arrows.css',
         'public/template/css/bootstrap.min.css',
         'public/template/css/font-awesome.min.css',
         'public/template/css/ionicons.min.css',

@@ -1,0 +1,132 @@
+/* Custom Slider Navigation Arrows - FontAwesome Icons */
+
+/* Sobrescrever as setas de navegação do slider Revolution com máxima especificidade */
+html body .tp-banner-container .tp-leftarrow.preview1:after,
+html body .tp-banner-container .tp-rightarrow.preview1:after {
+    content: "" !important;
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-size: 24px !important;
+    line-height: 1 !important;
+    color: #fff !important;
+    text-align: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Seta esquerda */
+html body .tp-banner-container .tp-leftarrow.preview1:after {
+    content: "\f053" !important; /* fa-chevron-left */
+}
+
+/* Seta direita */
+html body .tp-banner-container .tp-rightarrow.preview1:after {
+    content: "\f054" !important; /* fa-chevron-right */
+}
+
+/* Hover effects */
+html body .tp-banner-container .tp-leftarrow.preview1:hover:after,
+html body .tp-banner-container .tp-rightarrow.preview1:hover:after {
+    color: #1b1f49 !important;
+    background: #fff !important;
+}
+
+/* Garantir que as setas sejam visíveis */
+html body .tp-banner-container .tp-leftarrow.preview1,
+html body .tp-banner-container .tp-rightarrow.preview1 {
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.3s ease !important;
+    position: absolute !important;
+    z-index: 1000 !important;
+    cursor: pointer !important;
+}
+
+/* Posicionamento das setas */
+html body .tp-banner-container .tp-leftarrow.preview1 {
+    left: 20px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+html body .tp-banner-container .tp-rightarrow.preview1 {
+    right: 20px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+/* Responsividade para dispositivos móveis */
+@media only screen and (max-width: 767px) {
+    html body .tp-banner-container .tp-leftarrow.preview1,
+    html body .tp-banner-container .tp-rightarrow.preview1 {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    html body .tp-banner-container .tp-leftarrow.preview1:after,
+    html body .tp-banner-container .tp-rightarrow.preview1:after {
+        font-size: 20px !important;
+    }
+
+    html body .tp-banner-container .tp-leftarrow.preview1 {
+        left: 10px !important;
+    }
+
+    html body .tp-banner-container .tp-rightarrow.preview1 {
+        right: 10px !important;
+    }
+}
+
+/* Fallback para garantir que as setas sejam visíveis mesmo sem o container */
+html body .tp-leftarrow.preview1:after,
+html body .tp-rightarrow.preview1:after {
+    content: "" !important;
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-size: 24px !important;
+    line-height: 1 !important;
+    color: #fff !important;
+    text-align: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+html body .tp-leftarrow.preview1:after {
+    content: "\f053" !important; /* fa-chevron-left */
+}
+
+html body .tp-rightarrow.preview1:after {
+    content: "\f054" !important; /* fa-chevron-right */
+}
+
+/* Estilos adicionais para garantir visibilidade */
+.tp-leftarrow.preview1,
+.tp-rightarrow.preview1 {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.3s ease !important;
+    position: absolute !important;
+    z-index: 1000 !important;
+    cursor: pointer !important;
+}
+
+.tp-leftarrow.preview1 {
+    left: 20px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+.tp-rightarrow.preview1 {
+    right: 20px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
