@@ -108,23 +108,49 @@
                                                 placeholder="">
                                         </label>
                                     </li>
-                                    <li class="col-sm-6">
-                                        <label>Product *
 
-                                            {{-- <input type="text" class="form-control" name="product_name" id="product_name"
-                                                placeholder=""> --}}
-                                        </label>
-                                        <select class="form-control" name="product_id" id="product_id">
-                                            <option  value="">Select a Product</option>
+                                    <!--======= PRODUCTS SECTION =========-->
+                                    <li class="col-sm-12">
+                                        <h6 class="margin-top-25">Products:</h6>
+                                        <div id="products-container">
+                                            <!-- Product row template -->
+                                            <div class="product-row" data-product-index="0">
+                                                <div class="product-fields">
+                                                    <div class="product-field">
+                                                        <label>Product *
+                                                            <select class="form-control product-select" name="products[0][product_id]" required>
+                                                                <option value="">Select a Product</option>
+                                                                @foreach ($products as $product)
+                                                                    <option value="{{$product->id}}">{{ $product->product_title }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </label>
+                                                    </div>
+                                                    <div class="product-field">
+                                                        <label>Quantity *
+                                                            <input type="number" step="1" min="1" class="form-control product-quantity"
+                                                                   name="products[0][quantity]" value="1" required>
+                                                        </label>
+                                                    </div>
+                                                    <div class="product-field remove-field">
+                                                        <label>&nbsp;</label>
+                                                        <button type="button" class="btn btn-danger btn-sm remove-product"
+                                                                onclick="removeProduct(this)">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
 
-                                            @foreach ($products as $product)
-
-                                                <option value="{{$product->id}}">{{ $product->product_title }}</option>
-
-                                            @endforeach
-
-                                        </select>
+                                        <!-- Add Product Button -->
+                                        <div class="add-product-container">
+                                            <button type="button" class="btn btn-secondary btn-sm" onclick="addProduct()">
+                                                <i class="fa fa-plus"></i> Add Another Product
+                                            </button>
+                                        </div>
                                     </li>
+
                                     <li class="col-sm-12">
                                         <label>Upload Your Invoice *
                                             <input type="file" class="form-control" name="invoice_field" id="invoice_field"
@@ -132,21 +158,14 @@
                                         </label>
                                     </li>
 
-                                    <li class="col-sm-6">
-                                        <label>Quantity
-                                            <input type="number" step="1" min="1" class="form-control"
-                                                name="quantity" value="1" id="quantity" placeholder="">
-                                        </label>
-                                    </li>
                                     <li class="col-sm-7">
                                         <div id="recaptchaContainer"></div>
                                         <div class="g-recaptcha" data-sitekey="{{ env('WEBSITE_KEY', '6LcRWLgpAAAAAASQv_KLrARI1KKZIR-fvdSYVP8B') }}"></div>
                                     </li>
 
-
                                     <li class="col-sm-12">
                                         <button type="submit" value="submit" class="btn" id="btn_submit"
-                                            onClick="proceed();">Register Product</button>
+                                            onClick="proceed();">Register Products</button>
                                     </li>
                                 </ul>
                             </form>
@@ -162,10 +181,251 @@
 @push('javascript')
 <script defer src="https://code.getmdl.io/1.3.0/material.min.js"></script>
 <script defer src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+<script>
+let productIndex = 1;
+
+function addProduct() {
+    const container = document.getElementById('products-container');
+    const newRow = document.createElement('div');
+    newRow.className = 'product-row';
+    newRow.setAttribute('data-product-index', productIndex);
+
+    newRow.innerHTML = `
+        <div class="product-fields">
+            <div class="product-field">
+                <label>Product *
+                    <select class="form-control product-select" name="products[${productIndex}][product_id]" required>
+                        <option value="">Select a Product</option>
+                        @foreach ($products as $product)
+                            <option value="{{$product->id}}">{{ $product->product_title }}</option>
+                        @endforeach
+                    </select>
+                </label>
+            </div>
+            <div class="product-field">
+                <label>Quantity *
+                    <input type="number" step="1" min="1" class="form-control product-quantity"
+                           name="products[${productIndex}][quantity]" value="1" required>
+                </label>
+            </div>
+            <div class="product-field remove-field">
+                <label>&nbsp;</label>
+                <button type="button" class="btn btn-danger btn-sm remove-product"
+                        onclick="removeProduct(this)">
+                    <i class="fa fa-trash"></i>
+                </button>
+            </div>
+        </div>
+    `;
+
+    container.appendChild(newRow);
+    productIndex++;
+
+    // Show remove button on first row if there are multiple products
+    updateRemoveButtons();
+}
+
+function removeProduct(button) {
+    const productRow = button.closest('.product-row');
+    productRow.remove();
+
+    // Reindex remaining products
+    reindexProducts();
+    updateRemoveButtons();
+}
+
+function reindexProducts() {
+    const productRows = document.querySelectorAll('.product-row');
+    productRows.forEach((row, index) => {
+        row.setAttribute('data-product-index', index);
+
+        // Update select name
+        const select = row.querySelector('.product-select');
+        select.name = `products[${index}][product_id]`;
+
+        // Update quantity name
+        const quantity = row.querySelector('.product-quantity');
+        quantity.name = `products[${index}][quantity]`;
+    });
+
+    productIndex = productRows.length;
+}
+
+function updateRemoveButtons() {
+    const productRows = document.querySelectorAll('.product-row');
+    const removeButtons = document.querySelectorAll('.remove-product');
+
+    // Hide remove button if there's only one product
+    if (productRows.length === 1) {
+        removeButtons.forEach(btn => btn.style.display = 'none');
+    } else {
+        removeButtons.forEach(btn => btn.style.display = 'inline-block');
+    }
+}
+
+// Initialize remove buttons visibility
+document.addEventListener('DOMContentLoaded', function() {
+    updateRemoveButtons();
+});
+
+// Validate form before submission
+function proceed() {
+    const productRows = document.querySelectorAll('.product-row');
+    let isValid = true;
+
+    // Check if at least one product is selected
+    productRows.forEach((row, index) => {
+        const select = row.querySelector('.product-select');
+        const quantity = row.querySelector('.product-quantity');
+
+        if (!select.value) {
+            alert(`Please select a product for row ${index + 1}`);
+            isValid = false;
+            return;
+        }
+
+        if (!quantity.value || quantity.value < 1) {
+            alert(`Please enter a valid quantity for row ${index + 1}`);
+            isValid = false;
+            return;
+        }
+    });
+
+    if (!isValid) {
+        event.preventDefault();
+        return false;
+    }
+
+    return true;
+}
+</script>
 @endpush
 
 @push('css')
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 <link rel="stylesheet" href="https://code.getmdl.io/1.3.0/material.indigo-pink.min.css">
+
+<style>
+.product-row {
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.product-row:hover {
+    background-color: #f0f0f0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+.product-fields {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.product-field {
+    flex: 1;
+    min-width: 200px;
+}
+
+.product-field.remove-field {
+    flex: 0 0 auto;
+    min-width: 80px;
+}
+
+.product-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.product-field .form-control {
+    width: 100%;
+    height: 38px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.product-field .form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25);
+    outline: none;
+}
+
+.remove-product {
+    width: 100%;
+    height: 38px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.add-product-container {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+    transform: translateY(-1px);
+    transition: all 0.2s ease;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .product-fields {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .product-field {
+        min-width: 100%;
+    }
+
+    .product-field.remove-field {
+        min-width: 100px;
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 576px) {
+    .product-row {
+        padding: 15px;
+    }
+
+    .product-fields {
+        gap: 12px;
+    }
+}
+</style>
 @endpush
 

@@ -31,7 +31,6 @@ class ActionsController extends Controller
 
     public function sendWarrantyForm(Request $request)
     {
-
         $request->validate([
             'first_name' => 'required',
             'email' => ['required', 'email'],
@@ -41,9 +40,10 @@ class ActionsController extends Controller
             'state' => 'required',
             'zipcode' => 'required',
             'store_name' => 'required',
-            'product_id' => 'required',
+            'products' => 'required|array|min:1',
+            'products.*.product_id' => 'required|exists:products,id',
+            'products.*.quantity' => 'required|integer|min:1',
             'invoice_field' => 'required',
-            'quantity' => 'numeric',
         ]);
 
         $upload = new Upload();
@@ -59,32 +59,33 @@ class ActionsController extends Controller
             'state',
             'zipcode',
             'store_name',
-            'product_id',
             'date',
-            'quantity',
         ]);
 
         $folderName = Str::slug($request->store_name.' '.$request->first_name);
 
         $data['invoice_file'] = $upload->handleUpload($request->file('invoice_field'), 'invoices', $folderName);
 
+        // Criar a warranty sem produtos
         $warranty = WarrantyCoverage::create($data);
 
-        // Enviar email pro admin
+        // Adicionar produtos à warranty
+        if ($request->has('products') && is_array($request->products)) {
+            $warranty->attachProducts($request->products);
+        }
 
+        // Enviar email pro admin
         $warrantyMail = new WarrantyMail([
             'warranty_request' => $warranty
         ]);
-
-        // return $warrantyMail;
 
         Mail::to(env('WARRANTY_EMAIL', 'warranty@permshield.com'))
             ->send($warrantyMail);
 
         if ($warranty) {
-            return redirect()->back()->withSuccess('Success! Your data has been sent for analysis!');
+            return redirect()->back()->withSuccess('Success! Your warranty registration has been sent for analysis!');
         }
 
-        return redirect()->back()->withErrors('Oops... There was an error sending your data for analysis. Try again later.');
+        return redirect()->back()->withErrors('Oops... There was an error sending your warranty registration. Try again later.');
     }
 }

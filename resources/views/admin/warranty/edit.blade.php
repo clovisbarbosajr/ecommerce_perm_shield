@@ -210,54 +210,110 @@
                             </div>
                             <!--end::Purchase Information-->
 
-                                                                                                                <!--begin::Product & Quantity Information-->
+                            <!--begin::Products Information-->
                             <div class="card">
-                                <div class="card-header">
+                                <div class="card-header d-flex justify-content-between align-items-center">
                                     <h3 class="card-title">
-                                        <i class="fa fa-box text-primary me-2"></i>
-                                        Product & Quantity Information
+                                        <i class="fa fa-boxes text-primary me-2"></i>
+                                        Products Information
                                     </h3>
+                                    <button type="button" class="btn btn-sm btn-primary" onclick="addProductRow()">
+                                        <i class="fa fa-plus me-1"></i> Add Product
+                                    </button>
                                 </div>
                                 <div class="card-body">
-                                    <div class="row">
-                                        <!-- Product Selection -->
-                                        <div class="col-md-8 mb-5">
-                                            <label class="required form-label">
-                                                <i class="fa fa-tag me-1"></i>Product
-                                            </label>
-                                            <select name="product_id" class="form-select" id="product-select" required>
-                                                <option value="">Select a product</option>
-                                                @foreach ($products as $product)
-                                                    <option value="{{ $product->id }}" {{ old('product_id', $warranty->product_id) == $product->id ? 'selected' : '' }}>
-                                                        #{{ $product->id }} - {{ $product->product_title }} ({{ $product->category->category_title ?? 'No Category' }})
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                            <div class="form-text">
-                                                <a href="{{ route('admin.products.new') }}" target="_blank" class="text-primary">
-                                                    <i class="fa fa-plus"></i> Create new product
-                                                </a>
+                                    <div id="products-container">
+                                        @if($warranty->products && $warranty->products->count() > 0)
+                                            @foreach($warranty->products as $index => $product)
+                                                <div class="product-row mb-4" data-product-index="{{ $index }}">
+                                                    <div class="row">
+                                                        <div class="col-md-6 mb-3">
+                                                            <label class="required form-label">
+                                                                <i class="fa fa-tag me-1"></i>Product
+                                                            </label>
+                                                            <select name="products[{{ $index }}][product_id]" class="form-select product-select" required>
+                                                                <option value="">Select a product</option>
+                                                                @foreach ($products as $availableProduct)
+                                                                    <option value="{{ $availableProduct->id }}"
+                                                                            {{ $product->id == $availableProduct->id ? 'selected' : '' }}>
+                                                                        #{{ $availableProduct->id }} - {{ $availableProduct->product_title }}
+                                                                        ({{ $availableProduct->category->category_title ?? 'No Category' }})
+                                                                    </option>
+                                                                @endforeach
+                                                            </select>
+                                                            @error("products.{$index}.product_id")
+                                                                <div class="text-danger"><i class="fa fa-exclamation-triangle me-1"></i>{{ $message }}</div>
+                                                            @enderror
+                                                        </div>
+                                                        <div class="col-md-4 mb-3">
+                                                            <label class="required form-label">
+                                                                <i class="fa fa-hashtag me-1"></i>Quantity
+                                                            </label>
+                                                            <input type="number" name="products[{{ $index }}][quantity]"
+                                                                   class="form-control product-quantity"
+                                                                   value="{{ old("products.{$index}.quantity", $product->pivot->quantity) }}"
+                                                                   min="1" max="999" required
+                                                                   title="Quantity must be between 1 and 999">
+                                                            @error("products.{$index}.quantity")
+                                                                <div class="text-danger"><i class="fa fa-exclamation-triangle me-1"></i>{{ $message }}</div>
+                                                            @enderror
+                                                        </div>
+                                                        <div class="col-md-2 mb-3 d-flex align-items-end">
+                                                            @if($index > 0)
+                                                                <button type="button" class="btn btn-danger btn-sm" onclick="removeProductRow(this)">
+                                                                    <i class="fa fa-trash"></i>
+                                                                </button>
+                                                            @endif
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        @else
+                                            <!-- Default empty product row -->
+                                            <div class="product-row mb-4" data-product-index="0">
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-3">
+                                                        <label class="required form-label">
+                                                            <i class="fa fa-tag me-1"></i>Product
+                                                        </label>
+                                                        <select name="products[0][product_id]" class="form-select product-select" required>
+                                                            <option value="">Select a product</option>
+                                                            @foreach ($products as $availableProduct)
+                                                                <option value="{{ $availableProduct->id }}">
+                                                                    #{{ $availableProduct->id }} - {{ $availableProduct->product_title }}
+                                                                    ({{ $availableProduct->category->category_title ?? 'No Category' }})
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                        @error("products.0.product_id")
+                                                            <div class="text-danger"><i class="fa fa-exclamation-triangle me-1"></i>{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
+                                                    <div class="col-md-4 mb-3">
+                                                        <label class="required form-label">
+                                                            <i class="fa fa-hashtag me-1"></i>Quantity
+                                                        </label>
+                                                        <input type="number" name="products[0][quantity]"
+                                                               class="form-control product-quantity"
+                                                               value="{{ old("products.0.quantity", 1) }}"
+                                                               min="1" max="999" required
+                                                               title="Quantity must be between 1 and 999">
+                                                        @error("products.0.quantity")
+                                                            <div class="text-danger"><i class="fa fa-exclamation-triangle me-1"></i>{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
+                                                    <div class="col-md-2 mb-3 d-flex align-items-end">
+                                                        <!-- First row cannot be removed -->
+                                                    </div>
+                                                </div>
                                             </div>
-                                            @error('product_id')
-                                                <div class="text-danger"><i class="fa fa-exclamation-triangle me-1"></i>{{ $message }}</div>
-                                            @enderror
-                                        </div>
-
-                                        <!-- Quantity -->
-                                        <div class="col-md-4 mb-5">
-                                            <label class="required form-label">
-                                                <i class="fa fa-hashtag me-1"></i>Quantity
-                                            </label>
-                                            <input type="number" name="quantity" class="form-control" value="{{ old('quantity', $warranty->quantity) }}" min="1" max="999" required title="Quantity must be between 1 and 999">
-                                            @error('quantity')
-                                                <div class="text-danger"><i class="fa fa-exclamation-triangle me-1"></i>{{ $message }}</div>
-                                            @enderror
-                                        </div>
+                                        @endif
                                     </div>
+
 
                                 </div>
                             </div>
-                            <!--end::Product & Quantity Information-->
+
 
                             <!--begin::Files Information (read-only)-->
                             @if($warranty->invoice_file)
@@ -283,7 +339,6 @@
                                                     <i class="fa fa-certificate"></i> View Certificate
                                                 </a>
                                             </div>
-                                        </div>
                                         @endif
                                     </div>
                                 </div>
@@ -320,39 +375,107 @@
 
 @push('js')
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize select2 for better product selection
+let productIndex = {{ $warranty->products && $warranty->products->count() > 0 ? $warranty->products->count() : 1 }};
+
+function addProductRow() {
+    const container = document.getElementById('products-container');
+    const newRow = document.createElement('div');
+    newRow.className = 'product-row mb-4';
+    newRow.setAttribute('data-product-index', productIndex);
+
+    newRow.innerHTML = `
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="required form-label">
+                    <i class="fa fa-tag me-1"></i>Product
+                </label>
+                <select name="products[${productIndex}][product_id]" class="form-select product-select" required>
+                    <option value="">Select a product</option>
+                    @foreach ($products as $availableProduct)
+                        <option value="{{ $availableProduct->id }}">
+                            #{{ $availableProduct->id }} - {{ $availableProduct->product_title }}
+                            ({{ $availableProduct->category->category_title ?? 'No Category' }})
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="required form-label">
+                    <i class="fa fa-hashtag me-1"></i>Quantity
+                </label>
+                <input type="number" name="products[${productIndex}][quantity]"
+                       class="form-control product-quantity"
+                       value="1" min="1" max="999" required
+                       title="Quantity must be between 1 and 999">
+            </div>
+            <div class="col-md-2 mb-3 d-flex align-items-end">
+                <button type="button" class="btn btn-danger btn-sm" onclick="removeProductRow(this)">
+                    <i class="fa fa-trash"></i>
+                </button>
+            </div>
+        </div>
+    `;
+
+    container.appendChild(newRow);
+    productIndex++;
+
+    // Initialize select2 for new row if available
     if (typeof $.fn.select2 !== 'undefined') {
-        $('#product-select').select2({
+        newRow.querySelector('.product-select').select2({
             placeholder: 'Select a product',
             allowClear: true,
-            width: '100%',
-            language: {
-                noResults: function() {
-                    return "No products found";
-                },
-                searching: function() {
-                    return "Searching...";
-                }
-            }
+            width: '100%'
         });
     }
+}
 
-    // Simple search functionality for native select
-    const productSelect = document.getElementById('product-select');
-    if (productSelect) {
-        productSelect.addEventListener('keyup', function(e) {
-            const searchTerm = e.target.value.toLowerCase();
-            const options = productSelect.querySelectorAll('option');
+function removeProductRow(button) {
+    const productRow = button.closest('.product-row');
+    if (productRow) {
+        productRow.remove();
+        reindexProducts();
+    }
+}
 
-            options.forEach(option => {
-                if (option.value === '') return; // Skip placeholder
+function reindexProducts() {
+    const productRows = document.querySelectorAll('.product-row');
+    productRows.forEach((row, index) => {
+        row.setAttribute('data-product-index', index);
 
-                const text = option.textContent.toLowerCase();
-                if (text.includes(searchTerm)) {
-                    option.style.display = '';
-                } else {
-                    option.style.display = 'none';
+        // Update name attributes
+        const productSelect = row.querySelector('.product-select');
+        const quantityInput = row.querySelector('.product-quantity');
+
+        if (productSelect) {
+            productSelect.name = `products[${index}][product_id]`;
+        }
+        if (quantityInput) {
+            quantityInput.name = `products[${index}][quantity]`;
+        }
+
+        // Update remove button visibility (first row cannot be removed)
+        const removeButton = row.querySelector('.btn-danger');
+        if (removeButton) {
+            removeButton.style.display = index === 0 ? 'none' : 'block';
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize select2 for existing product selects
+    if (typeof $.fn.select2 !== 'undefined') {
+        document.querySelectorAll('.product-select').forEach(select => {
+            $(select).select2({
+                placeholder: 'Select a product',
+                allowClear: true,
+                width: '100%',
+                language: {
+                    noResults: function() {
+                        return "No products found";
+                    },
+                    searching: function() {
+                        return "Searching...";
+                    }
                 }
             });
         });
@@ -375,17 +498,6 @@ document.addEventListener('DOMContentLoaded', function() {
     tooltipTriggerList.map(function (tooltipTriggerEl) {
         return new bootstrap.Tooltip(tooltipTriggerEl);
     });
-
-    // Product selection functionality
-    const productSelect = document.getElementById('product-select');
-    if (productSelect) {
-        productSelect.addEventListener('change', function() {
-            const selectedOption = this.options[this.selectedIndex];
-            if (selectedOption.value) {
-                console.log('Product selected:', selectedOption.value);
-            }
-        });
-    }
 });
 </script>
 @endpush

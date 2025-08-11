@@ -88,46 +88,65 @@
                                     </thead>
                                     <tbody class="fw-semibold text-gray-600">
                                         <!--begin::Products-->
-
-                                        @foreach ($warranty->products as $product)
-                                            <tr>
-                                                <!--begin::Product-->
-                                                <td>
-                                                    <div class="d-flex align-items-center">
-                                                        <!--begin::Thumbnail-->
-                                                        <a href="{{ route('product.single', $product->product_slug) }}"
-                                                            class="symbol symbol-50px">
-                                                            @if (count($product->images) > 0)
-                                                                <span class="symbol-label"
-                                                                style="background-image:url({{ asset('storage/'.$product->images[0]->file) }});"></span>
-                                                            @else
-                                                                <span class="symbol-label"
-                                                                style="background-image:url(assets/media//stock/ecommerce/1.gif);"></span>
-                                                            @endif
-                                                        </a>
-                                                        <!--end::Thumbnail-->
-                                                        <!--begin::Title-->
-                                                        <div class="ms-5">
-                                                            <div class="fw-bold"><a href="{{ route('product.single', $product->product_slug) }}">{{ $product->product_title }}</a></div>
-                                                            <div class="fs-7 text-muted">{{ $product->category->category_title }}</div>
+                                        @if($warranty->products && $warranty->products->count() > 0)
+                                            @foreach ($warranty->products as $product)
+                                                <tr>
+                                                    <!--begin::Product-->
+                                                    <td>
+                                                        <div class="d-flex align-items-center">
+                                                            <!--begin::Thumbnail-->
+                                                            <a href="{{ route('product.single', $product->product_slug) }}"
+                                                                class="symbol symbol-50px">
+                                                                @if (count($product->images) > 0)
+                                                                    <span class="symbol-label"
+                                                                    style="background-image:url({{ asset('storage/'.$product->images[0]->file) }});"></span>
+                                                                @else
+                                                                    <span class="symbol-label"
+                                                                    style="background-image:url(assets/media//stock/ecommerce/1.gif);"></span>
+                                                                @endif
+                                                            </a>
+                                                            <!--end::Thumbnail-->
+                                                            <!--begin::Title-->
+                                                            <div class="ms-5">
+                                                                <div class="fw-bold"><a href="{{ route('product.single', $product->product_slug) }}">{{ $product->product_title }}</a></div>
+                                                                <div class="fs-7 text-muted">{{ $product->category->category_title }}</div>
+                                                            </div>
+                                                            <!--end::Title-->
                                                         </div>
-                                                        <!--end::Title-->
-                                                    </div>
+                                                    </td>
+                                                    <!--end::Product-->
+                                                    <!--begin::SKU-->
+                                                    <td class="text-end">#{{ $product->id }}</td>
+                                                    <!--end::SKU-->
+                                                    <!--begin::Quantity-->
+                                                    <td class="text-end">{{ $product->pivot->quantity }}</td>
+                                                    <!--end::Quantity-->
+                                                </tr>
+                                            @endforeach
+                                        @else
+                                            <tr>
+                                                <td colspan="3" class="text-center text-muted py-4">
+                                                    <i class="fa fa-exclamation-triangle me-2"></i>
+                                                    No products found for this warranty
                                                 </td>
-                                                <!--end::Product-->
-                                                <!--begin::SKU-->
-                                                <td class="text-end">#{{ $product->id }}</td>
-                                                <!--end::SKU-->
-                                                <!--begin::Quantity-->
-                                                <td class="text-end">{{ $warranty->quantity }}</td>
-                                                <!--end::Quantity-->
                                             </tr>
-                                        @endforeach
-
+                                        @endif
+                                        <!--end::Products-->
                                     </tbody>
                                 </table>
                             </div>
                             <!--end::Table-->
+
+                            <!--begin::Summary-->
+                            @if($warranty->products && $warranty->products->count() > 0)
+                                <div class="d-flex justify-content-end">
+                                    <div class="d-flex flex-column align-items-end">
+                                        <div class="fs-6 text-muted mb-2">Total Products: <span class="fw-bold text-dark">{{ $warranty->products->count() }}</span></div>
+                                        <div class="fs-6 text-muted">Total Quantity: <span class="fw-bold text-dark">{{ $warranty->getTotalQuantity() }}</span></div>
+                                    </div>
+                                </div>
+                            @endif
+                            <!--end::Summary-->
                         </div>
                         <!--end:Order summary-->
                     </div>

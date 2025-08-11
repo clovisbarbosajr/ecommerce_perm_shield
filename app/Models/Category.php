@@ -20,7 +20,7 @@ class Category extends Model
 
     public static function getFormatted()
     {
-        self::where('category_id_parent', null)->get();
+        return self::where('category_id_parent', null)->get();
     }
 
     public function getAllCategories()

@@ -23,7 +23,7 @@ class WarrantyController extends Controller
         if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
 
         $data = [
-            'warranties' => WarrantyCoverage::orderBy('id', 'desc')->get()
+            'warranties' => WarrantyCoverage::with('products')->orderBy('id', 'desc')->get()
         ];
 
         return view('admin.warranty.index', $data);
@@ -36,7 +36,7 @@ class WarrantyController extends Controller
         if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
 
         $data = [
-            'warranty' => WarrantyCoverage::find($request->warranty_id)
+            'warranty' => WarrantyCoverage::with('products')->find($request->warranty_id)
         ];
 
         return view('admin.warranty.view', $data);
@@ -47,7 +47,7 @@ class WarrantyController extends Controller
         try {
             Log::info('Starting issueCertificate for request_id: ' . $request->request_id);
 
-            $warranty = WarrantyCoverage::find($request->request_id);
+            $warranty = WarrantyCoverage::with('products')->find($request->request_id);
 
             if (!$warranty) {
                 Log::error('Warranty not found for ID: ' . $request->request_id);
@@ -67,9 +67,14 @@ class WarrantyController extends Controller
 
                 $uuid = Str::uuid();
 
-                $fullPath = Storage::path('public/WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name) . '/warranty-' . Str::slug($warranty->products[0]->product_title) . $uuid . '.pdf');
+                // Usar o primeiro produto para o nome do arquivo, ou um nome genérico se não houver produtos
+                $productTitle = $warranty->products->isNotEmpty()
+                    ? $warranty->products->first()->product_title
+                    : 'warranty';
 
-                $pathToSave = 'WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name).'/warranty-' . Str::slug($warranty->products[0]->product_title) . $uuid . '.pdf';
+                $fullPath = Storage::path('public/WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name) . '/warranty-' . Str::slug($productTitle) . $uuid . '.pdf');
+
+                $pathToSave = 'WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name).'/warranty-' . Str::slug($productTitle) . $uuid . '.pdf';
 
                 Log::info('PDF path: ' . $pathToSave);
 
@@ -198,7 +203,7 @@ class WarrantyController extends Controller
         $category = new Category();
 
         $data = [
-            'warranty' => WarrantyCoverage::find($request->warranty_id),
+            'warranty' => WarrantyCoverage::with('products')->find($request->warranty_id),
             'products' => $product->getProducts(),
             'categories' => $category->getAllCategories()
         ];
@@ -206,9 +211,9 @@ class WarrantyController extends Controller
         return view('admin.warranty.edit', $data);
     }
 
-        public function update(Request $request)
+    public function update(Request $request)
     {
-                                $hasPermission = PermissionService::checkHasPermission('warranty_view');
+        $hasPermission = PermissionService::checkHasPermission('warranty_view');
 
         if (!$hasPermission) {
             return redirect()->back()->withErrors('You are not allowed to do that.');
@@ -220,8 +225,8 @@ class WarrantyController extends Controller
             return redirect()->back()->withErrors('Warranty not found.');
         }
 
-                try {
-            // Atualizar direto sem validação complexa
+        try {
+            // Atualizar dados básicos da warranty
             $warranty->update([
                 'first_name' => $request->first_name,
                 'last_name' => $request->last_name,
@@ -233,12 +238,15 @@ class WarrantyController extends Controller
                 'state' => $request->state,
                 'zipcode' => $request->zipcode,
                 'store_name' => $request->store_name,
-                'product_id' => $request->product_id,
                 'date' => $request->date,
-                'quantity' => $request->quantity,
                 'status' => $request->status,
                 'observations' => $request->observations,
             ]);
+
+            // Atualizar produtos se fornecidos
+            if ($request->has('products') && is_array($request->products)) {
+                $warranty->syncProducts($request->products);
+            }
 
             return redirect()->route('admin.warranty.view', $warranty->id)
                              ->withSuccess('Warranty updated successfully!');
@@ -253,6 +261,6 @@ class WarrantyController extends Controller
 
         $warranty->delete();
 
-        return redirect()->back()->withSuccess('The certificate has benn deleted.');
+        return redirect()->back()->withSuccess('The certificate has been deleted.');
     }
 }
