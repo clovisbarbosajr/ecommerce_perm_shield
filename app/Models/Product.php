@@ -92,7 +92,11 @@ class Product extends Model
             $query = $query->where('is_archived', false);
         }
         if ($id_category !== null) {
-            $query = $query->where('id_category', $id_category);
+            if (is_array($id_category)) {
+                $query = $query->whereIn('id_category', $id_category);
+            } else {
+                $query = $query->where('id_category', $id_category);
+            }
         }
         if ($limit !== null) {
             $query = $query->limit($limit);
