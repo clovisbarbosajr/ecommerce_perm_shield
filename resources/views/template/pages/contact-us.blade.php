@@ -19,6 +19,18 @@
                             </div>
                             @endif
 
+                            <!--======= Error Msg =========-->
+                            @if ($errors->any())
+                                <div id="" class="error-msg">
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+                                    <ul>
+                                        @foreach ($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+
                             <!--======= FORM  =========-->
                             <form role="form" id="contact_form" class="contact-form" method="post"
                                 action="{{ route('actions.sendContactForm') }}">
@@ -55,11 +67,13 @@
                                     </li>
                                     <li class="col-sm-12">
                                         {{-- <div id="recaptchaContainer"></div> --}}
-                                        <div class="g-recaptcha" data-sitekey="{{ env('WEBSITE_KEY', '6LcRWLgpAAAAAASQv_KLrARI1KKZIR-fvdSYVP8B') }}"></div>
+                                        <div class="g-recaptcha" data-sitekey="{{ env('WEBSITE_KEY', '6LcRWLgpAAAAAASQv_KLrARI1KKZIR-fvdSYVP8B') }}" data-callback="onRecaptchaSuccess" data-expired-callback="onRecaptchaExpired"></div>
+                                        <div id="recaptcha-error" class="error-message" style="display: none; color: #dc3545; margin-top: 5px; font-size: 14px;">
+                                            Please complete the reCAPTCHA verification
+                                        </div>
                                     </li>
                                     <li class="col-sm-12">
-                                        <button type="submit" value="submit" class="btn" id="btn_submit"
-                                            onClick="proceed();">SEND</button>
+                                        <button type="submit" value="submit" class="btn" id="btn_submit">SEND</button>
                                         {{-- <button type="submit" value="preview" class="btn btn-secondary"
                                             style="margin-left: 10px; background-color: #6c757d;"
                                             formaction="{{ route('actions.sendContactForm') }}?preview=true">PREVIEW EMAIL</button> --}}
@@ -90,10 +104,129 @@
 @push('javascript')
 <script defer src="https://code.getmdl.io/1.3.0/material.min.js"></script>
 <script defer src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+<script>
+// Função para validar o reCAPTCHA
+function validateRecaptcha() {
+    // Verificar se o grecaptcha está disponível
+    if (typeof grecaptcha === 'undefined') {
+        console.error('reCAPTCHA não está carregado');
+        return false;
+    }
+
+    const recaptchaResponse = grecaptcha.getResponse();
+
+    if (!recaptchaResponse || recaptchaResponse.length === 0) {
+        document.getElementById('recaptcha-error').style.display = 'block';
+        return false;
+    }
+
+    document.getElementById('recaptcha-error').style.display = 'none';
+    return true;
+}
+
+// Função para validar o formulário antes do envio
+function validateContactForm() {
+    if (!validateRecaptcha()) {
+        // Scroll para o reCAPTCHA se houver erro
+        document.querySelector('.g-recaptcha').scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+        return false;
+    }
+
+    return true;
+}
+
+// Adicionar validação no envio do formulário
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('contact_form');
+
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            if (!validateContactForm()) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    }
+});
+
+// Callback quando o reCAPTCHA é completado
+function onRecaptchaSuccess() {
+    const errorElement = document.getElementById('recaptcha-error');
+    if (errorElement) {
+        errorElement.style.display = 'none';
+    }
+}
+
+// Callback quando o reCAPTCHA expira
+function onRecaptchaExpired() {
+    const errorElement = document.getElementById('recaptcha-error');
+    if (errorElement) {
+        errorElement.style.display = 'block';
+        errorElement.textContent = 'reCAPTCHA expired. Please complete it again.';
+    }
+}
+</script>
 @endpush
 
 @push('css')
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 <link rel="stylesheet" href="https://code.getmdl.io/1.3.0/material.indigo-pink.min.css">
+
+<style>
+.error-message {
+    color: #dc3545;
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.g-recaptcha {
+    margin-bottom: 10px;
+}
+
+.error-msg {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.error-msg i {
+    margin-right: 8px;
+    color: #dc3545;
+}
+
+.error-msg ul {
+    margin: 10px 0 0 0;
+    padding-left: 20px;
+}
+
+.error-msg li {
+    margin-bottom: 5px;
+}
+
+.success-msg {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.success-msg i {
+    margin-right: 8px;
+    color: #28a745;
+}
+</style>
 @endpush
 

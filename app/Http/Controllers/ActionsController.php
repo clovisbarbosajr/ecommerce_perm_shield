@@ -9,11 +9,46 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\WarrantyCoverage;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Http;
 
 class ActionsController extends Controller
 {
+    /**
+     * Valida o reCAPTCHA
+     */
+    private function validateRecaptcha($recaptchaResponse)
+    {
+        $secretKey = env('RECAPTCHA_SECRET_KEY');
+
+        if (!$secretKey) {
+            // Se não houver chave secreta configurada, retorna true para não bloquear
+            return true;
+        }
+
+        try {
+            $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+                'secret' => $secretKey,
+                'response' => $recaptchaResponse,
+                'remoteip' => request()->ip(),
+            ]);
+
+            $result = $response->json();
+
+            return isset($result['success']) && $result['success'] === true;
+        } catch (\Exception $e) {
+            // Em caso de erro na validação, retorna false para bloquear
+            return false;
+        }
+    }
+
     public function sendContactForm(Request $request)
     {
+        // Validar reCAPTCHA
+        $recaptchaResponse = $request->input('g-recaptcha-response');
+        if (!$this->validateRecaptcha($recaptchaResponse)) {
+            return back()->withErrors(['recaptcha' => 'reCAPTCHA validation failed. Please try again.']);
+        }
+
         $data = $request->only(['name', 'email', 'phone', 'subject', 'msg']);
 
         // Se o parâmetro preview estiver presente, retorna o template do email
@@ -31,6 +66,12 @@ class ActionsController extends Controller
 
     public function sendWarrantyForm(Request $request)
     {
+        // Validar reCAPTCHA
+        $recaptchaResponse = $request->input('g-recaptcha-response');
+        if (!$this->validateRecaptcha($recaptchaResponse)) {
+            return back()->withErrors(['recaptcha' => 'reCAPTCHA validation failed. Please try again.']);
+        }
+
         $request->validate([
             'first_name' => 'required',
             'email' => ['required', 'email'],

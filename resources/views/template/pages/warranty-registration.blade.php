@@ -160,12 +160,14 @@
 
                                     <li class="col-sm-7">
                                         <div id="recaptchaContainer"></div>
-                                        <div class="g-recaptcha" data-sitekey="{{ env('WEBSITE_KEY', '6LcRWLgpAAAAAASQv_KLrARI1KKZIR-fvdSYVP8B') }}"></div>
+                                        <div class="g-recaptcha" data-sitekey="{{ env('WEBSITE_KEY', '6LcRWLgpAAAAAASQv_KLrARI1KKZIR-fvdSYVP8B') }}" data-callback="onRecaptchaSuccess" data-expired-callback="onRecaptchaExpired"></div>
+                                        <div id="recaptcha-error" class="error-message" style="display: none; color: #dc3545; margin-top: 5px; font-size: 14px;">
+                                            Please complete the reCAPTCHA verification
+                                        </div>
                                     </li>
 
                                     <li class="col-sm-12">
-                                        <button type="submit" value="submit" class="btn" id="btn_submit"
-                                            onClick="proceed();">Register Products</button>
+                                        <button type="submit" value="submit" class="btn" id="btn_submit">Register Products</button>
                                     </li>
                                 </ul>
                             </form>
@@ -184,6 +186,31 @@
 
 <script>
 let productIndex = 1;
+
+// Função para validar o reCAPTCHA
+function validateRecaptcha() {
+    // Verificar se o grecaptcha está disponível
+    if (typeof grecaptcha === 'undefined') {
+        console.error('reCAPTCHA não está carregado');
+        return false;
+    }
+
+    const recaptchaResponse = grecaptcha.getResponse();
+
+    if (!recaptchaResponse || recaptchaResponse.length === 0) {
+        const errorElement = document.getElementById('recaptcha-error');
+        if (errorElement) {
+            errorElement.style.display = 'block';
+        }
+        return false;
+    }
+
+    const errorElement = document.getElementById('recaptcha-error');
+    if (errorElement) {
+        errorElement.style.display = 'none';
+    }
+    return true;
+}
 
 function addProduct() {
     const container = document.getElementById('products-container');
@@ -267,10 +294,33 @@ function updateRemoveButtons() {
 // Initialize remove buttons visibility
 document.addEventListener('DOMContentLoaded', function() {
     updateRemoveButtons();
+
+    // Adicionar validação no envio do formulário
+    const form = document.getElementById('contact_form');
+
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            if (!proceed()) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    }
 });
 
 // Validate form before submission
 function proceed() {
+    // Primeiro validar o reCAPTCHA
+    if (!validateRecaptcha()) {
+        // Scroll para o reCAPTCHA se houver erro
+        document.querySelector('.g-recaptcha').scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+        return false;
+    }
+
+    // Depois validar os produtos
     const productRows = document.querySelectorAll('.product-row');
     let isValid = true;
 
@@ -293,11 +343,27 @@ function proceed() {
     });
 
     if (!isValid) {
-        event.preventDefault();
         return false;
     }
 
     return true;
+}
+
+// Callback quando o reCAPTCHA é completado
+function onRecaptchaSuccess() {
+    const errorElement = document.getElementById('recaptcha-error');
+    if (errorElement) {
+        errorElement.style.display = 'none';
+    }
+}
+
+// Callback quando o reCAPTCHA expira
+function onRecaptchaExpired() {
+    const errorElement = document.getElementById('recaptcha-error');
+    if (errorElement) {
+        errorElement.style.display = 'block';
+        errorElement.textContent = 'reCAPTCHA expired. Please complete it again.';
+    }
 }
 </script>
 @endpush
@@ -307,6 +373,57 @@ function proceed() {
 <link rel="stylesheet" href="https://code.getmdl.io/1.3.0/material.indigo-pink.min.css">
 
 <style>
+.error-message {
+    color: #dc3545;
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.g-recaptcha {
+    margin-bottom: 10px;
+}
+
+.error-msg {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.error-msg i {
+    margin-right: 8px;
+    color: #dc3545;
+}
+
+.error-msg ul {
+    margin: 10px 0 0 0;
+    padding-left: 20px;
+}
+
+.error-msg li {
+    margin-bottom: 5px;
+}
+
+.success-msg {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.success-msg i {
+    margin-right: 8px;
+    color: #28a745;
+}
+
 .product-row {
     border: 1px solid #ddd;
     padding: 20px;
@@ -428,4 +545,3 @@ function proceed() {
 }
 </style>
 @endpush
-
