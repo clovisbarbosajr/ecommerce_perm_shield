@@ -184,7 +184,8 @@ Route::prefix('/administrativo')->name('admin.')->group(function () {
 
 Route::get('/{product_slug?}', [\App\Http\Controllers\Shop\HomeController::class, 'index'])->name('home');
 Route::prefix('/actions/')->controller(ActionsController::class)->name('actions.')->group(function () {
-    Route::post('send-contact-form', 'sendContactForm')->name('sendContactForm');
+    // Throttle: máximo 3 requisições por minuto por IP
+    Route::post('send-contact-form', 'sendContactForm')->middleware('throttle:3,1')->name('sendContactForm');
     Route::post('send-warranty-form', 'sendWarrantyForm')->name('sendWarrantyForm');
 });
 

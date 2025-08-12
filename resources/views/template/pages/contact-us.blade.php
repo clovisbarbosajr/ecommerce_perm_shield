@@ -65,6 +65,13 @@
                                             <textarea class="form-control" name="msg" id="message" rows="5" placeholder=""></textarea>
                                         </label>
                                     </li>
+                                    <!-- Campo honeypot para bloquear bots (deve permanecer vazio) -->
+                                    <li class="col-sm-12 honeypot-field" style="display:none;">
+                                        <label>Website
+                                            <input type="text" name="website" tabindex="-1" autocomplete="off" />
+                                        </label>
+                                    </li>
+                                    <!-- fim honeypot -->
                                     <li class="col-sm-12">
                                         {{-- <div id="recaptchaContainer"></div> --}}
                                         <div class="g-recaptcha" data-sitekey="{{ env('WEBSITE_KEY', '6LcRWLgpAAAAAASQv_KLrARI1KKZIR-fvdSYVP8B') }}" data-callback="onRecaptchaSuccess" data-expired-callback="onRecaptchaExpired"></div>

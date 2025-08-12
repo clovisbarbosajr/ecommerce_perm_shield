@@ -43,7 +43,23 @@ class ActionsController extends Controller
 
     public function sendContactForm(Request $request)
     {
-        // Validar reCAPTCHA
+        // 1) Honeypot simples – se preenchido consideramos spam e encerramos silenciosamente
+        if ($request->filled('website')) {
+            // Responde como sucesso para não levantar suspeitas do bot
+            return back()->with('success', 'Thank You. Your Message has been Submitted!');
+        }
+
+        // 2) Validação dos campos do formulário (inclui honeypot vazio)
+        $request->validate([
+            'name'    => 'required|string|max:255',
+            'email'   => 'required|email',
+            'phone'   => 'required|string|max:50',
+            'subject' => 'nullable|string|max:255',
+            'msg'     => 'required|string',
+            'website' => 'nullable|max:0', // honeypot deve permanecer vazio
+        ]);
+
+        // 3) Valida reCAPTCHA
         $recaptchaResponse = $request->input('g-recaptcha-response');
         if (!$this->validateRecaptcha($recaptchaResponse)) {
             return back()->withErrors(['recaptcha' => 'reCAPTCHA validation failed. Please try again.']);
