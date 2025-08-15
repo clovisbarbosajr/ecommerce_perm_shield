@@ -14,6 +14,8 @@
     <!-- Custom CSS -->
     <link href="{{ mix('css/template.css') }}" rel="stylesheet">
 
+    @stack('preload')
+
     <!-- Online Fonts -->
     <link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Playfair+Display:400,700,900' rel='stylesheet' type='text/css'>

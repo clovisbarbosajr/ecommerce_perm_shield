@@ -1,5 +1,11 @@
 @extends('template.main-template')
 
+@push('preload')
+    @if($sliders->count())
+        <link rel="preload" as="image" href="{{ asset('storage/' . $sliders->first()->image) }}" fetchpriority="high">
+    @endif
+@endpush
+
 @section('content')
     <!--======= HOME MAIN SLIDER =========-->
     <section class="home-slider">
@@ -12,8 +18,7 @@
                         <!-- SLIDE  -->
                         <li data-transition="random" data-slotamount="7" data-masterspeed="300" data-saveperformance="off">
                             <!-- MAIN IMAGE -->
-                            <img src="{{ asset('storage/' . $slider->image) }}" alt="slider"
-                                data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat" loading="lazy">
+                            <img src="{{ asset('storage/' . $slider->image) }}" @if ($loop->first) fetchpriority="high" loading="eager" @else loading="lazy" @endif data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat" alt="slider">
                             <!-- LAYERS -->
 
                             <!-- LAYER NR. 1 - Small Text -->
