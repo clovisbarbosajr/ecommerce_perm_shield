@@ -2,13 +2,21 @@
 
 namespace App\Services;
 
-use Intervention\Image\Facades\Image;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
 
 class ImageOptimizationService
 {
+    protected $imageManager;
+
+    public function __construct()
+    {
+        $this->imageManager = new ImageManager(new Driver());
+    }
+
     /**
      * Otimiza e armazena uma nova imagem
      */
@@ -25,17 +33,14 @@ class ImageOptimizationService
         $optimizedImages = [];
 
         foreach ($sizes as $sizeName => $dimensions) {
-            $image = Image::make($file);
+            $image = $this->imageManager->read($file);
 
             if ($dimensions) {
-                $image->resize($dimensions[0], $dimensions[1], function ($constraint) {
-                    $constraint->aspectRatio();
-                    $constraint->upsize();
-                });
+                $image->resize($dimensions[0], $dimensions[1]);
             }
 
             // Otimização de qualidade
-            $image->encode('jpg', 85);
+            $image->toJpeg(85);
 
             $filename = $this->generateFilename($file, $sizeName);
             $fullPath = $path . '/' . $filename;
@@ -58,7 +63,7 @@ class ImageOptimizationService
             }
 
             $fullPath = Storage::disk('public')->path($imagePath);
-            $image = Image::make($fullPath);
+            $image = $this->imageManager->read($fullPath);
 
             // Verificar se já existe versão otimizada
             $optimizedPath = $this->getOptimizedPath($imagePath);
@@ -67,13 +72,10 @@ class ImageOptimizationService
             }
 
             // Redimensionar para tamanho otimizado (máximo 800x800)
-            $image->resize(800, 800, function ($constraint) {
-                $constraint->aspectRatio();
-                $constraint->upsize();
-            });
+            $image->resize(800, 800);
 
             // Comprimir com qualidade 85%
-            $image->encode('jpg', 85);
+            $image->toJpeg(85);
 
             // Salvar versão otimizada
             Storage::disk('public')->put($optimizedPath, $image);
@@ -104,12 +106,9 @@ class ImageOptimizationService
             $thumbnailPath = $this->getThumbnailPath($imagePath);
 
             $thumbnail = clone $image;
-            $thumbnail->resize(150, 150, function ($constraint) {
-                $constraint->aspectRatio();
-                $constraint->upsize();
-            });
+            $thumbnail->resize(150, 150);
+            $thumbnail->toJpeg(80);
 
-            $thumbnail->encode('jpg', 80);
             Storage::disk('public')->put($thumbnailPath, $thumbnail);
 
         } catch (\Exception $e) {
@@ -128,7 +127,7 @@ class ImageOptimizationService
             $webpPath = $this->getWebPPath($imagePath);
 
             $webpImage = clone $image;
-            $webpImage->encode('webp', 85);
+            $webpImage->toWebp(85);
 
             Storage::disk('public')->put($webpPath, $webpImage);
 
