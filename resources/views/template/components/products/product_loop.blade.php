@@ -6,9 +6,9 @@
     <div class="item-img">
         @if (count($product->images) > 0)
             <img class="img-1" src="{{ asset('storage/' . $product->images[0]->file) }}" alt="">
-            @if (isset($product->images[1]))
+            {{-- @if (isset($product->images[1]))
                 <img class="img-2" src="{{ asset('storage/' . $product->images[1]->file) }}" alt="">
-            @endif
+            @endif --}}
         @else
             <img class="img-1" src="{{ asset('template/images/sem-imagem.png') }}" alt="">
             <img class="img-2" src="{{ asset('template/images/sem-imagem.png') }}" alt="">
