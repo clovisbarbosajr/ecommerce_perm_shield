@@ -172,16 +172,40 @@
                                 <i class="fa fa-times me-1"></i> Rejected
                             </a>
                         @endif
-                        @if ($warranty->status == 'finished' && App\Services\PermissionService::checkHasPermission('warranty_view_certificate'))
+
+                        @if ($warranty->certificate_file == null || empty($warranty->certificate_file)) 
+                            @if (App\Services\PermissionService::checkHasPermission('warranty_issue_certificate'))
+                                <a @if($warranty->status == 'finished') onclick="return confirm('Are you sure you want to generate a warranty certificate for this request that has already been completed?')" @endif target="_blank" href="{{ route('admin.warranty.issue-certificate', $warranty->id) }}" class="btn btn-secondary">
+                                    <i class="fa fa-certificate me-1"></i> Issue Certificate
+                                </a>
+                            @else
+                                <a title="You are not allowed to issue the certificate" disabled class="btn btn-secondary">
+                                    <i class="fa fa-certificate me-1"></i> Issue Certificate
+                                </a>
+                            @endif
+                        @else
+                            @if (App\Services\PermissionService::checkHasPermission('warranty_view_certificate'))
+                                <a target="_blank" href="{{ route('admin.warranty.issue-certificate', $warranty->id) }}" class="btn btn-info">
+                                    <i class="fa fa-file-pdf me-1"></i> View Certificate
+                                </a>
+                            @else
+                                <a title="You are not allowed to view the certificate" disabled class="btn btn-info">
+                                    <i class="fa fa-file-pdf me-1"></i> View Certificate
+                                </a>
+                            @endif
+                        @endif
+
+
+                        {{-- @if ($warranty->status == 'finished' && $warranty->certificate_file != null && App\Services\PermissionService::checkHasPermission('warranty_view_certificate'))
                             <a target="_blank" href="{{ route('admin.warranty.issue-certificate', $warranty->id) }}" class="btn btn-info">
                                 <i class="fa fa-file-pdf me-1"></i> View Certificate
                             </a>
                         @endif
-                        @if ($warranty->status !== 'finished' && App\Services\PermissionService::checkHasPermission('warranty_issue_certificate'))
+                        @if ($warranty->status !== 'finished' && $warranty->certificate_file == null && App\Services\PermissionService::checkHasPermission('warranty_issue_certificate'))
                             <a target="_blank" href="{{ route('admin.warranty.issue-certificate', $warranty->id) }}" class="btn btn-secondary">
                                 <i class="fa fa-certificate me-1"></i> Issue Certificate
                             </a>
-                        @endif
+                        @endif --}}
                     </div>
                 </div>
                 <!-- end::Footer-->

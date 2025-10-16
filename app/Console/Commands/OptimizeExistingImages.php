@@ -15,27 +15,27 @@ class OptimizeExistingImages extends Command
     public function handle()
     {
         $this->info('Iniciando otimização de imagens...');
-        
+
         $images = ProductImage::all();
         $bar = $this->output->createProgressBar($images->count());
-        
+
         foreach ($images as $image) {
             $this->optimizeImage($image);
             $bar->advance();
         }
-        
+
         $bar->finish();
         $this->info("\nOtimização concluída!");
     }
-    
+
     private function optimizeImage($image)
     {
         $path = $image->file;
-        
+
         if (!Storage::disk('public')->exists($path)) {
             return;
         }
-        
+
         // Implementar lógica de otimização para imagens existentes
         // Gerar thumbnails, conversão para WebP, etc.
     }

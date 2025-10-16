@@ -13,6 +13,14 @@ use Illuminate\Support\Facades\Http;
 
 class ActionsController extends Controller
 {
+
+    private $environment;
+
+    public function __construct()
+    {
+        $this->environment = env('ENVIRONMENT', 'production');
+    }
+
     /**
      * Valida o reCAPTCHA
      */
@@ -83,9 +91,11 @@ class ActionsController extends Controller
     public function sendWarrantyForm(Request $request)
     {
         // Validar reCAPTCHA
-        $recaptchaResponse = $request->input('g-recaptcha-response');
-        if (!$this->validateRecaptcha($recaptchaResponse)) {
-            return back()->withErrors(['recaptcha' => 'reCAPTCHA validation failed. Please try again.']);
+        if ($this->environment === 'production') {
+            $recaptchaResponse = $request->input('g-recaptcha-response');
+            if (!$this->validateRecaptcha($recaptchaResponse)) {
+                return back()->withErrors(['recaptcha' => 'reCAPTCHA validation failed. Please try again.']);
+            }
         }
 
         $request->validate([
@@ -119,7 +129,7 @@ class ActionsController extends Controller
             'date',
         ]);
 
-        $folderName = Str::slug($request->store_name.' '.$request->first_name);
+        $folderName = Str::slug($request->store_name . ' ' . $request->first_name);
 
         $data['invoice_file'] = $upload->handleUpload($request->file('invoice_field'), 'invoices', $folderName);
 
@@ -132,12 +142,14 @@ class ActionsController extends Controller
         }
 
         // Enviar email pro admin
-        $warrantyMail = new WarrantyMail([
-            'warranty_request' => $warranty
-        ]);
+        if ($this->environment === 'production') {
+            $warrantyMail = new WarrantyMail([
+                'warranty_request' => $warranty
+            ]);
 
-        Mail::to(env('WARRANTY_EMAIL', 'warranty@permshield.com'))
-            ->send($warrantyMail);
+            Mail::to(env('WARRANTY_EMAIL', 'warranty@permshield.com'))
+                ->send($warrantyMail);
+        }
 
         if ($warranty) {
             return redirect()->back()->withSuccess('Success! Your warranty registration has been sent for analysis!');

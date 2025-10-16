@@ -204,7 +204,7 @@ class WarrantyController extends Controller
 
         $data = [
             'warranty' => WarrantyCoverage::with('products')->find($request->warranty_id),
-            'products' => $product->getProducts([1, 8, 9]),
+            'products' => $product->getProducts([1, 7, 8, 9]),
             'categories' => $category->getAllCategories()
         ];
 

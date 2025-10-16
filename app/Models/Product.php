@@ -98,10 +98,12 @@ class Product extends Model
                 $query = $query->where('id_category', $id_category);
             }
         }
+        
         if ($limit !== null) {
             $query = $query->limit($limit);
         }
         $products = $query->get();
+
         for ($q=0;$q<count($products);$q++) {
             $products[$q]->images = $this->getProductImages($products[$q]->id);
         }
