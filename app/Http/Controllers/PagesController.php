@@ -13,7 +13,7 @@ class PagesController extends Controller
         switch ($request->page_slug) {
             case 'warranty-registration':
                 $product = new Product();
-                $products = $product->getProducts([1, 8, 9]);
+                $products = $product->getProducts([1, 7, 8, 9]);
                 return view('template.pages.warranty-registration', ['products' => $products]);
             case 'where-to-buy':
                 $data = [
