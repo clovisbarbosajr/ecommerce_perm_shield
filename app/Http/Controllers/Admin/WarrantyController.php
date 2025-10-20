@@ -93,13 +93,43 @@ class WarrantyController extends Controller
                 $pdf = new \FPDF('L', 'mm', 'A4');
                 $pdf->AddPage('L');
                 
-                // Tentar carregar a imagem com fallback
-                $imageUrl = 'https://sites.bckcode.com.br/warranty-model.png';
-                try {
-                    $pdf->Image($imageUrl, 0, 0, 300, 210, 'png');
-                } catch (\Exception $e) {
-                    Log::warning('Could not load warranty template image: ' . $e->getMessage());
-                    // Continuar sem a imagem de fundo
+                // Tentar carregar a imagem de fundo com fallback
+                $localImagePath = public_path('resources/warranty/warranty-model.png');
+                $externalImageUrl = 'https://sites.bckcode.com.br/warranty-model.png';
+                
+                $imageLoaded = false;
+                
+                // Primeiro tentar imagem local
+                if (file_exists($localImagePath)) {
+                    Log::info('Local warranty template image found at: ' . $localImagePath);
+                    Log::info('File size: ' . filesize($localImagePath) . ' bytes');
+                    Log::info('File permissions: ' . substr(sprintf('%o', fileperms($localImagePath)), -4));
+                    
+                    try {
+                        $pdf->Image($localImagePath, 0, 0, 300, 210, 'png');
+                        $imageLoaded = true;
+                        Log::info('Warranty template image loaded successfully from local path');
+                    } catch (\Exception $e) {
+                        Log::error('Could not load local warranty template image: ' . $e->getMessage());
+                        Log::error('Local image error stack trace: ' . $e->getTraceAsString());
+                    }
+                } else {
+                    Log::warning('Local warranty template image not found at: ' . $localImagePath);
+                }
+                
+                // Se não conseguiu carregar local, tentar URL externa
+                if (!$imageLoaded) {
+                    try {
+                        $pdf->Image($externalImageUrl, 0, 0, 300, 210, 'png');
+                        $imageLoaded = true;
+                        Log::info('Warranty template image loaded from external URL: ' . $externalImageUrl);
+                    } catch (\Exception $e) {
+                        Log::warning('Could not load external warranty template image: ' . $e->getMessage());
+                    }
+                }
+                
+                if (!$imageLoaded) {
+                    Log::error('Could not load warranty template image from any source');
                 }
                 
                 $pdf->SetFont('helvetica');
