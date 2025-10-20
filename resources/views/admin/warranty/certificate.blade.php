@@ -22,10 +22,6 @@
             width: 297mm;
             height: 210mm;
             position: relative;
-            background-image: url('https://sites.bckcode.com.br/warranty-model.png');
-            background-size: 100% 100%;
-            background-repeat: no-repeat;
-            background-position: center;
             overflow: hidden;
         }
         
@@ -49,7 +45,7 @@
         
         .date {
             position: absolute;
-            top: 146.5mm;
+            top: 146mm;
             left: 121mm;
             font-size: 13pt;
             color: #000;
@@ -57,7 +53,7 @@
         
         .customer-name {
             position: absolute;
-            top: 154.5mm;
+            top: 154mm;
             left: 133mm;
             font-size: 13pt;
             color: #000;
@@ -93,12 +89,24 @@
             background: rgba(255, 255, 255, 0.1);
             padding: 1px 2px;
             border-radius: 1px;
-            margin-top: -15px;
+            margin-top: -45px;
         }
     </style>
 </head>
 <body>
     <div class="certificate-container">
+        <!-- Imagem de fundo usando base64 para máxima compatibilidade -->
+        @php
+            $imagePath = public_path('resources/warranty/warranty-model.png');
+            $imageData = file_exists($imagePath) ? base64_encode(file_get_contents($imagePath)) : '';
+        @endphp
+        
+        @if($imageData)
+            <img src="data:image/png;base64,{{ $imageData }}" 
+                 style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;" 
+                 alt="Background">
+        @endif
+        
         <div class="certificate-content">
             <div class="store-name">{{ $warranty->store_name ?? '' }}</div>
             <div class="date">{{ $warranty->date ?? '' }}</div>

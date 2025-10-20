@@ -181,9 +181,6 @@ class WarrantyController extends Controller
                 } catch (\Exception $emailError) {
                     Log::error('Error sending email: ' . $emailError->getMessage());
                     Log::error('Email error stack trace: ' . $emailError->getTraceAsString());
-
-                    // Não interromper o fluxo, apenas logar o erro
-                    // O certificado já foi criado, então o usuário pode baixá-lo
                 }
 
                 return redirect(asset('storage/'.$pathToSave));
