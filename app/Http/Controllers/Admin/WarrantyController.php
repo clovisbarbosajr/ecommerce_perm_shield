@@ -56,14 +56,19 @@ class WarrantyController extends Controller
 
             Log::info('Warranty found: ' . $warranty->id . ' - Customer: ' . $warranty->first_name);
 
-            if ($warranty && $warranty->certificate_file == null) {
+            if ($warranty && ($warranty->certificate_file === null || empty($warranty->certificate_file))) {
                 $hasPermission = PermissionService::checkHasPermission('warranty_issue_certificate');
 
                 if (!$hasPermission) return redirect()->back()->withErrors('You are not allowed to do that.');
 
                 Log::info('Creating certificate for warranty ID: ' . $warranty->id);
 
-                $directory = Storage::makeDirectory('public/WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name), '775');
+                // Criar diretório com permissões adequadas
+                $directoryPath = 'public/WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name);
+                
+                if (!Storage::exists($directoryPath)) {
+                    Storage::makeDirectory($directoryPath, 0755, true);
+                }
 
                 $uuid = Str::uuid();
 
@@ -72,23 +77,48 @@ class WarrantyController extends Controller
                     ? $warranty->products->first()->product_title
                     : 'warranty';
 
-                $fullPath = Storage::path('public/WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name) . '/warranty-' . Str::slug($productTitle) . $uuid . '.pdf');
+                $fileName = 'warranty-' . Str::slug($productTitle) . $uuid . '.pdf';
+                $fullPath = storage_path('app/public/WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name) . '/' . $fileName);
 
-                $pathToSave = 'WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name).'/warranty-' . Str::slug($productTitle) . $uuid . '.pdf';
+                $pathToSave = 'WarrantyCertificates/' . Str::slug($warranty->store_name) . '/' . Str::slug($warranty->first_name . ' ' . $warranty->last_name) . '/' . $fileName;
 
                 Log::info('PDF path: ' . $pathToSave);
 
+                // Verificar se o diretório existe antes de criar o PDF
+                $directory = dirname($fullPath);
+                if (!is_dir($directory)) {
+                    mkdir($directory, 0755, true);
+                }
+
                 $pdf = new \FPDF('L', 'mm', 'A4');
                 $pdf->AddPage('L');
-                $pdf->Image('https://sites.bckcode.com.br/warranty-model.png', 0, 0, 300, 210, 'png');
+                
+                // Tentar carregar a imagem com fallback
+                $imageUrl = 'https://sites.bckcode.com.br/warranty-model.png';
+                try {
+                    $pdf->Image($imageUrl, 0, 0, 300, 210, 'png');
+                } catch (\Exception $e) {
+                    Log::warning('Could not load warranty template image: ' . $e->getMessage());
+                    // Continuar sem a imagem de fundo
+                }
+                
                 $pdf->SetFont('helvetica');
                 $pdf->SetFontSize(13);
-                $pdf->Text(100, 138.5, Str::upper(mb_convert_encoding($warranty->store_name, 'UTF-8', null)));
-                $pdf->Text(122, 146.5, $warranty->date);
-                $pdf->Text(134, 155, $warranty->first_name . ' ' . $warranty->last_name);
-                $pdf->Text(146, 162.5, $warranty->address_line_1 . ', ');
-                $pdf->Text(146, 167.5, $warranty->city . ', ' . $warranty->state . ', ');
-                $pdf->Text(146, 172.5, $warranty->zipcode);
+                
+                // Usar encoding seguro
+                $storeName = mb_convert_encoding($warranty->store_name ?? '', 'UTF-8', 'auto');
+                $pdf->Text(100, 138.5, Str::upper($storeName));
+                $pdf->Text(122, 146.5, $warranty->date ?? '');
+                $pdf->Text(134, 155, ($warranty->first_name ?? '') . ' ' . ($warranty->last_name ?? ''));
+                $pdf->Text(146, 162.5, ($warranty->address_line_1 ?? '') . ', ');
+                $pdf->Text(146, 167.5, ($warranty->city ?? '') . ', ' . ($warranty->state ?? '') . ', ');
+                $pdf->Text(146, 172.5, $warranty->zipcode ?? '');
+                
+                // Verificar se consegue escrever no arquivo
+                if (!is_writable($directory)) {
+                    throw new \Exception('Directory is not writable: ' . $directory);
+                }
+                
                 $pdf->Output('F', $fullPath, true);
                 $pdf->Close();
 
@@ -112,8 +142,10 @@ class WarrantyController extends Controller
                     }
 
                     // Verificar se o arquivo existe no storage
-                    if (!Storage::exists('public/' . $warranty->certificate_file)) {
-                        Log::error('Certificate file does not exist in storage: ' . $warranty->certificate_file);
+                    $fullStoragePath = 'public/' . $warranty->certificate_file;
+                    if (!Storage::exists($fullStoragePath)) {
+                        Log::error('Certificate file does not exist in storage: ' . $fullStoragePath);
+                        Log::error('Full path checked: ' . storage_path('app/' . $fullStoragePath));
                         throw new \Exception('Certificate file does not exist in storage');
                     }
 
