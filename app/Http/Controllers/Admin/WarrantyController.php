@@ -13,6 +13,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class WarrantyController extends Controller
 {
@@ -90,67 +91,31 @@ class WarrantyController extends Controller
                     mkdir($directory, 0755, true);
                 }
 
-                $pdf = new \FPDF('L', 'mm', 'A4');
-                $pdf->AddPage('L');
+                // Usar DomPDF para alta qualidade
+                Log::info('Generating PDF with DomPDF for high quality rendering');
                 
-                // Tentar carregar a imagem de fundo com fallback
-                $localImagePath = public_path('resources/warranty/warranty-model.png');
-                $externalImageUrl = 'https://sites.bckcode.com.br/warranty-model.png';
+                $pdf = Pdf::loadView('admin.warranty.certificate', compact('warranty'))
+                    ->setPaper('a4', 'landscape')
+                    ->setOptions([
+                        'isHtml5ParserEnabled' => true,
+                        'isRemoteEnabled' => true,
+                        'isPhpEnabled' => true,
+                        'defaultFont' => 'Arial',
+                        'dpi' => 300, // Alta resolução
+                        'enable_font_subsetting' => true,
+                        'debugKeepTemp' => false,
+                        'debugCss' => false,
+                        'debugLayout' => false,
+                        'debugLayoutLines' => false,
+                        'debugLayoutBlocks' => false,
+                        'debugLayoutInline' => false,
+                        'debugLayoutPaddingBox' => false,
+                    ]);
+
+                // Salvar o PDF
+                $pdf->save($fullPath);
                 
-                $imageLoaded = false;
-                
-                // Primeiro tentar imagem local
-                if (file_exists($localImagePath)) {
-                    Log::info('Local warranty template image found at: ' . $localImagePath);
-                    Log::info('File size: ' . filesize($localImagePath) . ' bytes');
-                    Log::info('File permissions: ' . substr(sprintf('%o', fileperms($localImagePath)), -4));
-                    
-                    try {
-                        $pdf->Image($localImagePath, 0, 0, 300, 210, 'png');
-                        $imageLoaded = true;
-                        Log::info('Warranty template image loaded successfully from local path');
-                    } catch (\Exception $e) {
-                        Log::error('Could not load local warranty template image: ' . $e->getMessage());
-                        Log::error('Local image error stack trace: ' . $e->getTraceAsString());
-                    }
-                } else {
-                    Log::warning('Local warranty template image not found at: ' . $localImagePath);
-                }
-                
-                // Se não conseguiu carregar local, tentar URL externa
-                if (!$imageLoaded) {
-                    try {
-                        $pdf->Image($externalImageUrl, 0, 0, 300, 210, 'png');
-                        $imageLoaded = true;
-                        Log::info('Warranty template image loaded from external URL: ' . $externalImageUrl);
-                    } catch (\Exception $e) {
-                        Log::warning('Could not load external warranty template image: ' . $e->getMessage());
-                    }
-                }
-                
-                if (!$imageLoaded) {
-                    Log::error('Could not load warranty template image from any source');
-                }
-                
-                $pdf->SetFont('helvetica');
-                $pdf->SetFontSize(13);
-                
-                // Usar encoding seguro
-                $storeName = mb_convert_encoding($warranty->store_name ?? '', 'UTF-8', 'auto');
-                $pdf->Text(100, 138.5, Str::upper($storeName));
-                $pdf->Text(122, 146.5, $warranty->date ?? '');
-                $pdf->Text(134, 155, ($warranty->first_name ?? '') . ' ' . ($warranty->last_name ?? ''));
-                $pdf->Text(146, 162.5, ($warranty->address_line_1 ?? '') . ', ');
-                $pdf->Text(146, 167.5, ($warranty->city ?? '') . ', ' . ($warranty->state ?? '') . ', ');
-                $pdf->Text(146, 172.5, $warranty->zipcode ?? '');
-                
-                // Verificar se consegue escrever no arquivo
-                if (!is_writable($directory)) {
-                    throw new \Exception('Directory is not writable: ' . $directory);
-                }
-                
-                $pdf->Output('F', $fullPath, true);
-                $pdf->Close();
+                Log::info('PDF generated successfully with DomPDF');
 
                 $warranty->certificate_file = $pathToSave;
                 $warranty->status = 'finished';
@@ -325,4 +290,5 @@ class WarrantyController extends Controller
 
         return redirect()->back()->withSuccess('The certificate has been deleted.');
     }
+
 }

@@ -35,6 +35,56 @@ Route::prefix('crons/')->name('crons.')->controller(CronsController::class)->gro
     });
 });
 
+// Rota de teste para certificado (sem autenticação para facilitar testes)
+Route::get('/test-certificate', function () {
+    // Criar dados de exemplo para teste
+    $warranty = new \App\Models\WarrantyCoverage();
+    $warranty->store_name = 'KING FLOOR SUPPLIES';
+    $warranty->date = '2024-01-15';
+    $warranty->first_name = 'João';
+    $warranty->last_name = 'Silva';
+    $warranty->address_line_1 = 'Rua das Flores, 123';
+    $warranty->city = 'São Paulo';
+    $warranty->state = 'SP';
+    $warranty->zipcode = '01234-567';
+    
+    return view('admin.warranty.certificate', compact('warranty'));
+})->name('test.certificate');
+
+// Rota de teste para gerar PDF diretamente
+Route::get('/test-certificate-pdf', function () {
+    // Criar dados de exemplo para teste
+    $warranty = new \App\Models\WarrantyCoverage();
+    $warranty->store_name = 'KING FLOOR SUPPLIES';
+    $warranty->date = '2024-01-15';
+    $warranty->first_name = 'João';
+    $warranty->last_name = 'Silva';
+    $warranty->address_line_1 = 'Rua das Flores, 123';
+    $warranty->city = 'São Paulo';
+    $warranty->state = 'SP';
+    $warranty->zipcode = '01234-567';
+    
+    $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('admin.warranty.certificate', compact('warranty'))
+        ->setPaper('a4', 'landscape')
+        ->setOptions([
+            'isHtml5ParserEnabled' => true,
+            'isRemoteEnabled' => true,
+            'isPhpEnabled' => true,
+            'defaultFont' => 'Arial',
+            'dpi' => 300, // Alta resolução
+            'enable_font_subsetting' => true,
+            'debugKeepTemp' => false,
+            'debugCss' => false,
+            'debugLayout' => false,
+            'debugLayoutLines' => false,
+            'debugLayoutBlocks' => false,
+            'debugLayoutInline' => false,
+            'debugLayoutPaddingBox' => false,
+        ]);
+    
+    return $pdf->stream('certificado-teste.pdf');
+})->name('test.certificate.pdf');
+
 Route::prefix('/administrativo')->name('admin.')->group(function () {
     Route::controller(LoginController::class)->name('login.')->group(function(){
         Route::get('/login', 'login')->name('view');
