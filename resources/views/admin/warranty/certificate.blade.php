@@ -15,6 +15,7 @@
             padding: 0;
             font-family: 'Arial', sans-serif;
             background: transparent;
+            font-weight: bold;
         }
         
         .certificate-container {
@@ -56,7 +57,7 @@
         
         .customer-name {
             position: absolute;
-            top: 155mm;
+            top: 154.5mm;
             left: 133mm;
             font-size: 13pt;
             color: #000;
@@ -92,6 +93,7 @@
             background: rgba(255, 255, 255, 0.1);
             padding: 1px 2px;
             border-radius: 1px;
+            margin-top: -15px;
         }
     </style>
 </head>
