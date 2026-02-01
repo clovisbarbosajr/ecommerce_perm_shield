@@ -1,0 +1,144 @@
+[23-Sep-2025 20:35:04 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[07-Oct-2025 03:32:40 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[12-Oct-2025 03:36:51 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[23-Oct-2025 01:54:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[23-Oct-2025 01:54:55 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[23-Oct-2025 01:55:00 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[24-Oct-2025 13:03:09 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[29-Oct-2025 16:01:09 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[29-Oct-2025 22:02:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[29-Oct-2025 22:02:05 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[01-Nov-2025 12:32:00 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[01-Nov-2025 19:51:33 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[12-Nov-2025 04:04:13 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[12-Nov-2025 04:10:49 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[29-Nov-2025 19:06:16 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[07-Dec-2025 07:19:35 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[11-Dec-2025 17:52:46 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[15-Dec-2025 08:40:50 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[24-Dec-2025 08:45:25 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[24-Dec-2025 08:45:38 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[25-Dec-2025 14:54:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[27-Dec-2025 05:25:01 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[27-Dec-2025 21:01:05 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[29-Dec-2025 12:32:54 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[31-Dec-2025 15:11:30 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[02-Jan-2026 15:42:01 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[05-Jan-2026 05:06:50 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[07-Jan-2026 11:12:41 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[08-Jan-2026 15:56:55 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[09-Jan-2026 00:49:10 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[09-Jan-2026 09:14:43 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[10-Jan-2026 15:50:24 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[12-Jan-2026 08:41:10 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[13-Jan-2026 09:37:25 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[14-Jan-2026 12:34:56 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7
+[15-Jan-2026 08:41:07 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/TestCase.php on line 7

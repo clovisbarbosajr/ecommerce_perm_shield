@@ -1,0 +1,148 @@
+[23-Sep-2025 20:04:34 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[29-Sep-2025 12:13:58 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[29-Sep-2025 13:03:51 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[29-Sep-2025 19:28:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[29-Sep-2025 19:40:56 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[12-Oct-2025 03:16:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[16-Oct-2025 22:49:58 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[16-Oct-2025 23:05:14 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[17-Oct-2025 06:16:52 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[17-Oct-2025 10:13:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[17-Oct-2025 10:13:39 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[23-Oct-2025 01:54:53 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[23-Oct-2025 01:55:01 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[23-Oct-2025 01:55:06 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[29-Oct-2025 11:42:19 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[29-Oct-2025 15:24:30 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[07-Dec-2025 12:56:26 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[07-Dec-2025 14:38:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[11-Dec-2025 18:27:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[15-Dec-2025 08:32:43 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[15-Dec-2025 23:38:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[15-Dec-2025 23:40:09 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[15-Dec-2025 23:41:19 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[24-Dec-2025 08:45:28 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[24-Dec-2025 08:45:40 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[24-Dec-2025 08:45:48 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[03-Jan-2026 10:12:15 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[06-Jan-2026 16:56:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[07-Jan-2026 22:43:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[09-Jan-2026 03:29:31 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[10-Jan-2026 03:14:17 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[10-Jan-2026 08:37:43 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[11-Jan-2026 06:43:22 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[11-Jan-2026 19:54:37 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[13-Jan-2026 18:35:38 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[14-Jan-2026 18:40:53 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10
+[15-Jan-2026 19:03:00 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Notifications/PasswordReset.php on line 10

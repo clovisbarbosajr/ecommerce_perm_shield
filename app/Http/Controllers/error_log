@@ -1,0 +1,476 @@
+[24-Sep-2025 12:22:59 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[24-Sep-2025 12:23:40 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[24-Sep-2025 13:06:01 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/PagesController.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/PagesController.php on line 9
+[26-Sep-2025 03:20:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[04-Oct-2025 08:44:38 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[04-Oct-2025 08:47:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[04-Oct-2025 08:51:46 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/PagesController.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/PagesController.php on line 9
+[04-Oct-2025 08:59:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[04-Oct-2025 09:05:33 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[04-Oct-2025 09:06:30 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[04-Oct-2025 09:09:34 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/PagesController.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/PagesController.php on line 9
+[04-Oct-2025 09:11:30 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[04-Oct-2025 09:21:38 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[04-Oct-2025 09:24:45 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[04-Oct-2025 09:25:42 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[04-Oct-2025 09:27:49 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/PagesController.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/PagesController.php on line 9
+[12-Oct-2025 15:41:14 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[12-Oct-2025 15:42:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[12-Oct-2025 16:12:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/PagesController.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/PagesController.php on line 9
+[13-Oct-2025 18:16:24 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[20-Oct-2025 13:15:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[20-Oct-2025 16:21:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[20-Oct-2025 17:44:40 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[20-Oct-2025 20:10:12 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[20-Oct-2025 20:49:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[20-Oct-2025 22:51:07 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[21-Oct-2025 18:12:19 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[21-Oct-2025 18:13:17 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[21-Oct-2025 18:16:29 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[21-Oct-2025 18:20:19 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[21-Oct-2025 18:22:10 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[21-Oct-2025 18:25:17 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[21-Oct-2025 18:29:09 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[21-Oct-2025 18:29:53 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[21-Oct-2025 18:33:04 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[21-Oct-2025 18:45:56 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[21-Oct-2025 18:46:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[21-Oct-2025 18:49:51 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[21-Oct-2025 18:52:59 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[21-Oct-2025 18:53:49 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[21-Oct-2025 18:56:59 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[21-Oct-2025 19:00:06 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[21-Oct-2025 19:00:57 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[21-Oct-2025 19:05:09 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[21-Oct-2025 19:09:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[21-Oct-2025 19:10:30 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[21-Oct-2025 19:13:42 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[23-Oct-2025 01:55:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[23-Oct-2025 01:55:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[23-Oct-2025 01:55:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[23-Oct-2025 01:55:08 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[23-Oct-2025 01:55:09 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[23-Oct-2025 01:55:09 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[23-Oct-2025 01:55:16 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[23-Oct-2025 01:55:16 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[23-Oct-2025 01:55:17 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[29-Oct-2025 22:30:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[29-Oct-2025 22:30:51 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[29-Oct-2025 22:34:10 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[29-Oct-2025 22:34:14 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[29-Oct-2025 22:34:24 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[29-Oct-2025 22:34:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[23-Nov-2025 08:59:33 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[23-Nov-2025 09:12:51 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[23-Nov-2025 09:31:05 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[23-Nov-2025 10:11:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[23-Nov-2025 12:22:10 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[23-Nov-2025 15:31:30 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[11-Dec-2025 19:28:56 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[11-Dec-2025 19:29:01 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[11-Dec-2025 20:25:14 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[15-Dec-2025 12:08:06 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[15-Dec-2025 12:08:08 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[15-Dec-2025 14:11:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[16-Dec-2025 12:32:54 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[16-Dec-2025 12:32:55 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[16-Dec-2025 12:33:16 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[16-Dec-2025 12:41:14 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[16-Dec-2025 12:41:33 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[16-Dec-2025 12:44:35 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[20-Dec-2025 22:06:30 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[21-Dec-2025 02:56:29 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[21-Dec-2025 05:43:10 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[21-Dec-2025 07:42:15 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[21-Dec-2025 08:49:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[21-Dec-2025 09:02:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[24-Dec-2025 08:45:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[24-Dec-2025 08:45:39 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[24-Dec-2025 08:45:41 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[24-Dec-2025 08:45:46 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[24-Dec-2025 08:45:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[24-Dec-2025 08:45:48 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[24-Dec-2025 08:45:48 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[24-Dec-2025 08:45:49 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[24-Dec-2025 08:45:52 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[24-Dec-2025 08:46:04 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[04-Jan-2026 02:41:31 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[05-Jan-2026 01:00:45 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[05-Jan-2026 04:08:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[05-Jan-2026 04:09:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[06-Jan-2026 05:12:05 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[07-Jan-2026 00:31:24 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[07-Jan-2026 12:11:10 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[07-Jan-2026 12:53:48 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[07-Jan-2026 14:42:00 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[08-Jan-2026 02:40:40 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[08-Jan-2026 10:25:15 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[09-Jan-2026 13:19:31 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[09-Jan-2026 13:26:14 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[09-Jan-2026 23:22:21 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[10-Jan-2026 02:50:52 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[10-Jan-2026 18:29:41 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[12-Jan-2026 03:19:19 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Controller.php on line 10
+[12-Jan-2026 07:12:00 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/TestsController.php on line 12
+[14-Jan-2026 08:45:51 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[15-Jan-2026 08:00:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[15-Jan-2026 08:00:38 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[15-Jan-2026 08:00:38 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8
+[15-Jan-2026 08:00:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/CronsController.php on line 8

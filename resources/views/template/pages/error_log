@@ -1,0 +1,40 @@
+[24-Sep-2025 18:20:28 America/Chicago] PHP Warning:  Undefined variable $stores in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 73
+[24-Sep-2025 18:20:28 America/Chicago] PHP Fatal error:  Uncaught Error: Call to undefined function asset() in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php:85
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 85
+[12-Oct-2025 22:29:01 America/Chicago] PHP Warning:  Undefined variable $stores in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 73
+[12-Oct-2025 22:29:01 America/Chicago] PHP Fatal error:  Uncaught Error: Call to undefined function asset() in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php:85
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 85
+[02-Nov-2025 10:23:12 America/Chicago] PHP Warning:  Undefined variable $stores in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 73
+[02-Nov-2025 10:23:12 America/Chicago] PHP Fatal error:  Uncaught Error: Call to undefined function asset() in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php:85
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 85
+[08-Nov-2025 00:11:08 America/Chicago] PHP Warning:  Undefined variable $stores in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 73
+[08-Nov-2025 00:11:08 America/Chicago] PHP Fatal error:  Uncaught Error: Call to undefined function asset() in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php:85
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 85
+[10-Nov-2025 21:40:19 America/Chicago] PHP Warning:  Undefined variable $stores in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 73
+[10-Nov-2025 21:40:19 America/Chicago] PHP Fatal error:  Uncaught Error: Call to undefined function asset() in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php:85
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 85
+[12-Dec-2025 14:49:27 America/Chicago] PHP Warning:  Undefined variable $stores in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 73
+[12-Dec-2025 14:49:27 America/Chicago] PHP Fatal error:  Uncaught Error: Call to undefined function asset() in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php:85
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 85
+[08-Jan-2026 20:11:34 America/Chicago] PHP Warning:  Undefined variable $stores in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 73
+[08-Jan-2026 20:11:34 America/Chicago] PHP Fatal error:  Uncaught Error: Call to undefined function asset() in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php:85
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 85
+[09-Jan-2026 03:13:26 America/Chicago] PHP Warning:  Undefined variable $stores in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 73
+[09-Jan-2026 03:13:26 America/Chicago] PHP Fatal error:  Uncaught Error: Call to undefined function asset() in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php:85
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/resources/views/template/pages/where-to-buy.blade.php on line 85

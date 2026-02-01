@@ -1,0 +1,168 @@
+[24-Sep-2025 02:06:26 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[07-Oct-2025 06:20:44 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[07-Oct-2025 06:36:41 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[07-Oct-2025 07:14:51 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[07-Oct-2025 08:10:41 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[07-Oct-2025 09:29:09 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[07-Oct-2025 10:37:10 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[12-Oct-2025 10:31:41 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[23-Oct-2025 01:54:50 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[23-Oct-2025 01:54:58 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[23-Oct-2025 01:55:07 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[24-Oct-2025 18:01:54 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[24-Oct-2025 18:40:34 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[24-Oct-2025 19:12:40 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[24-Oct-2025 20:04:08 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[01-Nov-2025 13:32:22 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[04-Nov-2025 20:23:21 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[07-Dec-2025 15:42:31 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[11-Dec-2025 18:23:45 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[14-Dec-2025 19:34:57 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[15-Dec-2025 11:13:48 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[16-Dec-2025 16:16:42 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[16-Dec-2025 17:47:58 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[24-Dec-2025 08:45:26 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[24-Dec-2025 08:45:33 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[24-Dec-2025 08:45:34 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[27-Dec-2025 05:41:42 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[28-Dec-2025 20:32:25 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[02-Jan-2026 04:41:54 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[04-Jan-2026 16:21:58 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[08-Jan-2026 01:05:06 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[08-Jan-2026 01:53:35 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[09-Jan-2026 01:34:34 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[09-Jan-2026 16:38:56 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[10-Jan-2026 14:14:19 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[11-Jan-2026 17:54:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[12-Jan-2026 05:54:05 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[13-Jan-2026 06:40:07 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[14-Jan-2026 06:22:15 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[15-Jan-2026 06:53:07 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[15-Jan-2026 20:47:24 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7
+[16-Jan-2026 06:36:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/tests/Unit/ExampleTest.php on line 7

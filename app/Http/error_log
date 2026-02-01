@@ -1,0 +1,148 @@
+[24-Sep-2025 00:09:26 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[11-Oct-2025 10:07:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[11-Oct-2025 10:22:21 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[11-Oct-2025 10:40:15 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[12-Oct-2025 08:37:43 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[23-Oct-2025 01:54:53 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[23-Oct-2025 01:54:57 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[23-Oct-2025 01:55:05 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[23-Oct-2025 13:21:35 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[23-Oct-2025 18:47:17 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[27-Oct-2025 20:28:08 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[27-Oct-2025 20:28:11 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[29-Oct-2025 05:01:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[29-Oct-2025 05:17:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[23-Nov-2025 04:56:41 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[23-Nov-2025 14:03:24 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[11-Dec-2025 18:23:44 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[15-Dec-2025 10:33:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[16-Dec-2025 21:44:43 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[16-Dec-2025 21:59:17 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[16-Dec-2025 22:15:44 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[21-Dec-2025 07:13:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[21-Dec-2025 07:27:34 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[24-Dec-2025 08:45:33 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[24-Dec-2025 08:45:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[24-Dec-2025 08:45:44 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[26-Dec-2025 21:01:41 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[29-Dec-2025 06:10:13 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[03-Jan-2026 20:52:51 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[06-Jan-2026 21:52:33 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[07-Jan-2026 09:55:16 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[08-Jan-2026 21:16:22 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[11-Jan-2026 20:48:10 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[12-Jan-2026 23:22:44 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[13-Jan-2026 23:22:57 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[14-Jan-2026 16:42:57 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7
+[15-Jan-2026 23:43:35 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Kernel.php on line 7

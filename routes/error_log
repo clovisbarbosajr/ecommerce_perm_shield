@@ -1,0 +1,492 @@
+[23-Sep-2025 11:45:39 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[23-Sep-2025 12:31:11 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[23-Sep-2025 18:12:50 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[04-Oct-2025 19:29:55 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[04-Oct-2025 19:30:57 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[04-Oct-2025 19:34:10 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[04-Oct-2025 19:46:19 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[04-Oct-2025 19:47:05 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[04-Oct-2025 19:48:07 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[04-Oct-2025 19:56:00 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[04-Oct-2025 19:58:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[04-Oct-2025 19:59:05 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[11-Oct-2025 20:04:08 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[11-Oct-2025 23:41:48 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[12-Oct-2025 00:37:46 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[22-Oct-2025 05:53:55 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[22-Oct-2025 05:54:23 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[22-Oct-2025 06:01:43 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[22-Oct-2025 07:48:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[22-Oct-2025 07:52:06 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[22-Oct-2025 07:52:52 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[22-Oct-2025 08:00:52 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[22-Oct-2025 08:08:40 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[22-Oct-2025 08:09:43 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[23-Oct-2025 01:54:43 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[23-Oct-2025 01:54:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[23-Oct-2025 01:54:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[23-Oct-2025 01:54:50 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[23-Oct-2025 01:54:55 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[23-Oct-2025 01:54:55 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[23-Oct-2025 01:54:58 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[23-Oct-2025 01:55:00 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[23-Oct-2025 01:55:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[29-Oct-2025 13:19:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[29-Oct-2025 17:27:23 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[29-Oct-2025 17:40:35 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[29-Oct-2025 21:49:08 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[29-Oct-2025 21:49:11 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[29-Oct-2025 22:01:48 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[29-Oct-2025 22:01:51 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[29-Oct-2025 22:06:30 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[29-Oct-2025 22:06:33 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[31-Oct-2025 23:53:56 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[01-Nov-2025 07:41:48 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[01-Nov-2025 16:00:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[01-Nov-2025 21:14:23 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[01-Nov-2025 21:56:11 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[10-Nov-2025 09:10:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[10-Nov-2025 09:14:41 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[10-Nov-2025 09:24:12 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[10-Nov-2025 09:27:18 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[07-Dec-2025 10:13:46 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[07-Dec-2025 10:50:53 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[07-Dec-2025 12:25:07 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[07-Dec-2025 17:48:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[07-Dec-2025 17:57:01 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[07-Dec-2025 18:16:41 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[11-Dec-2025 17:20:00 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[11-Dec-2025 17:20:12 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[11-Dec-2025 17:21:18 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[15-Dec-2025 02:53:30 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[15-Dec-2025 03:21:51 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[15-Dec-2025 07:23:06 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[16-Dec-2025 13:17:34 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[16-Dec-2025 13:18:45 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[16-Dec-2025 13:34:14 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[16-Dec-2025 13:42:32 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[16-Dec-2025 13:42:52 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[16-Dec-2025 13:43:50 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[24-Dec-2025 08:45:25 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[24-Dec-2025 08:45:25 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[24-Dec-2025 08:45:25 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[24-Dec-2025 08:45:33 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[24-Dec-2025 08:45:33 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[24-Dec-2025 08:45:33 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[24-Dec-2025 08:45:43 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[24-Dec-2025 08:45:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[24-Dec-2025 08:46:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[25-Dec-2025 12:11:56 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[25-Dec-2025 23:42:39 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[26-Dec-2025 04:10:55 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[27-Dec-2025 19:02:35 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[28-Dec-2025 13:30:58 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[29-Dec-2025 10:11:55 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[30-Dec-2025 01:22:59 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[31-Dec-2025 06:50:24 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[31-Dec-2025 13:00:58 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[31-Dec-2025 23:22:56 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[01-Jan-2026 15:50:52 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[03-Jan-2026 10:41:33 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[04-Jan-2026 06:28:55 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[05-Jan-2026 03:35:52 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[06-Jan-2026 07:51:12 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[07-Jan-2026 13:51:50 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[07-Jan-2026 17:03:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[07-Jan-2026 17:21:17 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[07-Jan-2026 19:13:16 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[08-Jan-2026 15:13:48 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[08-Jan-2026 22:48:55 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[08-Jan-2026 23:34:46 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[09-Jan-2026 04:21:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[09-Jan-2026 04:38:28 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[09-Jan-2026 05:35:19 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[09-Jan-2026 06:05:29 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[10-Jan-2026 03:33:34 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[10-Jan-2026 07:33:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[10-Jan-2026 10:23:42 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[11-Jan-2026 02:22:37 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[11-Jan-2026 11:07:23 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[11-Jan-2026 14:01:21 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[12-Jan-2026 06:31:04 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[12-Jan-2026 09:43:00 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[13-Jan-2026 04:20:20 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[13-Jan-2026 07:11:32 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[13-Jan-2026 10:31:34 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[14-Jan-2026 05:02:57 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[14-Jan-2026 07:39:07 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[14-Jan-2026 23:03:17 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[15-Jan-2026 07:33:16 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[15-Jan-2026 11:32:55 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17
+[16-Jan-2026 05:01:53 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/console.php on line 17
+[16-Jan-2026 07:04:10 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/channels.php on line 16
+[16-Jan-2026 09:54:53 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/routes/api.php on line 17

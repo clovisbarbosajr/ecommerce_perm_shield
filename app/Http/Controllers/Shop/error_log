@@ -1,0 +1,432 @@
+[26-Sep-2025 23:24:59 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php on line 16
+[26-Sep-2025 23:28:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php on line 8
+[26-Sep-2025 23:29:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php on line 19
+[26-Sep-2025 23:32:07 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php on line 10
+[26-Sep-2025 23:34:13 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php on line 14
+[26-Sep-2025 23:35:10 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php on line 18
+[26-Sep-2025 23:37:18 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php on line 12
+[27-Sep-2025 06:13:37 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php on line 23
+[27-Sep-2025 06:16:30 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php on line 13
+[14-Oct-2025 13:27:56 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php on line 8
+[14-Oct-2025 13:28:57 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php on line 19
+[14-Oct-2025 13:30:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php on line 10
+[14-Oct-2025 13:31:07 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php on line 18
+[14-Oct-2025 13:33:10 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php on line 14
+[14-Oct-2025 13:42:14 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php on line 16
+[14-Oct-2025 13:46:35 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php on line 12
+[14-Oct-2025 19:45:38 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php on line 13
+[14-Oct-2025 19:47:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php on line 23
+[23-Oct-2025 11:02:00 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php on line 12
+[23-Oct-2025 11:09:55 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php on line 18
+[23-Oct-2025 12:22:16 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php on line 12
+[23-Oct-2025 12:40:41 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php on line 16
+[23-Oct-2025 12:51:13 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php on line 19
+[23-Oct-2025 13:01:17 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php on line 13
+[23-Oct-2025 13:08:25 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php on line 8
+[23-Oct-2025 13:30:04 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php on line 10
+[23-Oct-2025 14:07:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php on line 14
+[23-Oct-2025 15:05:17 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php on line 23
+[23-Oct-2025 16:13:18 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php on line 13
+[23-Oct-2025 16:20:59 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php on line 8
+[23-Oct-2025 16:48:08 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php on line 16
+[23-Oct-2025 17:05:04 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php on line 18
+[23-Oct-2025 18:39:04 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php on line 23
+[23-Oct-2025 18:46:34 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php on line 19
+[23-Oct-2025 18:58:24 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php on line 10
+[23-Oct-2025 19:02:28 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php on line 14
+[29-Nov-2025 09:50:32 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php on line 16
+[29-Nov-2025 12:04:29 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php on line 18
+[29-Nov-2025 12:16:51 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php on line 13
+[29-Nov-2025 12:34:45 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php on line 14
+[29-Nov-2025 13:12:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php on line 19
+[29-Nov-2025 13:17:18 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php on line 14
+[29-Nov-2025 14:13:04 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php on line 12
+[29-Nov-2025 14:28:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php on line 8
+[29-Nov-2025 14:39:18 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php on line 16
+[29-Nov-2025 16:38:13 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php on line 10
+[29-Nov-2025 17:16:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php on line 18
+[29-Nov-2025 18:03:15 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php on line 10
+[29-Nov-2025 18:19:14 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php on line 13
+[29-Nov-2025 19:08:54 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php on line 23
+[29-Nov-2025 20:21:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php on line 23
+[29-Nov-2025 21:12:34 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php on line 12
+[29-Nov-2025 21:37:00 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php on line 8
+[29-Nov-2025 21:54:13 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php on line 19
+[12-Dec-2025 10:55:35 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php on line 16
+[12-Dec-2025 10:56:05 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php on line 18
+[12-Dec-2025 10:56:50 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php on line 12
+[12-Dec-2025 10:57:05 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php on line 14
+[12-Dec-2025 10:57:20 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php on line 19
+[12-Dec-2025 10:57:30 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php on line 23
+[12-Dec-2025 10:57:50 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php on line 13
+[12-Dec-2025 10:57:55 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php on line 8
+[12-Dec-2025 10:58:00 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php on line 10
+[15-Dec-2025 16:19:23 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php on line 18
+[15-Dec-2025 16:19:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php on line 10
+[15-Dec-2025 16:19:29 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php on line 19
+[15-Dec-2025 16:19:32 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php on line 16
+[15-Dec-2025 16:20:40 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php on line 14
+[15-Dec-2025 16:21:06 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php on line 12
+[15-Dec-2025 16:22:06 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php on line 8
+[15-Dec-2025 17:13:49 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php on line 23
+[15-Dec-2025 17:14:43 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php on line 13
+[16-Dec-2025 23:05:39 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php on line 14
+[16-Dec-2025 23:06:20 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php on line 8
+[16-Dec-2025 23:07:22 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php on line 10
+[16-Dec-2025 23:08:25 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php on line 19
+[16-Dec-2025 23:09:28 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php on line 18
+[16-Dec-2025 23:12:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php on line 12
+[16-Dec-2025 23:15:45 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php on line 16
+[16-Dec-2025 23:19:58 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php on line 23
+[16-Dec-2025 23:21:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php on line 13
+[16-Dec-2025 23:31:35 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php on line 14
+[16-Dec-2025 23:34:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php on line 10
+[16-Dec-2025 23:35:48 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php on line 16
+[16-Dec-2025 23:37:53 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php on line 8
+[16-Dec-2025 23:38:56 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php on line 12
+[16-Dec-2025 23:41:04 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php on line 19
+[16-Dec-2025 23:42:08 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php on line 18
+[16-Dec-2025 23:47:17 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php on line 23
+[16-Dec-2025 23:48:23 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php on line 13
+[27-Dec-2025 04:47:18 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php on line 18
+[27-Dec-2025 05:02:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php on line 14
+[27-Dec-2025 05:08:07 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php on line 23
+[27-Dec-2025 05:16:15 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartController.php on line 23
+[27-Dec-2025 05:19:41 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php on line 13
+[27-Dec-2025 06:53:33 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php on line 12
+[27-Dec-2025 07:48:19 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ShippingController.php on line 12
+[27-Dec-2025 07:58:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php on line 8
+[27-Dec-2025 08:24:28 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/HomeController.php on line 13
+[27-Dec-2025 08:28:00 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php on line 16
+[27-Dec-2025 08:57:20 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/PaymentController.php on line 14
+[27-Dec-2025 09:48:06 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/NotificationsController.php on line 8
+[27-Dec-2025 10:29:12 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php on line 10
+[27-Dec-2025 11:24:42 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php on line 19
+[27-Dec-2025 12:13:07 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CustomerController.php on line 19
+[27-Dec-2025 12:27:56 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/ProductController.php on line 18
+[27-Dec-2025 13:07:45 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CategoriesController.php on line 10
+[27-Dec-2025 19:10:49 America/Chicago] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/app/Http/Controllers/Shop/CartControllerBKP.php on line 16

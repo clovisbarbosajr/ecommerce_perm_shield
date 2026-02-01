@@ -1,0 +1,172 @@
+[23-Sep-2025 12:51:19 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[28-Sep-2025 15:44:54 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[28-Sep-2025 15:49:31 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[11-Oct-2025 20:22:25 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[16-Oct-2025 03:07:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[23-Oct-2025 01:54:47 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[29-Oct-2025 15:59:49 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[29-Oct-2025 21:57:31 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[29-Oct-2025 21:57:35 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[01-Nov-2025 00:16:08 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[01-Nov-2025 21:52:11 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[05-Nov-2025 09:56:09 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[05-Nov-2025 10:01:11 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[06-Nov-2025 07:11:48 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[06-Nov-2025 08:59:28 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[06-Nov-2025 10:37:32 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[06-Nov-2025 11:51:57 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[06-Nov-2025 12:39:31 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[29-Nov-2025 22:05:52 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[07-Dec-2025 15:59:03 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[11-Dec-2025 17:20:14 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[15-Dec-2025 03:37:12 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[15-Dec-2025 22:07:26 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[15-Dec-2025 22:16:22 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[24-Dec-2025 08:45:32 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[24-Dec-2025 08:45:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[24-Dec-2025 08:45:42 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[25-Dec-2025 20:52:02 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[27-Dec-2025 10:30:35 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[28-Dec-2025 21:11:36 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[30-Dec-2025 18:33:27 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[01-Jan-2026 17:30:30 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[04-Jan-2026 02:42:08 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[06-Jan-2026 10:02:29 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[08-Jan-2026 00:41:38 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[09-Jan-2026 00:32:15 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[10-Jan-2026 00:15:33 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[11-Jan-2026 09:51:35 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[12-Jan-2026 11:40:20 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[13-Jan-2026 12:01:56 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[14-Jan-2026 11:42:17 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[15-Jan-2026 11:32:14 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
+[16-Jan-2026 11:20:14 America/Chicago] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/perm2024/public_html/ecommerce_perm_shield/bootstrap/app.php on line 14
